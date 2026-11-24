@@ -1,12 +1,35 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  addDays,
   daysUntil,
   deadlineTone,
+  isoDate,
   SOON_THRESHOLD_DAYS,
+  todayInTimeZone,
   URGENT_THRESHOLD_DAYS,
   WARNING_THRESHOLD_DAYS,
 } from '@/lib/opportunity/deadline';
+
+describe('todayInTimeZone', () => {
+  it('uses the Tashkent calendar day, not the UTC day', () => {
+    expect(isoDate(todayInTimeZone(new Date('2026-05-01T20:00:00Z')))).toBe('2026-05-02');
+  });
+
+  it('keeps the same day before the UTC evening boundary', () => {
+    expect(isoDate(todayInTimeZone(new Date('2026-05-01T18:59:00Z')))).toBe('2026-05-01');
+  });
+});
+
+describe('isoDate and addDays', () => {
+  it('formats a calendar date without a time part', () => {
+    expect(isoDate(new Date('2026-02-03T00:00:00Z'))).toBe('2026-02-03');
+  });
+
+  it('adds whole days across a month boundary', () => {
+    expect(isoDate(addDays(new Date('2026-01-30T00:00:00Z'), 5))).toBe('2026-02-04');
+  });
+});
 
 describe('daysUntil', () => {
   it('counts whole days and ignores the time of day', () => {

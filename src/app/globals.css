@@ -15,10 +15,13 @@
     min-height: 100dvh;
   }
 
-  /* Visible focus everywhere (DESIGN.md section 6.1). */
+  /* Visible focus everywhere (DESIGN.md sections 6.1 and 9). The 2px gap is
+     painted with the page colour, so the ring stays readable on the orange
+     hero band as well as on cream and dark cards. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--background);
   }
 }
 

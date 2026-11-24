@@ -1,5 +1,5 @@
 /**
- * Reads the browser-safe Supabase settings (ARCHITECTURE.md section 16).
+ * Reads the browser-safe Supabase settings (ARCHITECTURE.md section 17).
  *
  * Next.js inlines `process.env.NEXT_PUBLIC_*` at build time, which is why the
  * values are read here and not passed around from a config object.

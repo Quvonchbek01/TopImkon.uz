@@ -62,6 +62,20 @@
     "job_entry": "Entry-level job",
     "course": "Course"
   },
+  "funding": {
+    "fully_funded": "Fully funded",
+    "partially_funded": "Partially funded",
+    "stipend_paid": "Paid",
+    "unfunded": "Unfunded",
+    "unknown": "Funding unknown"
+  },
+  "levels": {
+    "high_school": "High school",
+    "bachelor": "Bachelor",
+    "master": "Master",
+    "phd": "PhD",
+    "graduate_early_career": "Early career"
+  },
   "footer": {
     "tagline": "Scholarships, internships and other opportunities for students and young people from Uzbekistan.",
     "navTitle": "Pages",
@@ -96,21 +110,31 @@
       "featuredTitle": "Featured opportunities",
       "featuredSubtitle": "Editor's picks: the most useful and reliable listings.",
       "featuredCta": "See all",
-      "previewNote": "Real listings arrive in Stage 3, so a loading preview is shown here for now."
+      "closingSoonEmpty": "No listing closes within the next 14 days yet.",
+      "featuredEmpty": "No featured listings yet.",
+      "feedUnavailable": "Listings could not be loaded. Open Explore to browse all opportunities."
     },
     "explore": {
       "title": "Explore",
       "description": "Search and filter every published opportunity.",
       "resultsCount": "Results: {count}",
-      "demoNote": "The list currently contains demo data; real listings arrive in the next stage.",
+      "demoNote": "All listings on this page are demo data and carry a “Demo” badge.",
       "emptyTitle": "No opportunities yet",
       "emptyBody": "No published opportunity was found. Check again later.",
       "setupTitle": "Could not reach the database",
       "setupBody": "Add the Supabase keys to .env.local, start the local stack and load the demo rows with `npm run db:reset`.",
+      "loadErrorTitle": "Listings could not be loaded",
+      "loadErrorBody": "The database is connected but the listing request failed. Try again in a moment.",
+      "emptyAction": "Back to home",
       "demoBadge": "Demo",
       "deadlineLabel": "Deadline",
       "rollingLabel": "Rolling",
       "unknownDeadline": "No fixed deadline",
+      "closedLabel": "Closed",
+      "closesToday": "Closes today",
+      "closesInDays": "{days} days left",
+      "verifiedLabel": "Verified",
+      "organizationUnknown": "Organization not stated",
       "remoteLabel": "Remote",
       "hybridLabel": "Hybrid",
       "locationUnknown": "Location not stated"

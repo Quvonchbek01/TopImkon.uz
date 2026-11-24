@@ -1,0 +1,12 @@
+# Normalise line endings so Windows and Linux contributors see the same diff.
+* text=auto eol=lf
+
+# Binary assets must not be converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.svg text eol=lf

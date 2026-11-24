@@ -17,17 +17,12 @@ export async function generateMetadata({
 }
 
 /**
- * Detail page. Stage 3 loads the listing by slug, adds the key facts bar,
- * JSON-LD and the apply/save/share actions.
+ * Detail page. Stage 5 loads the listing by slug, adds the key facts bar,
+ * eligibility checklist, JSON-LD and the apply/save/share actions.
  */
 export default async function OpportunityPage({ params }: { params: OpportunityParams }) {
-  const { slug } = await params;
   await requireLocale(params);
   const t = await getTranslations('pages.opportunity');
 
-  return (
-    <PagePlaceholder title={t('title')} description={t('description')}>
-      <p className="mt-4 font-mono text-sm text-muted-foreground">/{slug}</p>
-    </PagePlaceholder>
-  );
+  return <PagePlaceholder title={t('title')} description={t('description')} />;
 }

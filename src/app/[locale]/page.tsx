@@ -1,13 +1,16 @@
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { OpportunityCard } from '@/components/opportunity/opportunity-card';
 import { SearchForm } from '@/components/search/search-form';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/lib/i18n/navigation';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
+import { addDays, isoDate, todayInTimeZone } from '@/lib/opportunity/deadline';
+import { searchOpportunities, type OpportunityListItem } from '@/lib/opportunity/search';
 import { typeSurfaceClass } from '@/lib/opportunity/type-color';
 import type { OpportunityType } from '@/lib/opportunity/types';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 /** Hero shortcuts (DESIGN.md section 10, home): six of the fourteen types. */
 const shortcuts: OpportunityType[] = [
@@ -25,23 +28,41 @@ const steps = [
   { titleKey: 'step3Title', bodyKey: 'step3Body' },
 ] as const;
 
-/** Card shape of stage 3, rendered as a loading skeleton. */
-function OpportunityCardSkeleton() {
-  return (
-    <div className="rounded-lg border border-border bg-card p-5 shadow-card">
-      <div className="flex gap-2">
-        <Skeleton className="h-7 w-28 rounded-full" />
-        <Skeleton className="h-7 w-16 rounded-full" />
-      </div>
-      <Skeleton className="mt-4 h-5 w-11/12" />
-      <Skeleton className="mt-2 h-5 w-2/3" />
-      <Skeleton className="mt-4 h-4 w-1/2" />
-      <div className="mt-6 flex items-center justify-between">
-        <Skeleton className="h-4 w-24" />
-        <Skeleton className="h-9 w-20 rounded-md" />
-      </div>
-    </div>
-  );
+type HomeSections = {
+  closingSoon: OpportunityListItem[];
+  featured: OpportunityListItem[];
+  available: boolean;
+};
+
+/**
+ * Home sections read the same published demo rows as `/explore`. A missing
+ * Supabase configuration or an RPC failure must not break the page, so the
+ * sections simply render an empty state instead of permanent skeletons.
+ */
+async function loadHomeSections(locale: Awaited<ReturnType<typeof requireLocale>>): Promise<HomeSections> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const today = todayInTimeZone(new Date());
+
+    const [closingSoon, featured] = await Promise.all([
+      searchOpportunities(supabase, {
+        locale,
+        limit: 3,
+        sort: 'deadline',
+        deadlineTo: isoDate(addDays(today, 14)),
+      }),
+      searchOpportunities(supabase, { locale, limit: 4, featuredOnly: true, sort: 'deadline' }),
+    ]);
+
+    return {
+      closingSoon: closingSoon.items,
+      featured: featured.items,
+      available: true,
+    };
+  } catch (error) {
+    console.error('[home] could not load the listing sections', error);
+    return { closingSoon: [], featured: [], available: false };
+  }
 }
 
 /**
@@ -53,7 +74,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
   const locale = await requireLocale(params);
   const t = await getTranslations('pages.home');
   const tTypes = await getTranslations('types');
-  const tCommon = await getTranslations('common');
+  const sections = await loadHomeSections(locale);
 
   return (
     <>
@@ -128,7 +149,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      {/* Closing-soon strip: horizontal scroll on mobile, three skeleton cards. */}
+      {/* Closing-soon strip: horizontal scroll on mobile. */}
       <section className="pt-12 lg:pt-16">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -146,19 +167,24 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             </Button>
           </div>
 
-          <div
-            aria-busy="true"
-            className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0"
-          >
-            <span className="sr-only">{tCommon('loading')}</span>
-            {[0, 1, 2].map((index) => (
-              <div key={index} className="w-[280px] shrink-0 snap-start sm:w-[320px]">
-                <OpportunityCardSkeleton />
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-2 text-xs text-muted-foreground">{t('previewNote')}</p>
+          {sections.closingSoon.length > 0 ? (
+            <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
+              {sections.closingSoon.map((item) => (
+                <li key={item.id} className="w-[280px] shrink-0 snap-start sm:w-[320px]">
+                  <Link
+                    href={`/opportunities/${item.slug}`}
+                    className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <OpportunityCard item={item} locale={locale} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 rounded-md border border-border bg-card p-4 text-sm text-muted-foreground">
+              {sections.available ? t('closingSoonEmpty') : t('feedUnavailable')}
+            </p>
+          )}
         </div>
       </section>
 
@@ -180,12 +206,24 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             </Button>
           </div>
 
-          <div aria-busy="true" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <span className="sr-only">{tCommon('loading')}</span>
-            {[0, 1, 2, 3].map((index) => (
-              <OpportunityCardSkeleton key={index} />
-            ))}
-          </div>
+          {sections.featured.length > 0 ? (
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {sections.featured.map((item) => (
+                <li key={item.id} className="h-full">
+                  <Link
+                    href={`/opportunities/${item.slug}`}
+                    className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <OpportunityCard item={item} locale={locale} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 rounded-md border border-border bg-card p-4 text-sm text-muted-foreground">
+              {sections.available ? t('featuredEmpty') : t('feedUnavailable')}
+            </p>
+          )}
         </div>
       </section>
     </>

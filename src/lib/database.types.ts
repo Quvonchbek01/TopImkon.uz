@@ -53,6 +53,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      dismissed_opportunities: {
+        Row: {
+          created_at: string;
+          opportunity_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          opportunity_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          opportunity_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'dismissed_opportunities_opportunity_id_fkey';
+            columns: ['opportunity_id'];
+            isOneToOne: false;
+            referencedRelation: 'opportunities';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notification_queue: {
         Row: {
           attempts: number;
@@ -62,6 +89,7 @@ export type Database = {
           idempotency_key: string;
           kind: string;
           last_error: string | null;
+          locked_at: string | null;
           payload: NonNullable<Json>;
           scheduled_for: string;
           sent_at: string | null;
@@ -77,6 +105,7 @@ export type Database = {
           idempotency_key: string;
           kind: string;
           last_error?: string | null;
+          locked_at?: string | null;
           payload?: NonNullable<Json>;
           scheduled_for?: string;
           sent_at?: string | null;
@@ -91,6 +120,7 @@ export type Database = {
           idempotency_key?: string;
           kind?: string;
           last_error?: string | null;
+          locked_at?: string | null;
           payload?: NonNullable<Json>;
           scheduled_for?: string;
           sent_at?: string | null;
@@ -105,6 +135,7 @@ export type Database = {
           deadline_days: number[];
           digest_frequency: string;
           email_enabled: boolean;
+          enabled_email_kinds: string[];
           updated_at: string;
           user_id: string;
         };
@@ -114,6 +145,7 @@ export type Database = {
           deadline_days?: number[];
           digest_frequency?: string;
           email_enabled?: boolean;
+          enabled_email_kinds?: string[];
           updated_at?: string;
           user_id: string;
         };
@@ -122,7 +154,42 @@ export type Database = {
           deadline_days?: number[];
           digest_frequency?: string;
           email_enabled?: boolean;
+          enabled_email_kinds?: string[];
           updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      notifications: {
+        Row: {
+          body: string;
+          created_at: string;
+          href: string | null;
+          id: string;
+          kind: string;
+          read_at: string | null;
+          title: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          href?: string | null;
+          id?: string;
+          kind: string;
+          read_at?: string | null;
+          title: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          href?: string | null;
+          id?: string;
+          kind?: string;
+          read_at?: string | null;
+          title?: string;
           user_id?: string;
         };
         Relationships: [];
@@ -131,6 +198,8 @@ export type Database = {
         Row: {
           age_max: number | null;
           age_min: number | null;
+          age_reference: string;
+          age_reference_date: string | null;
           application_url: string;
           city: string | null;
           country: string | null;
@@ -138,9 +207,11 @@ export type Database = {
           created_by: string | null;
           currency: string | null;
           deadline_date: string | null;
+          deadline_month: number | null;
           deadline_type: string;
           duration_months: number | null;
           education_levels: string[];
+          eligibility_knowledge: NonNullable<Json>;
           fields_of_study: string[];
           funding_details: string | null;
           funding_type: string;
@@ -151,17 +222,20 @@ export type Database = {
           is_hybrid: boolean;
           is_remote: boolean;
           is_verified: boolean;
+          language_requirement_mode: string;
           language_requirements: NonNullable<Json>;
           last_verified_at: string | null;
           min_gpa: number | null;
           nationality_countries: string[];
           nationality_rule: string;
-          organization_id: string | null;
+          organization_id: string;
           region: string | null;
           required_documents: string[];
           saves_count: number;
           search_text: string | null;
-          search_vector: unknown;
+          search_vector_en: unknown;
+          search_vector_ru: unknown;
+          search_vector_uz: unknown;
           slug: string;
           source_url: string;
           start_date: string | null;
@@ -169,13 +243,14 @@ export type Database = {
           stipend_amount: number | null;
           type: string;
           updated_at: string;
-          uzbekistan_eligible: boolean;
           views_count: number;
         };
         ComputedFields: never;
         Insert: {
           age_max?: number | null;
           age_min?: number | null;
+          age_reference?: string;
+          age_reference_date?: string | null;
           application_url: string;
           city?: string | null;
           country?: string | null;
@@ -183,9 +258,11 @@ export type Database = {
           created_by?: string | null;
           currency?: string | null;
           deadline_date?: string | null;
+          deadline_month?: number | null;
           deadline_type?: string;
           duration_months?: number | null;
           education_levels?: string[];
+          eligibility_knowledge?: NonNullable<Json>;
           fields_of_study?: string[];
           funding_details?: string | null;
           funding_type?: string;
@@ -196,17 +273,20 @@ export type Database = {
           is_hybrid?: boolean;
           is_remote?: boolean;
           is_verified?: boolean;
+          language_requirement_mode?: string;
           language_requirements?: NonNullable<Json>;
           last_verified_at?: string | null;
           min_gpa?: number | null;
           nationality_countries?: string[];
           nationality_rule?: string;
-          organization_id?: string | null;
+          organization_id: string;
           region?: string | null;
           required_documents?: string[];
           saves_count?: number;
           search_text?: string | null;
-          search_vector?: unknown;
+          search_vector_en?: unknown;
+          search_vector_ru?: unknown;
+          search_vector_uz?: unknown;
           slug: string;
           source_url: string;
           start_date?: string | null;
@@ -214,12 +294,13 @@ export type Database = {
           stipend_amount?: number | null;
           type: string;
           updated_at?: string;
-          uzbekistan_eligible?: boolean;
           views_count?: number;
         };
         Update: {
           age_max?: number | null;
           age_min?: number | null;
+          age_reference?: string;
+          age_reference_date?: string | null;
           application_url?: string;
           city?: string | null;
           country?: string | null;
@@ -227,9 +308,11 @@ export type Database = {
           created_by?: string | null;
           currency?: string | null;
           deadline_date?: string | null;
+          deadline_month?: number | null;
           deadline_type?: string;
           duration_months?: number | null;
           education_levels?: string[];
+          eligibility_knowledge?: NonNullable<Json>;
           fields_of_study?: string[];
           funding_details?: string | null;
           funding_type?: string;
@@ -240,17 +323,20 @@ export type Database = {
           is_hybrid?: boolean;
           is_remote?: boolean;
           is_verified?: boolean;
+          language_requirement_mode?: string;
           language_requirements?: NonNullable<Json>;
           last_verified_at?: string | null;
           min_gpa?: number | null;
           nationality_countries?: string[];
           nationality_rule?: string;
-          organization_id?: string | null;
+          organization_id?: string;
           region?: string | null;
           required_documents?: string[];
           saves_count?: number;
           search_text?: string | null;
-          search_vector?: unknown;
+          search_vector_en?: unknown;
+          search_vector_ru?: unknown;
+          search_vector_uz?: unknown;
           slug?: string;
           source_url?: string;
           start_date?: string | null;
@@ -258,7 +344,6 @@ export type Database = {
           stipend_amount?: number | null;
           type?: string;
           updated_at?: string;
-          uzbekistan_eligible?: boolean;
           views_count?: number;
         };
         Relationships: [
@@ -267,6 +352,33 @@ export type Database = {
             columns: ['organization_id'];
             isOneToOne: false;
             referencedRelation: 'organizations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      opportunity_popularity: {
+        Row: {
+          calculated_at: string;
+          opportunity_id: string;
+          saves_30d: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          calculated_at?: string;
+          opportunity_id: string;
+          saves_30d?: number;
+        };
+        Update: {
+          calculated_at?: string;
+          opportunity_id?: string;
+          saves_30d?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'opportunity_popularity_opportunity_id_fkey';
+            columns: ['opportunity_id'];
+            isOneToOne: true;
+            referencedRelation: 'opportunities';
             referencedColumns: ['id'];
           },
         ];
@@ -347,7 +459,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null;
-          citizenship: string;
+          citizenship: string | null;
           created_at: string;
           date_of_birth: string | null;
           education_level: string | null;
@@ -371,7 +483,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
-          citizenship?: string;
+          citizenship?: string | null;
           created_at?: string;
           date_of_birth?: string | null;
           education_level?: string | null;
@@ -394,7 +506,7 @@ export type Database = {
         };
         Update: {
           avatar_url?: string | null;
-          citizenship?: string;
+          citizenship?: string | null;
           created_at?: string;
           date_of_birth?: string | null;
           education_level?: string | null;
@@ -598,23 +710,23 @@ export type Database = {
           created_at: string;
           event: string;
           id: number;
-          opportunity_id: string | null;
-          user_id: string | null;
+          opportunity_id: string;
+          user_id: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           event: string;
           id?: number;
-          opportunity_id?: string | null;
-          user_id?: string | null;
+          opportunity_id: string;
+          user_id: string;
         };
         Update: {
           created_at?: string;
           event?: string;
           id?: number;
-          opportunity_id?: string | null;
-          user_id?: string | null;
+          opportunity_id?: string;
+          user_id?: string;
         };
         Relationships: [
           {
@@ -632,9 +744,14 @@ export type Database = {
     };
     Functions: {
       archive_expired: { Args: Record<PropertyKey, never>; Returns: number };
-      is_admin: { Args: { p_user_id?: string }; Returns: boolean };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_eligibility_knowledge: { Args: { p_value: Json }; Returns: boolean };
       is_iso_country_list: { Args: { p_countries: string[] }; Returns: boolean };
-      is_staff: { Args: { p_user_id?: string }; Returns: boolean };
+      is_language_certificates: { Args: { p_value: Json }; Returns: boolean };
+      is_language_requirement: { Args: { p_value: Json }; Returns: boolean };
+      is_language_requirements: { Args: { p_value: Json }; Returns: boolean };
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_uzbekistan_eligible: { Args: { p_countries: string[]; p_rule: string }; Returns: boolean };
       refresh_opportunity_search: { Args: { p_opportunity_id: string }; Returns: undefined };
       search_opportunities: {
         Args: { p_params?: Json };
@@ -642,7 +759,11 @@ export type Database = {
           city: string;
           country: string;
           deadline_date: string;
+          deadline_month: number;
           deadline_type: string;
+          duration_months: number;
+          education_levels: string[];
+          fields_of_study: string[];
           funding_type: string;
           id: string;
           is_demo: boolean;
@@ -650,14 +771,17 @@ export type Database = {
           is_hybrid: boolean;
           is_remote: boolean;
           is_verified: boolean;
+          organization_logo_url: string;
           organization_name: string;
           region: string;
           saves_count: number;
           short_summary: string;
           slug: string;
+          start_date: string;
           title: string;
           total_count: number;
           type: string;
+          uzbekistan_eligible: boolean;
           views_count: number;
         }[];
       };

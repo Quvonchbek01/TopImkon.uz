@@ -1,6 +1,7 @@
 /**
- * Opportunity taxonomy from PROJECT_SPEC.md section 6. These strings are part of
- * the public URL (`/explore?type=...`) and the database enum, so keep them stable.
+ * Opportunity taxonomy from PROJECT_SPEC.md section 4.1. These strings are part
+ * of the public URL (`/explore?type=...`) and the database enum, so keep them
+ * stable.
  */
 export const OPPORTUNITY_TYPES = [
   'internship',

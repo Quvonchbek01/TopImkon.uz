@@ -13,6 +13,13 @@ export type ResolvedTheme = 'light' | 'dark';
 
 export const DEFAULT_THEME: ThemePreference = 'system';
 
+/**
+ * Browser UI colours for the `theme-color` meta tag. They mirror
+ * `tokens.css` (--cream-25 and the dark --background) because a meta tag cannot
+ * read a CSS variable. `tests/tokens.test.ts` checks they stay in sync.
+ */
+export const THEME_COLORS = { light: '#FFFAF4', dark: '#1A100A' } as const;
+
 /** localStorage key, also used by the pre-paint script in `theme-script.ts`. */
 export const THEME_STORAGE_KEY = 'topimkon-theme';
 

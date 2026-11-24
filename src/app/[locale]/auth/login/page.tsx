@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
   return { title: t('title'), description: t('description') };
 }
 
-/** Stage 2 replaces this with email and Google sign-in. */
+/** Stage 3 replaces this with email and Google sign-in. */
 export default async function LoginPage({ params }: { params: LocaleParams }) {
   const locale = await requireLocale(params);
   const t = await getTranslations({ locale, namespace: 'pages.login' });

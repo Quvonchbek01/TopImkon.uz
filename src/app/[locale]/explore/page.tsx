@@ -16,11 +16,27 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
   return { title: t('title'), description: t('description') };
 }
 
-function LoadFailure({ title, body }: { title: string; body: string }) {
+function StateCard({
+  title,
+  body,
+  action,
+}: {
+  title: string;
+  body: string;
+  action?: { href: string; label: string };
+}) {
   return (
     <div className="mt-8 rounded-md border border-border bg-card p-6">
       <h2 className="text-lg font-bold text-foreground">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
+      {action ? (
+        <Link
+          href={action.href}
+          className="mt-4 inline-flex h-11 items-center rounded-md bg-secondary px-4 text-sm font-bold text-secondary-foreground"
+        >
+          {action.label}
+        </Link>
+      ) : null}
     </div>
   );
 }
@@ -34,13 +50,18 @@ export default async function ExplorePage({ params }: { params: LocaleParams }) 
   const t = await getTranslations({ locale, namespace: 'pages.explore' });
 
   let result: OpportunitySearchResult | null = null;
+  let failed = false;
+  const configured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
 
   try {
     const supabase = await createSupabaseServerClient();
     result = await searchOpportunities(supabase, { locale, limit: 100 });
   } catch (error) {
+    failed = true;
     // A missing .env.local or a stopped local stack lands here. Log the cause
-    // for the developer and show the setup hint instead of a blank error page.
+    // for the developer; the user gets a readable state below.
     console.error('[explore] could not load opportunities', error);
   }
 
@@ -54,9 +75,17 @@ export default async function ExplorePage({ params }: { params: LocaleParams }) 
       </p>
 
       {result === null ? (
-        <LoadFailure title={t('setupTitle')} body={t('setupBody')} />
+        failed && configured ? (
+          <StateCard title={t('loadErrorTitle')} body={t('loadErrorBody')} />
+        ) : (
+          <StateCard title={t('setupTitle')} body={t('setupBody')} />
+        )
       ) : result.items.length === 0 ? (
-        <LoadFailure title={t('emptyTitle')} body={t('emptyBody')} />
+        <StateCard
+          title={t('emptyTitle')}
+          body={t('emptyBody')}
+          action={{ href: '/', label: t('emptyAction') }}
+        />
       ) : (
         <>
           <p className="mt-6 text-sm font-semibold text-muted-foreground" role="status">

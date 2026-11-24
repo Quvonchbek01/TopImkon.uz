@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/i18n/routing';
 import { isOpportunityType, type OpportunityType } from './types';
 
 /**
- * Wrapper around the `search_opportunities(jsonb)` RPC (migration 0006).
+ * Wrapper around the `search_opportunities(jsonb)` RPC (migration 0009).
  * Stage 2 only needs the first page; Stage 4 adds filters, facets and keyset
  * pagination on top of the same call.
  */
@@ -22,6 +22,10 @@ export type OpportunitySearchOptions = {
   includeRolling?: boolean;
   remoteOnly?: boolean;
   verifiedOnly?: boolean;
+  featuredOnly?: boolean;
+  /** Inclusive `YYYY-MM-DD` bounds for exact fixed deadlines. */
+  deadlineFrom?: string;
+  deadlineTo?: string;
   sort?: OpportunitySort;
 };
 
@@ -38,12 +42,19 @@ export type OpportunityListItem = {
   deadlineType: string;
   /** ISO date (`YYYY-MM-DD`) or `null` when the deadline is rolling or unknown. */
   deadlineDate: string | null;
+  deadlineMonth: number | null;
+  startDate: string | null;
+  durationMonths: number | null;
+  educationLevels: string[];
   isVerified: boolean;
   isFeatured: boolean;
   isDemo: boolean;
+  /** Derived from the nationality rule at query time, never stored. */
+  uzbekistanEligible: boolean;
   savesCount: number;
   viewsCount: number;
   organizationName: string | null;
+  organizationLogoUrl: string | null;
   title: string;
   shortSummary: string | null;
 };
@@ -72,12 +83,20 @@ function toListItem(row: SearchRow): OpportunityListItem | null {
     fundingType: row.funding_type,
     deadlineType: row.deadline_type,
     deadlineDate: row.deadline_date,
+    deadlineMonth: row.deadline_month,
+    startDate: row.start_date,
+    durationMonths: row.duration_months,
+    educationLevels: row.education_levels ?? [],
     isVerified: row.is_verified ?? false,
     isFeatured: row.is_featured ?? false,
     isDemo: row.is_demo ?? false,
+    uzbekistanEligible: row.uzbekistan_eligible ?? false,
     savesCount: row.saves_count ?? 0,
     viewsCount: row.views_count ?? 0,
     organizationName: row.organization_name,
+    organizationLogoUrl: row.organization_logo_url,
+    // A published listing always has a translated title (database trigger), so
+    // the slug fallback only covers malformed legacy rows.
     title: row.title ?? row.slug,
     shortSummary: row.short_summary,
   };
@@ -97,6 +116,9 @@ export async function searchOpportunities(
       include_rolling: options.includeRolling ?? true,
       remote_only: options.remoteOnly ?? false,
       verified_only: options.verifiedOnly ?? false,
+      featured_only: options.featuredOnly ?? false,
+      ...(options.deadlineFrom ? { deadline_from: options.deadlineFrom } : {}),
+      ...(options.deadlineTo ? { deadline_to: options.deadlineTo } : {}),
       sort: options.sort ?? 'deadline',
       ...(options.types && options.types.length > 0 ? { types: [...options.types] } : {}),
     },

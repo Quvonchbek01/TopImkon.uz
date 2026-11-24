@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Fails if the three message files do not share exactly the same keys.
- * ARCHITECTURE.md section 14: "CI fails if a key exists in one language but is
- * missing in another."
+ * Fails if the three message files do not share exactly the same keys, if a
+ * value is empty, or if the same ICU placeholders are not used in every locale
+ * (ARCHITECTURE.md section 14).
  *
  * Usage: npm run i18n:check
  */
@@ -12,30 +12,22 @@ import { join } from 'node:path';
 const MESSAGES_DIR = join(process.cwd(), 'src', 'messages');
 const REQUIRED_LOCALES = ['uz', 'ru', 'en'];
 
-/** @param {unknown} value @param {string} prefix @returns {string[]} */
-function flattenKeys(value, prefix = '') {
+/** @param {unknown} value @param {string} prefix @param {Map<string, unknown>} out */
+function flattenEntries(value, prefix = '', out = new Map()) {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-    return prefix ? [prefix] : [];
-  }
-
-  return Object.entries(value).flatMap(([key, child]) =>
-    flattenKeys(child, prefix ? `${prefix}.${key}` : key),
-  );
-}
-
-/** Collect empty string values so translators notice unfinished keys. */
-/** @param {unknown} value @param {string} prefix @param {string[]} out */
-function findEmptyValues(value, prefix = '', out = []) {
-  if (typeof value === 'string') {
-    if (value.trim() === '') out.push(prefix);
+    if (prefix) out.set(prefix, value);
     return out;
   }
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return out;
 
   for (const [key, child] of Object.entries(value)) {
-    findEmptyValues(child, prefix ? `${prefix}.${key}` : key, out);
+    flattenEntries(child, prefix ? `${prefix}.${key}` : key, out);
   }
   return out;
+}
+
+/** @param {string} text @returns {string[]} */
+function placeholders(text) {
+  return [...text.matchAll(/\{(\w+)/g)].map((match) => match[1]).sort();
 }
 
 async function main() {
@@ -49,8 +41,8 @@ async function main() {
       problems.push(`missing message file: src/messages/${locale}.json`);
   }
 
-  /** @type {Record<string, Set<string>>} */
-  const keysByLocale = {};
+  /** @type {Record<string, Map<string, unknown>>} */
+  const valuesByLocale = {};
   let allKeys = new Set();
 
   for (const file of localeFiles) {
@@ -66,20 +58,39 @@ async function main() {
     }
 
     const locale = file.replace(/\.json$/, '');
-    const keys = flattenKeys(parsed);
-    keysByLocale[locale] = new Set(keys);
-    allKeys = new Set([...allKeys, ...keys]);
+    const entries = flattenEntries(parsed);
+    valuesByLocale[locale] = entries;
+    allKeys = new Set([...allKeys, ...entries.keys()]);
 
-    const empty = findEmptyValues(parsed);
-    for (const key of empty) problems.push(`${file}: empty value for "${key}"`);
-
-    const duplicates = keys.length - keysByLocale[locale].size;
-    if (duplicates > 0) problems.push(`${file}: ${duplicates} duplicated key(s)`);
+    for (const [key, value] of entries) {
+      if (typeof value !== 'string' || value.trim() === '') {
+        problems.push(`${file}: empty or non-string value for "${key}"`);
+      }
+    }
   }
 
-  for (const [locale, keys] of Object.entries(keysByLocale)) {
-    const missing = [...allKeys].filter((key) => !keys.has(key)).sort();
+  for (const [locale, entries] of Object.entries(valuesByLocale)) {
+    const missing = [...allKeys].filter((key) => !entries.has(key)).sort();
     for (const key of missing) problems.push(`${locale}.json: missing key "${key}"`);
+  }
+
+  // ICU placeholders must match the Uzbek source text in every locale.
+  const reference = valuesByLocale.uz;
+  if (reference) {
+    for (const [key, value] of reference) {
+      if (typeof value !== 'string') continue;
+      const expected = placeholders(value);
+      for (const locale of REQUIRED_LOCALES) {
+        const translated = valuesByLocale[locale]?.get(key);
+        if (typeof translated !== 'string') continue;
+        const actual = placeholders(translated);
+        if (actual.join(',') !== expected.join(',')) {
+          problems.push(
+            `${locale}.json: ICU placeholders differ from uz for "${key}" (${actual.join(',') || 'none'} vs ${expected.join(',') || 'none'})`,
+          );
+        }
+      }
+    }
   }
 
   if (problems.length > 0) {

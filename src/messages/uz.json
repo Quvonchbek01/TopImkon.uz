@@ -62,6 +62,20 @@
     "job_entry": "Boshlangʻich ish",
     "course": "Kurs"
   },
+  "funding": {
+    "fully_funded": "Toʻliq moliyalashtirilgan",
+    "partially_funded": "Qisman moliyalashtirilgan",
+    "stipend_paid": "Haq toʻlanadi",
+    "unfunded": "Moliyalashtirilmagan",
+    "unknown": "Moliyalashtirish nomaʼlum"
+  },
+  "levels": {
+    "high_school": "Maktab",
+    "bachelor": "Bakalavr",
+    "master": "Magistratura",
+    "phd": "PhD",
+    "graduate_early_career": "Boshlangʻich karyera"
+  },
   "footer": {
     "tagline": "Oʻzbekistonlik talabalar va yoshlar uchun stipendiyalar, amaliyotlar va boshqa imkoniyatlar.",
     "navTitle": "Sahifalar",
@@ -96,21 +110,31 @@
       "featuredTitle": "Tanlangan imkoniyatlar",
       "featuredSubtitle": "Tahririyat tanlovi: eng foydali va ishonchli eʼlonlar.",
       "featuredCta": "Barchasini koʻrish",
-      "previewNote": "Real eʼlonlar 3-bosqichda qoʻshiladi, shuning uchun bu yerda hozircha yuklanish koʻrinishi turadi."
+      "closingSoonEmpty": "Hozircha 14 kun ichida tugaydigan eʼlon yoʻq.",
+      "featuredEmpty": "Hozircha tanlangan eʼlonlar yoʻq.",
+      "feedUnavailable": "Eʼlonlarni yuklab boʻlmadi. Barcha imkoniyatlarni koʻrish uchun “Imkoniyatlar” sahifasiga oʻting."
     },
     "explore": {
       "title": "Imkoniyatlar",
       "description": "Eʼlon qilingan barcha imkoniyatlarni qidiring va filtrlang.",
       "resultsCount": "Topildi: {count} ta imkoniyat",
-      "demoNote": "Hozircha roʻyxat demo maʼlumotlardan iborat, keyingi bosqichda real eʼlonlar qoʻshiladi.",
+      "demoNote": "Bu sahifadagi barcha eʼlonlar demo maʼlumot boʻlib, “Demo” belgisi bilan koʻrsatilgan.",
       "emptyTitle": "Hozircha imkoniyat yoʻq",
       "emptyBody": "Bazada eʼlon qilingan imkoniyat topilmadi. Keyinroq qayta tekshirib koʻring.",
       "setupTitle": "Maʼlumotlar bazasiga ulanib boʻlmadi",
       "setupBody": "Supabase kalitlarini .env.local fayliga qoʻshing, lokal bazani ishga tushiring va `npm run db:reset` bilan demo maʼlumotlarni yuklang.",
+      "loadErrorTitle": "Eʼlonlarni yuklab boʻlmadi",
+      "loadErrorBody": "Baza ulangan, lekin roʻyxat soʻrovi bajarilmadi. Bir ozdan keyin qayta urinib koʻring.",
+      "emptyAction": "Bosh sahifaga qaytish",
       "demoBadge": "Demo",
       "deadlineLabel": "Muddat",
       "rollingLabel": "Doimiy qabul",
       "unknownDeadline": "Muddat nomaʼlum",
+      "closedLabel": "Yopilgan",
+      "closesToday": "Bugun tugaydi",
+      "closesInDays": "{days} kun qoldi",
+      "verifiedLabel": "Tekshirilgan",
+      "organizationUnknown": "Tashkilot koʻrsatilmagan",
       "remoteLabel": "Masofadan",
       "hybridLabel": "Gibrid",
       "locationUnknown": "Manzil koʻrsatilmagan"

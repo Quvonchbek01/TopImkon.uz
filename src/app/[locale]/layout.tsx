@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { routing, type Locale } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
+import { THEME_COLORS } from '@/lib/theme';
 import { themeInitScript } from '@/lib/theme-script';
 
 /**
@@ -37,8 +38,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFAF4' },
-    { media: '(prefers-color-scheme: dark)', color: '#1A100A' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
   ],
 };
 
