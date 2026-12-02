@@ -4,11 +4,11 @@ TopImkon helps students and young people from Uzbekistan find scholarships,
 internships, exchange programmes and competitions in one place — in Uzbek,
 Russian and English.
 
-This repository is being built in stages. **Stage 1 (foundation) is complete**:
-the app shell, design system, three-language routing, placeholder routes, the
-design/contrast page and CI. The database, accounts, search and the admin panel
-arrive in the next stages. Read `AGENTS.md`, `PROGRESS.md` and `STAGE_PROMPTS.md`
-before changing anything.
+This repository is being built in stages. **Stages 1–2 are complete**: the app
+shell, design system, three-language routing, placeholder routes, the
+design/contrast page and CI, plus the MVP database schema with triggers, RLS and
+database tests. Accounts, search and the admin panel arrive in the next stages.
+Read `AGENTS.md`, `PROGRESS.md` and `STAGE_PROMPTS.md` before changing anything.
 
 ---
 
@@ -106,6 +106,7 @@ src/
     theme/                   theme provider + toggle
     ui/                      button, badge, card, input, skeleton
   lib/
+    database.types.ts        generated from the local schema (`npm run db:types`)
     design/tokens.ts         machine-readable mirror of the CSS tokens
     i18n/                    next-intl routing, request config, metadata helper
     opportunity/             taxonomy and type colours
@@ -116,8 +117,11 @@ src/
   messages/                  uz.json, ru.json, en.json (same keys, checked in CI)
   styles/tokens.css          design tokens as CSS variables (light + dark)
   proxy.ts                   locale routing (Next.js 16 `proxy` convention)
-tests/                       Vitest suites (messages, navigation, theme,
-                             opportunity types, contrast/tokens)
+supabase/
+  config.toml                local stack settings
+  migrations/                0001–0005: MVP schema, triggers and RLS
+tests/                       Vitest suites (unit tests + `db.test.ts` for RLS,
+                             daily limits, the nationality trigger and staff roles)
 scripts/check-i18n-keys.mjs  message-file parity check used by CI
 ```
 
@@ -134,7 +138,40 @@ scripts/check-i18n-keys.mjs  message-file parity check used by CI
   the old forms (`oʻ`, `gʻ`, `o'`, `g'`). Search will understand both spellings
   from Stage 5; stored listing text is never converted automatically.
 
-## 7. Design system
+## 7. Database (Supabase)
+
+Stage 2 adds the MVP schema. Migrations live in `supabase/migrations` (0001–0005) and are applied in order; never edit a migration that was already applied.
+
+### Local database
+
+1. Start Docker Desktop.
+2. `npm run supabase:start` — prints the API URL and keys.
+3. Put `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` into `.env.local`.
+4. `npm run db:reset` — applies every migration to a clean local database.
+5. `npm run db:types` — regenerates `src/lib/database.types.ts` after schema changes.
+
+### Hosted Supabase project
+
+1. Create a project at supabase.com.
+2. `npx supabase link --project-ref <project-ref>`.
+3. `npx supabase db push` — applies the same numbered migrations.
+4. Copy the project URL and keys into `.env.local` locally and into the hosting dashboard in production. Never commit them.
+
+### First admin
+
+Create the first user (the signup flow arrives in Stage 4, or add a user in the Supabase dashboard), copy its UUID, then run this in the SQL editor:
+
+```sql
+insert into public.admin_roles (user_id, role) values ('<user-uuid>', 'admin');
+```
+
+`admin_roles` is service-role only. The Stage 9 admin panel will manage roles; until then the SQL editor is the documented bootstrap path.
+
+### Database tests
+
+`npm test` loads `.env.local` and runs `tests/db.test.ts` against the local stack: guest visibility, cross-user isolation, the 6th report/suggestion limit, the `uzbekistan_eligible` trigger, and the editor/admin boundary. Without a running stack the suite is skipped. Do **not** run the seed against production; the seed arrives in Stage 3.
+
+## 8. Design system
 
 - Colours, spacing, radii and shadows are CSS variables in
   `src/styles/tokens.css`, mapped to Tailwind classes by the `@theme inline`
@@ -151,7 +188,7 @@ scripts/check-i18n-keys.mjs  message-file parity check used by CI
 - `tests/contrast.test.ts` fails if the CSS tokens, the TypeScript mirror or the
   AA contrast pairs drift apart.
 
-## 8. Hosting decision (Stage 1 spike)
+## 9. Hosting decision (Stage 1 spike)
 
 - **Vercel Hobby** is used for development and previews only. Its current terms
   restrict it to personal, non-commercial use.
@@ -168,14 +205,15 @@ scripts/check-i18n-keys.mjs  message-file parity check used by CI
   `.next/static` = 0.77 MB raw / 0.29 MB gzip. The real Vercel/Netlify deployment
   still has to be run from the owner's hosting account; see `PROGRESS.md`.
 
-## 9. What Stage 1 does not include
+## 10. What is not built yet
 
-Search results, listings, the database, accounts, saving, the admin panel and
-the Plus features are not built yet. Their routes exist with a translated title
-and a neutral "will be filled in a later stage" note. The `/dev/design` page is
-the only developer-facing screen and is hidden in production.
+The database schema and RLS exist, but there is no seed data, no login, no
+listing pages, no search and no admin panel yet. Their routes exist with a
+translated title and a neutral "will be filled in a later stage" note. The
+`/dev/design` page is the only developer-facing screen and is hidden in
+production.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Problem                                   | Fix                                                                                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

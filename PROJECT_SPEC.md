@@ -330,6 +330,9 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Stage 1: Next.js 16 renamed `middleware.ts` to `proxy.ts`; the project keeps locale routing in `src/proxy.ts` | The framework convention changed; the file stays tiny as required. Verified in `node_modules/next/dist/docs` |
 | 2026-12-02 | Stage 1: focus ring uses a 3px `--teal-500` outline plus a 2px background-coloured gap | DESIGN 6.1 asks for teal-500 focus on orange and cream; the gap keeps the ring visible on the orange hero band in both themes |
 | 2026-12-02 | Stage 1: production host is Netlify Free; Vercel Hobby is for development/previews only; Cloudflare Workers is not selected | Standard Next.js build, commercial use allowed, no 3 MB Worker cap. Measured output is ~2.16 MB gzip before Supabase/Zod/admin code, close to the Cloudflare limit; OpenNext support for Next 16 was not verified. The actual owner-account deployment remains an open item in PROGRESS.md |
+| 2026-12-02 | Stage 2: `opportunities.organization_id` is NOT NULL; the v2 sample leaves it nullable | PROJECT_SPEC.md section 5 requires an organization name for every listing; an orphan listing cannot be shown honestly |
+| 2026-12-02 | Stage 2: added `is_staff()` next to `is_admin()` for editor access | The admin matrix gives editors listing/report/suggestion rights; `is_admin()` stays admin-only |
+| 2026-12-02 | Stage 2: direct table reads allow published and archived listings; the Stage 5 search function excludes archived rows from lists | Archived detail pages stay reachable by direct link and are noindex, but lists never show them (PROJECT_SPEC.md section 4.8) |
 
 ---
 
