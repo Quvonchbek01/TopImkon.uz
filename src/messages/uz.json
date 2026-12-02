@@ -195,6 +195,101 @@
     "latin_america": "Lotin Amerikasi",
     "online": "Onlayn"
   },
+  "languageTests": {
+    "ielts": "IELTS",
+    "toefl_ibt": "TOEFL iBT",
+    "duolingo": "Duolingo English Test",
+    "cefr": "CEFR",
+    "testdaf": "TestDaF",
+    "topik": "TOPIK",
+    "jlpt": "JLPT",
+    "hsk": "HSK",
+    "torfl": "TORFL"
+  },
+  "filters": {
+    "title": "Filtrlar",
+    "open": "Filtrlar",
+    "openWithCount": "Filtrlar ({count})",
+    "close": "Yopiş",
+    "clear": "Tozalash",
+    "clearAll": "Barçasini tozalash",
+    "showResults": "{count} ta natijani körsatish",
+    "searchCountries": "Davlatlarni qidirish",
+    "groups": {
+      "types": "Tur",
+      "education_levels": "Ta’lim darajasi",
+      "fields": "Yönaliş",
+      "countries": "Davlat",
+      "regions": "Hudud",
+      "funding": "Moliyalaş",
+      "deadline": "Muddat",
+      "language": "Til",
+      "modes": "Format",
+      "verified": "Tekshirilgan"
+    },
+    "deadlineOptions": {
+      "week": "Bu hafta",
+      "month": "Bu oy",
+      "three_months": "Keyingi 3 oy",
+      "custom": "Öz muddati",
+      "rolling": "Doimiy qabul"
+    },
+    "customFrom": "Dan",
+    "customTo": "Gacha",
+    "languageTest": "Sertifikatim bor",
+    "languageScore": "Kamida ball",
+    "noLanguage": "Til testi şart emas",
+    "modeOptions": {
+      "onsite": "Ofisda",
+      "remote": "Masofadan",
+      "hybrid": "Gibrid"
+    },
+    "includeClosed": "Yopilganlarni ham körsatish",
+    "eligibleOnly": "Faqat menga moslar",
+    "verifiedOnly": "Faqat tekshirilganlar",
+    "quick": {
+      "fullyFunded": "Töliq moliyalaş",
+      "closingSoon": "Muddat yaqin",
+      "eligible": "Menga mos"
+    },
+    "activeLabel": "Faol filtrlar",
+    "removeFilter": "{label} filtrini öçiriş",
+    "noActive": "Faol filtrlar yöq"
+  },
+  "deadline": {
+    "closesToday": "Bugun yopiladi",
+    "closesIn": "{count} kundan keyin yopiladi",
+    "closesOn": "{date} da yopiladi",
+    "closed": "Yopilgan",
+    "rolling": "Doimiy qabul",
+    "yearly": "Har yili",
+    "noDeadline": "Aniq muddat yöq"
+  },
+  "funding": {
+    "fully_funded": "Töliq moliyalaş",
+    "partially_funded": "Qisman moliyalaş",
+    "stipend_paid": "Haq tölanadi",
+    "unfunded": "Moliyalaşsiz",
+    "unknown": "Moliyalaş noma’lum"
+  },
+  "save": {
+    "save": "Saqlash",
+    "saved": "Saqlangan",
+    "saveAria": "Bu imkoniyatni saqlash",
+    "savedAria": "Saqlanganlardan öçiriş",
+    "loginToSave": "Saqlash uçun kiriş"
+  },
+  "sort": {
+    "label": "Saralash",
+    "deadline": "Muddati yaqin",
+    "newest": "Eng yangi",
+    "saved": "Eng köp saqlangan"
+  },
+  "explore": {
+    "loadMore": "Köproq yuklash",
+    "noMore": "Barçasini kördingiz",
+    "retry": "Qayta uriniş"
+  },
   "footer": {
     "tagline": "Özbekistonlik talabalar va yoşlar uçun stipendiyalar, amaliyotlar va boşqa imkoniyatlar.",
     "navTitle": "Sahifalar",
@@ -215,6 +310,9 @@
       "exploreCta": "Barça imkoniyatlar",
       "signupCta": "Bepul röyxatdan ötiş",
       "shortcutsTitle": "Turlar böyiça qidiriş",
+      "closingSoonTitle": "Muddati yaqinlashganlar",
+      "featuredTitle": "Tavsiya etilganlar",
+      "seeAll": "Barçasini körish",
       "howTitle": "Qanday işlaydi",
       "howSubtitle": "Uç qadamda özingizga mos imkoniyatni toping.",
       "step1Title": "Profilni töldiring",
@@ -249,7 +347,8 @@
       "remoteLabel": "Masofadan",
       "locationUnknown": "Manzil körsatilmagan",
       "organizationUnknown": "Taşkilot körsatilmagan",
-      "demoBadge": "Demo"
+      "demoBadge": "Demo",
+      "verifiedLabel": "Jamoa tomonidan tekshirilgan"
     },
     "saved": {
       "title": "Saqlanganlar",

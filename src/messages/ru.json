@@ -195,6 +195,101 @@
     "latin_america": "Латинская Америка",
     "online": "Онлайн"
   },
+  "languageTests": {
+    "ielts": "IELTS",
+    "toefl_ibt": "TOEFL iBT",
+    "duolingo": "Duolingo English Test",
+    "cefr": "CEFR",
+    "testdaf": "TestDaF",
+    "topik": "TOPIK",
+    "jlpt": "JLPT",
+    "hsk": "HSK",
+    "torfl": "TORFL"
+  },
+  "filters": {
+    "title": "Фильтры",
+    "open": "Фильтры",
+    "openWithCount": "Фильтры ({count})",
+    "close": "Закрыть",
+    "clear": "Очистить",
+    "clearAll": "Очистить все",
+    "showResults": "Показать {count} результатов",
+    "searchCountries": "Поиск стран",
+    "groups": {
+      "types": "Тип",
+      "education_levels": "Уровень образования",
+      "fields": "Направление",
+      "countries": "Страна",
+      "regions": "Регион",
+      "funding": "Финансирование",
+      "deadline": "Дедлайн",
+      "language": "Язык",
+      "modes": "Формат",
+      "verified": "Проверенные"
+    },
+    "deadlineOptions": {
+      "week": "На этой неделе",
+      "month": "В этом месяце",
+      "three_months": "В ближайшие 3 месяца",
+      "custom": "Свой период",
+      "rolling": "Постоянный набор"
+    },
+    "customFrom": "С",
+    "customTo": "По",
+    "languageTest": "У меня есть сертификат",
+    "languageScore": "Баллов не менее",
+    "noLanguage": "Языковой тест не нужен",
+    "modeOptions": {
+      "onsite": "Очно",
+      "remote": "Удалённо",
+      "hybrid": "Гибрид"
+    },
+    "includeClosed": "Показывать закрытые",
+    "eligibleOnly": "Только то, что мне подходит",
+    "verifiedOnly": "Только проверенные",
+    "quick": {
+      "fullyFunded": "Полное финансирование",
+      "closingSoon": "Скоро дедлайн",
+      "eligible": "Подходит мне"
+    },
+    "activeLabel": "Активные фильтры",
+    "removeFilter": "Убрать фильтр {label}",
+    "noActive": "Нет активных фильтров"
+  },
+  "deadline": {
+    "closesToday": "Закрывается сегодня",
+    "closesIn": "Закрывается через {count} дн.",
+    "closesOn": "Закрывается {date}",
+    "closed": "Закрыто",
+    "rolling": "Постоянный набор",
+    "yearly": "Ежегодно",
+    "noDeadline": "Срок не указан"
+  },
+  "funding": {
+    "fully_funded": "Полное финансирование",
+    "partially_funded": "Частичное финансирование",
+    "stipend_paid": "Оплачиваемая стипендия",
+    "unfunded": "Без финансирования",
+    "unknown": "Финансирование не указано"
+  },
+  "save": {
+    "save": "Сохранить",
+    "saved": "Сохранено",
+    "saveAria": "Сохранить эту возможность",
+    "savedAria": "Убрать из сохранённых",
+    "loginToSave": "Войдите, чтобы сохранить"
+  },
+  "sort": {
+    "label": "Сортировка",
+    "deadline": "Сначала ближайшие",
+    "newest": "Сначала новые",
+    "saved": "Чаще сохраняют"
+  },
+  "explore": {
+    "loadMore": "Загрузить ещё",
+    "noMore": "Вы всё посмотрели",
+    "retry": "Повторить"
+  },
   "footer": {
     "tagline": "Стипендии, стажировки и другие возможности для студентов и молодёжи Узбекистана.",
     "navTitle": "Страницы",
@@ -214,7 +309,10 @@
       "searchPlaceholder": "Например: магистратура с полным финансированием",
       "exploreCta": "Все возможности",
       "signupCta": "Бесплатная регистрация",
-      "shortcutsTitle": "Поиск по типам",
+      "shortcutsTitle": "Поиск по типу",
+      "closingSoonTitle": "Скоро дедлайн",
+      "featuredTitle": "Рекомендуем",
+      "seeAll": "Смотреть все",
       "howTitle": "Как это работает",
       "howSubtitle": "Найдите подходящую возможность за три шага.",
       "step1Title": "Заполните профиль",
@@ -249,7 +347,8 @@
       "remoteLabel": "Удалённо",
       "locationUnknown": "Место не указано",
       "organizationUnknown": "Организация не указана",
-      "demoBadge": "Демо"
+      "demoBadge": "Демо",
+      "verifiedLabel": "Проверено командой"
     },
     "saved": {
       "title": "Сохранённые",

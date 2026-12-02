@@ -1,14 +1,14 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Clock3 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { OpportunityCard } from '@/components/opportunity/opportunity-card';
 import { SearchForm } from '@/components/search/search-form';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/i18n/navigation';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
+import { fetchHomeSections } from '@/lib/search/home';
 import { typeSurfaceClass } from '@/lib/opportunity/type-color';
 import type { OpportunityType } from '@/lib/opportunity/types';
-
-/** The locale layout already provides the home title and description. */
 
 /** Hero shortcuts: six of the fourteen types, the most searched ones. */
 const shortcuts: OpportunityType[] = [
@@ -33,14 +33,26 @@ const trust = [
 ] as const;
 
 /**
- * Home screen (Stage 1). The closing-soon strip and featured listings are added
- * in Stage 6 when the Explore data layer exists; this page stays honest until
- * then and does not show fake cards.
+ * Home screen (Stage 6): hero search, type shortcuts, the closing-soon strip,
+ * featured listings, "How it works" and trust numbers. Listings come from the
+ * search RPC so lifecycle and sorting rules match Explore.
  */
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const locale = await requireLocale(params);
   const t = await getTranslations('pages.home');
   const tTypes = await getTranslations('types');
+
+  let sections: Awaited<ReturnType<typeof fetchHomeSections>> | null = null;
+  try {
+    sections = await fetchHomeSections();
+  } catch (error) {
+    console.error('[home] could not load sections', error);
+  }
+
+  const closingSoon = sections?.closingSoon ?? [];
+  const featured = sections?.featured ?? [];
 
   return (
     <>
@@ -93,6 +105,51 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
           </ul>
         </div>
       </section>
+
+      {/* Closing soon strip. */}
+      {closingSoon.length > 0 ? (
+        <section className="pt-12 lg:pt-16">
+          <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                <Clock3 aria-hidden="true" className="size-6 text-orange-600" />
+                {t('closingSoonTitle')}
+              </h2>
+              <Button asChild variant="ghost" size="sm" className="text-teal-700">
+                <Link href="/explore?sort=deadline">
+                  {t('seeAll')}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </Button>
+            </div>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {closingSoon.map((hit) => (
+                <li key={hit.id} className="h-full">
+                  <OpportunityCard hit={hit} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Featured. */}
+      {featured.length > 0 ? (
+        <section className="pt-12 lg:pt-16">
+          <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              {t('featuredTitle')}
+            </h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((hit) => (
+                <li key={hit.id} className="h-full">
+                  <OpportunityCard hit={hit} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* How it works. */}
       <section className="bg-peach-50">

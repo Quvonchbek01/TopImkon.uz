@@ -195,6 +195,101 @@
     "latin_america": "Latin America",
     "online": "Online"
   },
+  "languageTests": {
+    "ielts": "IELTS",
+    "toefl_ibt": "TOEFL iBT",
+    "duolingo": "Duolingo English Test",
+    "cefr": "CEFR",
+    "testdaf": "TestDaF",
+    "topik": "TOPIK",
+    "jlpt": "JLPT",
+    "hsk": "HSK",
+    "torfl": "TORFL"
+  },
+  "filters": {
+    "title": "Filters",
+    "open": "Filters",
+    "openWithCount": "Filters ({count})",
+    "close": "Close",
+    "clear": "Clear",
+    "clearAll": "Clear all",
+    "showResults": "Show {count} results",
+    "searchCountries": "Search countries",
+    "groups": {
+      "types": "Type",
+      "education_levels": "Education level",
+      "fields": "Field of study",
+      "countries": "Country",
+      "regions": "Region",
+      "funding": "Funding",
+      "deadline": "Deadline",
+      "language": "Language",
+      "modes": "Format",
+      "verified": "Verified"
+    },
+    "deadlineOptions": {
+      "week": "This week",
+      "month": "This month",
+      "three_months": "Next 3 months",
+      "custom": "Custom range",
+      "rolling": "Rolling"
+    },
+    "customFrom": "From",
+    "customTo": "To",
+    "languageTest": "I have a test",
+    "languageScore": "Score at least",
+    "noLanguage": "No language test needed",
+    "modeOptions": {
+      "onsite": "Onsite",
+      "remote": "Remote",
+      "hybrid": "Hybrid"
+    },
+    "includeClosed": "Include closed",
+    "eligibleOnly": "Only what I am eligible for",
+    "verifiedOnly": "Verified only",
+    "quick": {
+      "fullyFunded": "Fully funded",
+      "closingSoon": "Closing soon",
+      "eligible": "Eligible for me"
+    },
+    "activeLabel": "Active filters",
+    "removeFilter": "Remove {label}",
+    "noActive": "No active filters"
+  },
+  "deadline": {
+    "closesToday": "Closes today",
+    "closesIn": "Closes in {count} days",
+    "closesOn": "Closes on {date}",
+    "closed": "Closed",
+    "rolling": "Rolling",
+    "yearly": "Yearly",
+    "noDeadline": "No fixed deadline"
+  },
+  "funding": {
+    "fully_funded": "Fully funded",
+    "partially_funded": "Partially funded",
+    "stipend_paid": "Paid stipend",
+    "unfunded": "No funding",
+    "unknown": "Funding unknown"
+  },
+  "save": {
+    "save": "Save",
+    "saved": "Saved",
+    "saveAria": "Save this opportunity",
+    "savedAria": "Remove from saved",
+    "loginToSave": "Log in to save"
+  },
+  "sort": {
+    "label": "Sort",
+    "deadline": "Deadline soonest",
+    "newest": "Newest",
+    "saved": "Most saved"
+  },
+  "explore": {
+    "loadMore": "Load more",
+    "noMore": "You have seen everything",
+    "retry": "Try again"
+  },
   "footer": {
     "tagline": "Scholarships, internships and other opportunities for students and young people from Uzbekistan.",
     "navTitle": "Pages",
@@ -215,6 +310,9 @@
       "exploreCta": "Browse all opportunities",
       "signupCta": "Create a free account",
       "shortcutsTitle": "Browse by type",
+      "closingSoonTitle": "Closing soon",
+      "featuredTitle": "Featured",
+      "seeAll": "See all",
       "howTitle": "How it works",
       "howSubtitle": "Find the opportunity that fits you in three steps.",
       "step1Title": "Fill in your profile",
@@ -249,7 +347,8 @@
       "remoteLabel": "Remote",
       "locationUnknown": "Location not stated",
       "organizationUnknown": "Organization not stated",
-      "demoBadge": "Demo"
+      "demoBadge": "Demo",
+      "verifiedLabel": "Verified by the team"
     },
     "saved": {
       "title": "Saved",

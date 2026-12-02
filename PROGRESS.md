@@ -2,8 +2,8 @@
 
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 120 lines. A new chat can resume from this file alone.
 
-**Last updated:** 2026-12-02
-**Current stage:** Stage 5 done (next: Stage 6 — Explore and Home UI)
+**Last updated:** 2026-12-03
+**Current stage:** Stage 6 done (next: Stage 7 — Detail page and eligibility)
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -15,7 +15,7 @@
 | 3 | Seed data and helpers | done | 40 demo listings + 120 translations, Supabase clients, Zod schemas, `/api/health`, temporary `/explore`, pg_cron archive job |
 | 4 | Auth, profile, onboarding | done | email/password, Google button, reset + update-password page, session proxy, 3-step onboarding, full profile, export, delete; post-audit fixes applied |
 | 5 | Search backend and URL filters | done | migration 0007: `normalize_uz`, trigger-maintained `search_text`/`search_vector`, 10 filters, facets, keyset cursor, lifecycle, eligibility pre-filter; URL parser/serializer; 31 DB/search tests; p95 235 ms |
-| 6 | Explore and Home UI | todo | |
+| 6 | Explore and Home UI | done | Explore: quick chips, bottom sheet + desktop sidebar, active chips, sort, infinite scroll, skeleton/empty/error; OpportunityCard (DESIGN 6.2); Home hero + closing-soon + featured; browser-verified |
 | 7 | Detail page and eligibility | todo | |
 | 8 | Saved, suggest, report | todo | |
 | 9 | Admin panel (core) | todo | |
@@ -85,11 +85,11 @@ Status values: todo / in progress / Part A done / done.
   Stage 12 or as soon as an account is available.
 - Home closing-soon/featured strips depend on the Explore data layer (Stage 6).
 - `/dev/design` must be removed or protected before launch (Stage 11).
-- Search backend is complete but has no UI yet: Stage 6 wires it into Explore and
-  Home. Search p95 on the 40 seed rows is 235 ms (target 400 ms); query-heavy
-  scenarios take 200–320 ms because every facet re-runs the match predicate.
-  Revisit with a single-scan facet query if p95 approaches the target at 20k rows.
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
+- The detail page (`/opportunities/[slug]`) is still the Stage 3 placeholder;
+  the full page, eligibility checklist and JSON-LD arrive in Stage 7. Cards link
+  there already.
+- Save/unsave buttons are not wired yet: cards show no bookmark until Stage 8.
 - Google OAuth and Brevo SMTP are coded but **untested** locally (no credentials).
   The README has the setup; local email uses Supabase Mailpit, confirmations off.
 - Password reset is verified end to end locally through Mailpit (email → callback
@@ -140,6 +140,18 @@ and drops master-only rows. `npm run bench:search` over 200 requests:
 **p50 75.7 ms, p95 235.0 ms, p99 303.5 ms** (target p95 < 400 ms). `npm run check`
 passes with **117 tests** (31 database/search tests); the webpack build passes.
 
+Stage 6 verification on 2026-12-03 (browser): `/uz/explore` renders the search
+field, quick chips, sort menu and results grid with no console errors. Quick
+chips rewrite the URL (`?funding=fully_funded&deadline=week`); the mobile bottom
+sheet opens with all ten filter groups, and four filters (master type, fully
+funded, Europe, next 3 months) combine in one session → 1 matching result; "Show
+N results" closes the sheet. Sort (`?sort=newest`) and infinite scroll (38/38
+cards) work. Typo "scolarship" → 9 results; all four alphabet spellings →
+identical 3 results; closed Warsaw hidden by default and shown with `closed=1`.
+`/uz` home shows the hero, type shortcuts, closing-soon strip and featured with
+no console errors. `npm run check` passes with **124 tests**; the webpack build
+passes.
+
 ## Next stage
 
-Stage 6 — Explore and Home UI.
+Stage 7 — Detail page and eligibility.
