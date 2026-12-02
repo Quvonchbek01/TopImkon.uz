@@ -79,8 +79,8 @@ Status values: todo / in progress / Part A done / done.
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
 - Google OAuth and Brevo SMTP are coded but **untested** locally (no credentials).
   The README has the setup; local email uses Supabase Mailpit, confirmations off.
-- Password reset now has a real `/{locale}/auth/update-password` step; actual
-  email delivery to a test inbox still needs Brevo configured.
+- Password reset is verified end to end locally through Mailpit (email → callback
+  → new password); production delivery still needs Brevo configured.
 - No first admin row exists yet; the README documents the SQL bootstrap.
 
 ## How to run the project
@@ -108,11 +108,12 @@ Theme and language switching worked. The post-Stage-4 audit added the
 update-password page, `token_hash` callback support, the avatar picture and the
 "no certificate" marker. Browser check on 2026-12-02: a fresh user signed up,
 finished onboarding, saved the profile (47%), set a certificate to "none" (score
-and date fields hidden, no completeness points), opened `/uz/auth/update-password`,
-saved a new password, signed out and logged in with it; a guest opening
-`/uz/auth/update-password` was sent to login with `?next=`. The test account was
-deleted afterwards. `typecheck`, lint, i18n (268 keys × 3), Prettier, the webpack
-production build and **73 tests** (9 database tests) pass.
+and date fields hidden, no completeness points), requested a real reset email
+(Mailpit), followed its link through the callback, saved a new password, signed
+out and logged in with it; a guest opening `/uz/auth/update-password` was sent to
+login with `?next=`. Test accounts were deleted afterwards. `typecheck`, lint,
+i18n (268 keys × 3), Prettier, the webpack production build and **73 tests**
+(9 database tests) pass.
 
 ## Next stage
 
