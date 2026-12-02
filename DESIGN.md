@@ -124,7 +124,7 @@ Hand-calculated ratios (approximate, verify in Stage 1):
 ## 3. Typography
 
 - **Font:** **Manrope** (variable) for everything; supports Latin, Latin Extended and Cyrillic. Load via `next/font` (self-hosted).
-- **Critical test:** Uzbek Latin uses `oʻ`, `gʻ` (U+02BB) and `ʼ` (U+02BC). Render a test page with "Oʻzbekiston, gʻoya, maʼlumot, ЎЗБЕКИСТОН, Tashkent" and confirm all glyphs show correctly in every weight used. If any glyph falls back, switch to a font that has it (for example Onest or Inter) and log the decision.
+- **Critical test:** the new Uzbek Latin alphabet (law of 21 Oct 2026) uses `Ö ö`, `Ğ ğ`, `Ş ş`, `Ç ç` and the apostrophe `’`. Render a test page with "Özbekiston, ğoya, ma’lumot, Şahar, Çilonzor, ÖĞŞÇ öğşç, ЎЗБЕКИСТОН, Tashkent" and confirm all glyphs show correctly in every weight used, including bold and uppercase. Also render the old forms (oʻ gʻ, U+02BB) because user content may still contain them. If any glyph falls back to another font, switch to a font that has it (for example Onest or Inter) and log the decision.
 - Scale (mobile / desktop):
 
 | Style | Size / line height | Weight |

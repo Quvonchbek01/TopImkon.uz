@@ -223,6 +223,7 @@ create table audit_log (id bigserial primary key, actor uuid, action text, entit
 ## 6. Search architecture [MVP]
 
 - `search_text` concatenates title, organization, summary, country names, fields in uz/ru/en, passed through `unaccent` and lowercased.
+- **Two Uzbek spellings coexist** (the old oʻ gʻ sh ch and the new ö ğ ş ç, law in force about April 2027). One SQL function `normalize_uz(text)` maps every spelling (oʻ, o‘, o', o` -> ö; gʻ, g‘, g', g` -> ğ; sh -> ş; ch -> ç) to one canonical form. It is applied to the Uzbek part of `search_text` and to every search query (the raw query is also tried). Typing without special characters ("ozbekiston") must still match through trigram similarity. This is the **only** implementation (no TypeScript twin); SQL fixture tests cover tricky words (ishchi/işçi, mas’ul, Washington, Cambridge, ng). Stored listing text is never auto-converted, because it can contain foreign names.
 - **Uzbek has no built-in Postgres dictionary:** use the `simple` configuration plus **trigram similarity** (typo tolerance, partial words). Use `russian` for Russian and `english` for English; build a weighted tsvector (title A, organization B, summary C).
 - Query = websearch tsquery OR trigram similarity above threshold; rank = ts_rank + similarity.
 - Filters are plain SQL predicates on indexed columns. Facet counts come from the same query with each filter group excluded in turn (inside the RPC).
@@ -324,6 +325,7 @@ create table audit_log (id bigserial primary key, actor uuid, action text, entit
 
 - `next-intl`, routes `/uz`, `/ru`, `/en`, default `uz`; `hreflang` and alternates in metadata.
 - Message files are the only source of UI text; CI fails if a key exists in one language but not another.
+- `uz.json` is written in the **new Uzbek alphabet** (ö ğ ş ç, apostrophe ’). A CI check fails if `uz.json` contains the old forms (oʻ, gʻ, o', g').
 - Listing content fallback: user locale -> en -> any.
 
 ---

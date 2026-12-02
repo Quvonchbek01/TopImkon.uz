@@ -129,7 +129,10 @@ scripts/check-i18n-keys.mjs  message-file parity check used by CI
   components or `getTranslations` in server components.
 - `npm run i18n:check` fails when a key is missing in one language, a value is
   empty, or ICU placeholders differ between languages.
-- Uzbek Latin uses `oʻ` and `gʻ` (U+02BB) and `ʼ` (U+02BC).
+- Uzbek uses the **new Latin alphabet** (`ö`, `ğ`, `ş`, `ç`) and the apostrophe
+  `’` (law No. O‘RQ-1184). `npm run i18n:check` fails if `uz.json` still contains
+  the old forms (`oʻ`, `gʻ`, `o'`, `g'`). Search will understand both spellings
+  from Stage 5; stored listing text is never converted automatically.
 
 ## 7. Design system
 

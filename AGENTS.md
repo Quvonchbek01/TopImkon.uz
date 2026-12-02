@@ -57,7 +57,8 @@ At the end of every stage, update `PROGRESS.md`: stage status table, decisions m
 - **One source of truth for eligibility:** the TypeScript function. SQL may only hold the coarse pre-filter described in ARCHITECTURE.md section 7, covered by a shared-fixture test. Never write a second full implementation.
 - Database changes only as new numbered migration files in `supabase/migrations/`. Never edit a migration that was already applied. Every table has RLS enabled in the same migration that creates it.
 - No secrets in code or in git. Use `.env.local`; keep `.env.example` up to date. Server-only keys never appear in client code.
-- All UI text goes through `next-intl` message files (uz, ru, en). No hardcoded strings. Uzbek is Latin script and uses the characters oʻ and gʻ (U+02BB).
+- All UI text goes through `next-intl` message files (uz, ru, en). No hardcoded strings.
+- **Uzbek alphabet (law No. O‘RQ-1184, signed 21 Oct 2026, in force about April 2027):** all Uzbek UI text, emails and generated posts use the NEW Latin alphabet: `ö`, `ğ`, `ş`, `ç` (replacing oʻ, gʻ, sh, ch), plus the apostrophe `’` (as in ma’lumot). Never write the old forms in new text. Search must still understand both spellings (ARCHITECTURE.md section 6). Do not blindly convert existing text: names like "Washington" or "Cambridge" must not change.
 - **Free-first:** use only services tagged [MVP] (or [PLUS] in Plus stages) in ARCHITECTURE.md section 2. Never add a paid or trial-only service. If one seems needed, propose a free alternative and log it.
 - **Portable:** only standard Next.js features; no Vercel-only products; keep `middleware.ts` tiny.
 - Follow DESIGN.md tokens. Never use raw hex in components. **No green anywhere in the UI.**

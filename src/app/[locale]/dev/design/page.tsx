@@ -178,7 +178,11 @@ export default async function DesignPage({ params }: { params: LocaleParams }) {
       <Section title={t('glyphTitle')}>
         <div className="rounded-md border border-border bg-card p-5">
           <p className="text-lg font-medium text-foreground">{t('glyphSample')}</p>
+          <p className="mt-2 text-lg font-extrabold text-foreground">{t('glyphSample')}</p>
           <p className="mt-2 text-sm text-muted-foreground">{t('glyphNote')}</p>
+          {/* Old forms stay here on purpose: user content may still contain them. */}
+          <p className="mt-4 text-sm text-muted-foreground">{t('glyphOldLabel')}</p>
+          <p className="text-lg font-medium text-foreground">Oʻzbekiston, gʻoya, maʼlumot</p>
         </div>
       </Section>
 

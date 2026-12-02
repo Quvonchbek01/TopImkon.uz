@@ -10,7 +10,7 @@
 
 | Stage | Name | Status | Notes |
 |---|---|---|---|
-| 1 | Foundation + hosting test | done | app shell, tokens, i18n, MVP routes, design/contrast page, CI; hosting decision logged |
+| 1 | Foundation + hosting test | done | app shell, tokens, i18n in the new Uzbek alphabet, MVP routes, design/contrast page, CI; hosting decision logged |
 | 2 | Database schema and security | todo | |
 | 3 | Seed data and helpers | todo | |
 | 4 | Auth, profile, onboarding | todo | |
@@ -40,6 +40,10 @@ Status values: todo / in progress / Part A done / done.
   Cloudflare Workers not selected (size risk, OpenNext/Next 16 unverified).
 - `deadline_type` default is `unknown`, never `fixed`.
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
+- **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
+  apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
+  `uz.json`. Search will accept old and new spellings through `normalize_uz`
+  (Stage 5); listing text is never auto-converted.
 - The v2 documents are the source of truth; the v1 implementation is archived at tag
   `archive/v1-stage1-2` (commit `58b8fec`) and is not used.
 
@@ -68,11 +72,12 @@ npm run build
 
 On a low-RAM Windows machine: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 
-Verification on 2026-12-02: typecheck, lint, i18n (129 keys × 3), 28 unit tests,
-Prettier and the production build pass. The design page reports 0 contrast failures
-in both themes. The app was checked in uz/ru/en, light/dark and at 360px
-(`scrollWidth === clientWidth`, no horizontal overflow). Uzbek glyphs `oʻ gʻ ʼ`
-render in Manrope on `/uz/dev/design`.
+Verification on 2026-12-02: typecheck, lint, i18n (new Uzbek alphabet, 130 keys × 3),
+29 unit tests, Prettier and the production build pass. The design page reports 0 contrast
+failures in both themes. The app was checked in uz/ru/en, light/dark and at 360px
+(`scrollWidth === clientWidth`, no horizontal overflow). The new alphabet glyphs
+`ö ğ ş ç ’` render in Manrope, and the design page also renders the old forms
+`oʻ gʻ ʼ` for user content.
 
 ## Next stage
 

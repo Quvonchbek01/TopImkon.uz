@@ -60,7 +60,8 @@ Build:
 
 Acceptance:
 - npm run dev shows the home page in 3 languages, light and dark.
-- Uzbek characters oʻ gʻ render correctly in the chosen font.
+- The Uzbek UI text (uz.json) is written in the NEW alphabet (ö ğ ş ç, apostrophe ’), and a CI check rejects the old forms (oʻ, gʻ, o', g') in uz.json.
+- The glyph test text from DESIGN.md section 3 (ö ğ ş ç, uppercase and bold too, plus the old oʻ gʻ forms) renders correctly in the chosen font.
 - The contrast table shows every listed pair at AA or better.
 - Hosting decision is logged. typecheck, lint, test, build all pass.
 ```
@@ -126,11 +127,13 @@ Stage 5: Search backend. Follow AGENTS.md. Review Stage 4 first.
 Build (PROJECT_SPEC.md sections 4.8 and 8; ARCHITECTURE.md section 6):
 - Final search_opportunities RPC: full-text (Russian/English configs; simple + trigram for Uzbek), the 10 MVP filters, sorting (deadline soonest, newest, most saved), keyset pagination, facet counts, lifecycle rules (open by default, include closed on request, archived never).
 - The coarse eligibility pre-filter for the "only what I am eligible for" toggle (ARCHITECTURE.md section 7).
+- The SQL function normalize_uz (ARCHITECTURE.md section 6) applied to indexed Uzbek text and to every query, with SQL fixture tests (ishchi/işçi, mas’ul, Washington, Cambridge, ng, typing without special characters).
 - src/lib/search: URL <-> filter parser/serializer with Zod and unit tests.
 - SQL tests on fixtures. Measure search p95 on the seed data and report it.
 
 Acceptance:
 - Typo test: "scolarship" and "stipendya" still return relevant results.
+- Alphabet test: "özbekiston", "oʻzbekiston", "o'zbekiston" and "ozbekiston" return the same results.
 - Closed and archived listings never appear by default.
 - p95 under 400 ms on seed data (report the measurement).
 ```
@@ -195,6 +198,7 @@ Build (PROJECT_SPEC.md section 11; DESIGN.md 6.12):
 - Listing CRUD with translation tabs, draft/publish, verify toggle (sets last_verified_at), feature toggle, duplicate warning, Preview button for drafts. Revalidate cached pages on publish.
 - Reports queue (dismiss, hide, archive) and suggestions queue (convert to draft, reject).
 - Audit log for every admin action.
+- In the listing form, show a warning (not an automatic conversion) when Uzbek text contains old forms (oʻ, gʻ), so the editor can write the new alphabet by hand.
 
 Acceptance:
 - Acceptance criterion 7 passes: a non-admin cannot reach any admin page or action (tested).
@@ -212,7 +216,7 @@ Build (PROJECT_SPEC.md sections 6 and 11):
 
 Acceptance:
 - Acceptance criterion 6 passes with a 100-row sample CSV that includes deliberate errors.
-- The generated post is under Telegram's message length limit and reads naturally in Uzbek.
+- The generated post is under Telegram's message length limit and reads naturally in Uzbek, written in the new alphabet (ö ğ ş ç, apostrophe ’) for all fixed template words.
 ```
 
 ## Stage 11: Hardening

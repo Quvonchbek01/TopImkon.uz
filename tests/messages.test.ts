@@ -72,6 +72,18 @@ describe('message files', () => {
     }
   });
 
+  it('writes the Uzbek file in the new Latin alphabet', () => {
+    const raw = readFileSync(join(MESSAGES_DIR, 'uz.json'), 'utf8');
+
+    for (const oldForm of ['\u02BB', '\u02BC', "o'", "g'", "O'", "G'"]) {
+      expect(raw, `uz.json still contains ${JSON.stringify(oldForm)}`).not.toContain(oldForm);
+    }
+
+    for (const newLetter of ['\u00F6', '\u011F', '\u015F', '\u00E7', '\u2019']) {
+      expect(raw, `uz.json is missing ${newLetter}`).toContain(newLetter);
+    }
+  });
+
   it('translate every navigation, type and home label', () => {
     for (const locale of LOCALES) {
       for (const key of ['nav.home', 'nav.explore', 'nav.saved', 'nav.profile']) {

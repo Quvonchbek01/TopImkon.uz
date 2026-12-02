@@ -1,47 +1,47 @@
 {
   "common": {
-    "skipToContent": "Asosiy kontentga oʻtish",
+    "skipToContent": "Asosiy kontentga ötiş",
     "loading": "Yuklanmoqda…",
     "errorTitle": "Xatolik yuz berdi",
-    "errorBody": "Sahifani yuklab boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
-    "retry": "Qayta urinish",
+    "errorBody": "Sahifani yuklab bölmadi. Internetni tekşirib, qayta urinib köring.",
+    "retry": "Qayta uriniş",
     "notFoundTitle": "Sahifa topilmadi",
-    "notFoundBody": "Bu manzil mavjud emas yoki koʻchirilgan.",
-    "backHome": "Bosh sahifaga qaytish",
-    "comingSoon": "Bu sahifa keyingi bosqichlarda toʻldiriladi."
+    "notFoundBody": "Bu manzil mavjud emas yoki köçirilgan.",
+    "backHome": "Boş sahifaga qaytiş",
+    "comingSoon": "Bu sahifa keyingi bosqiçlarda töldiriladi."
   },
   "nav": {
     "primary": "Asosiy navigatsiya",
-    "home": "Bosh sahifa",
+    "home": "Boş sahifa",
     "explore": "Imkoniyatlar",
     "saved": "Saqlanganlar",
     "profile": "Profil",
     "about": "Loyiha haqida",
-    "suggest": "Imkoniyat taklif qilish",
-    "admin": "Boshqaruv",
+    "suggest": "Imkoniyat taklif qiliş",
+    "admin": "Boşqaruv",
     "account": "Hisob menyusi",
-    "login": "Kirish",
+    "login": "Kiriş",
     "menu": "Menyu",
-    "openMenu": "Menyuni ochish",
-    "closeMenu": "Menyuni yopish"
+    "openMenu": "Menyuni oçiş",
+    "closeMenu": "Menyuni yopiş"
   },
   "language": {
     "label": "Til",
-    "uz": "Oʻzbekcha",
+    "uz": "Özbekça",
     "ru": "Русский",
     "en": "English"
   },
   "theme": {
-    "label": "Koʻrinish",
-    "light": "Yorugʻ",
-    "dark": "Qorongʻi",
+    "label": "Köriniş",
+    "light": "Yoruğ",
+    "dark": "Qoronği",
     "system": "Tizim",
-    "switchLabel": "Koʻrinishni almashtirish"
+    "switchLabel": "Körinişni almaştiriş"
   },
   "search": {
     "label": "Qidiruv",
     "placeholder": "Kasb, dastur yoki davlat",
-    "submit": "Qidirish"
+    "submit": "Qidiriş"
   },
   "types": {
     "internship": "Amaliyot",
@@ -49,45 +49,45 @@
     "scholarship_bachelor": "Bakalavr stipendiyasi",
     "scholarship_master": "Magistratura stipendiyasi",
     "scholarship_phd": "PhD stipendiyasi",
-    "exchange": "Almashinuv dasturi",
+    "exchange": "Almaşinuv dasturi",
     "fellowship": "Fellowship",
     "research_program": "Tadqiqot dasturi",
     "grant": "Grant",
     "competition": "Tanlov",
     "conference": "Konferensiya",
     "volunteering": "Volontyorlik",
-    "job_entry": "Boshlangʻich ish",
+    "job_entry": "Boşlanğiç iş",
     "course": "Kurs"
   },
   "footer": {
-    "tagline": "Oʻzbekistonlik talabalar va yoshlar uchun stipendiyalar, amaliyotlar va boshqa imkoniyatlar.",
+    "tagline": "Özbekistonlik talabalar va yoşlar uçun stipendiyalar, amaliyotlar va boşqa imkoniyatlar.",
     "navTitle": "Sahifalar",
     "legalTitle": "Hujjatlar",
     "about": "Loyiha haqida",
     "explore": "Imkoniyatlar",
-    "suggest": "Imkoniyat taklif qilish",
+    "suggest": "Imkoniyat taklif qiliş",
     "privacy": "Maxfiylik siyosati",
-    "terms": "Foydalanish shartlari",
+    "terms": "Foydalaniş şartlari",
     "contact": "Aloqa",
-    "copyright": "© {year} TopImkon.uz — barcha imkoniyatlar bir joyda."
+    "copyright": "© {year} TopImkon.uz — barça imkoniyatlar bir joyda."
   },
   "pages": {
     "home": {
-      "title": "Oʻzingizga mos imkoniyatni toping",
-      "subtitle": "Stipendiyalar, amaliyotlar, almashinuv dasturlari va tanlovlar — Oʻzbekistonlik talabalar va yoshlar uchun bir joyda.",
-      "searchPlaceholder": "Masalan: toʻliq moliyalashtiriladigan magistratura",
-      "exploreCta": "Barcha imkoniyatlar",
-      "signupCta": "Bepul roʻyxatdan oʻtish",
-      "shortcutsTitle": "Turlar boʻyicha qidirish",
-      "howTitle": "Qanday ishlaydi",
-      "howSubtitle": "Uch qadamda oʻzingizga mos imkoniyatni toping.",
-      "step1Title": "Profilni toʻldiring",
-      "step1Body": "Taʼlim darajasi, yoʻnalish va qiziqishlaringizni belgilang.",
+      "title": "Özingizga mos imkoniyatni toping",
+      "subtitle": "Stipendiyalar, amaliyotlar, almaşinuv dasturlari va tanlovlar — Özbekistonlik talabalar va yoşlar uçun bir joyda.",
+      "searchPlaceholder": "Masalan: töliq moliyalaştiriladigan magistratura",
+      "exploreCta": "Barça imkoniyatlar",
+      "signupCta": "Bepul röyxatdan ötiş",
+      "shortcutsTitle": "Turlar böyiça qidiriş",
+      "howTitle": "Qanday işlaydi",
+      "howSubtitle": "Uç qadamda özingizga mos imkoniyatni toping.",
+      "step1Title": "Profilni töldiring",
+      "step1Body": "Ta’lim darajasi, yönaliş va qiziqişlaringizni belgilang.",
       "step2Title": "Mos imkoniyatlarni oling",
-      "step2Body": "Sizga mos stipendiya, amaliyot va tanlovlar roʻyxati shakllanadi.",
-      "step3Title": "Muddatni oʻtkazib yubormang",
-      "step3Body": "Saqlang, tekshiring va arizani kuzatib boring.",
-      "trustTitle": "Bir qarashda",
+      "step2Body": "Sizga mos stipendiya, amaliyot va tanlovlar röyxati şakllanadi.",
+      "step3Title": "Muddatni ötkazib yubormang",
+      "step3Body": "Saqlang, tekşiring va arizani kuzatib boring.",
+      "trustTitle": "Bir qaraşda",
       "trust1Value": "14",
       "trust1Label": "imkoniyat turi",
       "trust2Value": "3",
@@ -97,83 +97,84 @@
     },
     "explore": {
       "title": "Imkoniyatlar",
-      "description": "Eʼlon qilingan barcha imkoniyatlarni qidiring va filtrlang."
+      "description": "E’lon qilingan barça imkoniyatlarni qidiring va filtrlang."
     },
     "saved": {
       "title": "Saqlanganlar",
-      "description": "Keyinroq koʻrish uchun saqlagan imkoniyatlaringiz."
+      "description": "Keyinroq köriş uçun saqlagan imkoniyatlaringiz."
     },
     "profile": {
       "title": "Profil",
-      "description": "Maʼlumotlaringiz, tillar, qiziqishlar va koʻrinish sozlamalari."
+      "description": "Ma’lumotlaringiz, tillar, qiziqişlar va köriniş sozlamalari."
     },
     "onboarding": {
-      "title": "Tanishuv",
-      "description": "Uch qisqa qadamda profilingizni toʻldiring."
+      "title": "Tanişuv",
+      "description": "Uç qisqa qadamda profilingizni töldiring."
     },
     "login": {
-      "title": "Kirish",
+      "title": "Kiriş",
       "description": "Hisobingizga email yoki Google orqali kiring."
     },
     "signup": {
-      "title": "Roʻyxatdan oʻtish",
-      "description": "Bepul hisob yaratib, shaxsiy tavsiyalarni oling."
+      "title": "Röyxatdan ötiş",
+      "description": "Bepul hisob yaratib, şaxsiy tavsiyalarni oling."
     },
     "reset": {
-      "title": "Parolni tiklash",
-      "description": "Email manzilingizga parolni tiklash havolasini yuboramiz."
+      "title": "Parolni tiklaş",
+      "description": "Email manzilingizga parolni tiklaş havolasini yuboramiz."
     },
     "suggest": {
-      "title": "Imkoniyat taklif qilish",
-      "description": "Bilgan imkoniyatingizni yuboring — admin tekshirib eʼlon qiladi."
+      "title": "Imkoniyat taklif qiliş",
+      "description": "Bilgan imkoniyatingizni yuboring — admin tekşirib e’lon qiladi."
     },
     "about": {
       "title": "Loyiha haqida",
-      "description": "TopImkon.uz nima uchun va kim uchun yaratilgan."
+      "description": "TopImkon.uz nima uçun va kim uçun yaratilgan."
     },
     "privacy": {
       "title": "Maxfiylik siyosati",
-      "description": "Qanday maʼlumot yigʻamiz va undan qanday foydalanamiz."
+      "description": "Qanday ma’lumot yiğamiz va undan qanday foydalanamiz."
     },
     "terms": {
-      "title": "Foydalanish shartlari",
-      "description": "Saytdan foydalanish qoidalari."
+      "title": "Foydalaniş şartlari",
+      "description": "Saytdan foydalaniş qoidalari."
     },
     "contact": {
       "title": "Aloqa",
-      "description": "Savol va takliflar uchun bogʻlanish maʼlumotlari."
+      "description": "Savol va takliflar uçun boğlaniş ma’lumotlari."
     },
     "admin": {
-      "title": "Boshqaruv paneli",
-      "description": "Eʼlonlarni qoʻshish, tekshirish va nashr qilish."
+      "title": "Boşqaruv paneli",
+      "description": "E’lonlarni qöşiş, tekşiriş va naşr qiliş."
     },
     "opportunity": {
       "title": "Imkoniyat",
-      "description": "Imkoniyat haqida toʻliq maʼlumot shu sahifada boʻladi."
+      "description": "Imkoniyat haqida töliq ma’lumot şu sahifada böladi."
     },
     "devDesign": {
       "title": "Dizayn tizimi",
-      "description": "Tokenlar, komponentlar va kontrast tekshiruvi. Ishga tushirishdan oldin yopiladi."
+      "description": "Tokenlar, komponentlar va kontrast tekşiruvi. Işga tuşirişdan oldin yopiladi."
     }
   },
   "dev": {
-    "warning": "Bu sahifa faqat ishlab chiqish uchun. Ishga tushirishdan oldin oʻchiriladi.",
+    "warning": "Bu sahifa faqat işlab çiqiş uçun. Işga tuşirişdan oldin öçiriladi.",
     "paletteCore": "Asosiy palitra",
-    "paletteAccent": "Uygʻun ranglar",
+    "paletteAccent": "Uyğun ranglar",
     "semanticTitle": "Semantik holatlar",
-    "typographyTitle": "Shrift shkalasi",
-    "glyphTitle": "Oʻzbek harflari testi",
-    "glyphNote": "Quyidagi matnda oʻ, gʻ va ʼ belgilari bir xil shriftda, uzilishsiz koʻrinishi kerak.",
-    "glyphSample": "Oʻzbekiston, gʻoya, maʼlumot, ЎЗБЕКИСТОН, Tashkent",
+    "typographyTitle": "Şrift şkalasi",
+    "glyphTitle": "Özbek harflari testi",
+    "glyphNote": "Quyidagi matnda ö, ğ, ş, ç va ’ belgilari bir xil şriftda, uzilişsiz körinişi kerak.",
+    "glyphOldLabel": "Eski şakllar (foydalanuvçi matnida uçraşi mumkin)",
+    "glyphSample": "Özbekiston, ğoya, ma’lumot, Şahar, Çilonzor, ÖĞŞÇ öğşç, ЎЗБЕКИСТОН, Tashkent",
     "buttonsTitle": "Tugmalar",
     "badgesTitle": "Belgilar",
-    "cardsTitle": "Kartochka",
-    "skeletonsTitle": "Yuklanish holatlari",
-    "themeTitle": "Koʻrinish",
+    "cardsTitle": "Kartoçka",
+    "skeletonsTitle": "Yuklaniş holatlari",
+    "themeTitle": "Köriniş",
     "contrastTitle": "Kontrast jadvali",
-    "contrastNote": "DESIGN.md 2.7 dagi juftliklar. Har biri AA (4.5:1) yoki yuqori boʻlishi shart.",
-    "lightTheme": "Yorugʻ koʻrinish",
-    "darkTheme": "Qorongʻi koʻrinish",
+    "contrastNote": "DESIGN.md 2.7 dagi juftliklar. Har biri AA (4.5:1) yoki yuqori bölişi şart.",
+    "lightTheme": "Yoruğ köriniş",
+    "darkTheme": "Qoronği köriniş",
     "ratioLabel": "Nisbat",
     "passLabel": "AA",
     "failLabel": "Past"

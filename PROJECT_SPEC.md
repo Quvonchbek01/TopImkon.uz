@@ -265,7 +265,8 @@ Role-protected (`admin`, `editor`), enforced on the server.
 ## 14. Localization rules
 
 - All UI text via translation files; no hardcoded strings.
-- Uzbek is Latin script by default. Dates, numbers and relative time ("9 kun qoldi") localized.
+- Uzbek is Latin script by default, written in the **new alphabet** (ö, ğ, ş, ç and the apostrophe ’; law No. O‘RQ-1184 of 21 Oct 2026, in force about April 2027). Search understands both the old and the new spelling. Admin text is stored as authored; the admin form warns when Uzbek text contains old forms (oʻ, gʻ) so the editor can fix them by hand.
+- Dates, numbers and relative time ("9 kun qoldi") localized.
 - Listing content fallback: user locale -> English -> any available. Only one locale is required per listing.
 - URLs are locale-prefixed; `hreflang` on public pages.
 
@@ -289,7 +290,7 @@ Role-protected (`admin`, `editor`), enforced on the server.
 2. Sharing an Explore URL reproduces the same filters and results.
 3. A user who is not eligible for a listing sees exactly which requirement fails.
 4. Open listings only appear in Explore by default; closed ones need "Include closed"; archived ones never appear in lists.
-5. Typo test: "scolarship" and "stipendya" return relevant results.
+5. Typo test: "scolarship" and "stipendya" return relevant results. Alphabet test: "özbekiston", "oʻzbekiston", "o'zbekiston" and "ozbekiston" return the same results.
 6. An admin imports a 100-row CSV, sees row errors, fixes them, and commits only valid rows.
 7. A non-admin cannot reach any admin page or action.
 8. A user can export and delete their data.
@@ -324,6 +325,7 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Telegram post generator added to MVP admin (manual posting) | Cheap distribution channel; owner already knows Telegram |
 | 2026-12-02 | TopImkon Assistant (voice + text, platform-wide actions, web research) added as [LATER], section 19. Replaces the earlier "AI essay/CV helper" idea, which is dropped | Owner's vision: one button to use the whole platform; not a writing helper |
 | 2026-12-02 | Assistant cannot start before Plus Stages 13-17 and a written cost/provider decision | Free-first rule conflicts with paid AI and realtime voice; needs rate limits first |
+| 2026-12-02 | Uzbek UI uses the new Latin alphabet (ö ğ ş ç, apostrophe ’); search understands old and new spellings via one SQL function `normalize_uz` | Law No. O‘RQ-1184 (21 Oct 2026) enters into force about April 2027, around our launch; users will type both forms for a long time |
 | 2026-12-02 | Stage 1: `deadline_type` defaults to `unknown`, and `fixed` always requires `deadline_date` | The architecture sample default `fixed` cannot satisfy its own date check on a draft, and claiming a fixed deadline before one is known is dishonest |
 | 2026-12-02 | Stage 1: Next.js 16 renamed `middleware.ts` to `proxy.ts`; the project keeps locale routing in `src/proxy.ts` | The framework convention changed; the file stays tiny as required. Verified in `node_modules/next/dist/docs` |
 | 2026-12-02 | Stage 1: focus ring uses a 3px `--teal-500` outline plus a 2px background-coloured gap | DESIGN 6.1 asks for teal-500 focus on orange and cream; the gap keeps the ring visible on the orange hero band in both themes |

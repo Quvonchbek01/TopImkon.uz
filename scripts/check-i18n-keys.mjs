@@ -62,6 +62,23 @@ async function main() {
     valuesByLocale[locale] = entries;
     allKeys = new Set([...allKeys, ...entries.keys()]);
 
+    if (locale === 'uz') {
+      // Law No. O‘RQ-1184: new Uzbek text uses ö ğ ş ç and the apostrophe ’.
+      const oldForms = [
+        ['\u02BB', 'ʻ (U+02BB)'],
+        ['\u02BC', 'ʼ (U+02BC)'],
+        ["o'", "the ASCII o'"],
+        ["g'", "the ASCII g'"],
+        ["O'", "the ASCII O'"],
+        ["G'", "the ASCII G'"],
+      ];
+      for (const [form, label] of oldForms) {
+        if (raw.includes(form)) {
+          problems.push(`${file}: contains the old Uzbek form ${label}`);
+        }
+      }
+    }
+
     for (const [key, value] of entries) {
       if (typeof value !== 'string' || value.trim() === '') {
         problems.push(`${file}: empty or non-string value for "${key}"`);
