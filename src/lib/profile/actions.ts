@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { profileInputSchema } from '@/lib/validation/profile';
+import { profileInputSchema, type ProfileInput } from '@/lib/validation/profile';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export type ProfileState = {
@@ -60,6 +60,28 @@ async function parseProfile(formData: FormData) {
   });
 }
 
+/** The editable profile columns, shared by the profile form and onboarding. */
+function profilePatch(data: ProfileInput) {
+  return {
+    full_name: data.full_name ?? null,
+    date_of_birth: data.date_of_birth ?? null,
+    citizenship: data.citizenship ?? 'UZ',
+    education_level: data.education_level ?? null,
+    university: data.university ?? null,
+    fields_of_study: data.fields_of_study,
+    gpa: data.gpa ?? null,
+    gpa_scale: data.gpa_scale ?? null,
+    graduation_year: data.graduation_year ?? null,
+    language_certificates: data.language_certificates,
+    interested_types: data.interested_types,
+    interested_countries: data.interested_countries,
+    interested_regions: data.interested_regions,
+    funding_need: data.funding_need,
+    preferred_locale: data.preferred_locale,
+    theme: data.theme,
+  };
+}
+
 export async function updateProfileAction(
   _state: ProfileState,
   formData: FormData,
@@ -74,24 +96,7 @@ export async function updateProfileAction(
 
   const { error } = await supabase
     .from('profiles')
-    .update({
-      full_name: parsed.data.full_name ?? null,
-      date_of_birth: parsed.data.date_of_birth ?? null,
-      citizenship: parsed.data.citizenship ?? 'UZ',
-      education_level: parsed.data.education_level ?? null,
-      university: parsed.data.university ?? null,
-      fields_of_study: parsed.data.fields_of_study,
-      gpa: parsed.data.gpa ?? null,
-      gpa_scale: parsed.data.gpa_scale ?? null,
-      graduation_year: parsed.data.graduation_year ?? null,
-      language_certificates: parsed.data.language_certificates,
-      interested_types: parsed.data.interested_types,
-      interested_countries: parsed.data.interested_countries,
-      interested_regions: parsed.data.interested_regions,
-      funding_need: parsed.data.funding_need,
-      preferred_locale: parsed.data.preferred_locale,
-      theme: parsed.data.theme,
-    })
+    .update(profilePatch(parsed.data))
     .eq('user_id', auth.user.id);
 
   if (error) return { error: 'save_failed' };
@@ -116,22 +121,7 @@ export async function saveOnboardingAction(
   const { error } = await supabase
     .from('profiles')
     .update({
-      full_name: parsed.data.full_name ?? null,
-      date_of_birth: parsed.data.date_of_birth ?? null,
-      citizenship: parsed.data.citizenship ?? 'UZ',
-      education_level: parsed.data.education_level ?? null,
-      university: parsed.data.university ?? null,
-      fields_of_study: parsed.data.fields_of_study,
-      gpa: parsed.data.gpa ?? null,
-      gpa_scale: parsed.data.gpa_scale ?? null,
-      graduation_year: parsed.data.graduation_year ?? null,
-      language_certificates: parsed.data.language_certificates,
-      interested_types: parsed.data.interested_types,
-      interested_countries: parsed.data.interested_countries,
-      interested_regions: parsed.data.interested_regions,
-      funding_need: parsed.data.funding_need,
-      preferred_locale: parsed.data.preferred_locale,
-      theme: parsed.data.theme,
+      ...profilePatch(parsed.data),
       onboarding_completed_at: new Date().toISOString(),
     })
     .eq('user_id', auth.user.id);

@@ -26,7 +26,13 @@ export async function SiteHeader() {
   const name =
     (typeof metadata.full_name === 'string' ? metadata.full_name : null) ??
     (typeof metadata.name === 'string' ? metadata.name : null);
-  const account = user ? { email: user.email ?? null, name } : null;
+  // Google sets `picture`; the signup trigger copies it to `avatar_url`.
+  // Only http(s) URLs are rendered, never arbitrary metadata strings.
+  const rawAvatar =
+    (typeof metadata.avatar_url === 'string' ? metadata.avatar_url : null) ??
+    (typeof metadata.picture === 'string' ? metadata.picture : null);
+  const avatarUrl = rawAvatar && /^https?:\/\//.test(rawAvatar) ? rawAvatar : null;
+  const account = user ? { email: user.email ?? null, name, avatarUrl } : null;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">

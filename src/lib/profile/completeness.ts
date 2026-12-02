@@ -18,6 +18,19 @@ export const COMPLETENESS_WEIGHTS = {
   language_certificates: 3,
 } as const;
 
+/** `{ test: 'none' }` means "no certificate", so it must not earn points. */
+function certificateCount(value: Tables<'profiles'>['language_certificates'] | undefined): number {
+  if (!Array.isArray(value)) return 0;
+  return value.filter(
+    (item) =>
+      typeof item === 'object' &&
+      item !== null &&
+      !Array.isArray(item) &&
+      typeof item.test === 'string' &&
+      item.test !== 'none',
+  ).length;
+}
+
 export function profileCompleteness(
   profile: Partial<Tables<'profiles'>> | null | undefined,
 ): number {
@@ -36,7 +49,7 @@ export function profileCompleteness(
 
   if (profile.university?.trim()) score += COMPLETENESS_WEIGHTS.university;
   if (profile.gpa != null) score += COMPLETENESS_WEIGHTS.gpa;
-  if (Array.isArray(profile.language_certificates) && profile.language_certificates.length > 0) {
+  if (certificateCount(profile.language_certificates) > 0) {
     score += COMPLETENESS_WEIGHTS.language_certificates;
   }
 

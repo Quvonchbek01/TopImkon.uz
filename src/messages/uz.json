@@ -68,6 +68,10 @@
     "checkEmail": "Email manzilingizga tasdiqlaş havolasi yuborildi.",
     "resetSent": "Agar bu email röyxatdan ötgan bölsa, tiklaş havolasi yuborildi.",
     "logout": "Çiqiş",
+    "updatePasswordTitle": "Yangi parol",
+    "updatePasswordSubtitle": "Hisobingiz uchun yangi parol kiriting.",
+    "newPassword": "Yangi parol",
+    "updatePasswordButton": "Parolni saqlaş",
     "errors": {
       "invalid_input": "Maydonlarni töğri töldiring.",
       "invalid_credentials": "Email yoki parol xato.",
@@ -270,6 +274,10 @@
     "reset": {
       "title": "Parolni tiklaş",
       "description": "Email manzilingizga parolni tiklaş havolasini yuboramiz."
+    },
+    "updatePassword": {
+      "title": "Yangi parol",
+      "description": "Hisobingiz uchun yangi parol örnatiş."
     },
     "suggest": {
       "title": "Imkoniyat taklif qiliş",

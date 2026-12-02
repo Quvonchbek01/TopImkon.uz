@@ -13,7 +13,7 @@
 | 1 | Foundation + hosting test | done | app shell, tokens, i18n in the new Uzbek alphabet, MVP routes, design/contrast page, CI; hosting decision logged |
 | 2 | Database schema and security | done | migrations 0001–0005: MVP tables, constraints, triggers (`uzbekistan_eligible`, `saves_count`, signup, daily limits), RLS and staff helpers; DB tests pass |
 | 3 | Seed data and helpers | done | 40 demo listings + 120 translations, Supabase clients, Zod schemas, `/api/health`, temporary `/explore`, pg_cron archive job |
-| 4 | Auth, profile, onboarding | done | email/password, Google button, reset, session proxy, 3-step onboarding, full profile, export, delete |
+| 4 | Auth, profile, onboarding | done | email/password, Google button, reset + update-password page, session proxy, 3-step onboarding, full profile, export, delete; post-audit fixes applied |
 | 5 | Search backend and URL filters | todo | |
 | 6 | Explore and Home UI | todo | |
 | 7 | Detail page and eligibility | todo | |
@@ -52,6 +52,12 @@ Status values: todo / in progress / Part A done / done.
   (Next 16.4 Turbopack production failed on this graph).
 - Skipping onboarding marks it completed; the profile stays editable.
 - Profile country pickers use a curated ISO list; the database accepts any code.
+- Avatar = the Google account picture (written by the signup trigger); no upload
+  in MVP, the initial letter is the fallback.
+- Auth callback accepts `?code=` (PKCE) and `?token_hash=&type=` (custom email
+  templates); expired/invalid links return to login with a message.
+- A `{ test: 'none' }` certificate means "no certificate" and earns no
+  completeness points.
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
 - **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
   apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
@@ -66,20 +72,16 @@ Status values: todo / in progress / Part A done / done.
   locally; deploying to Vercel Hobby and Netlify needs the owner's accounts
   (or tokens). The decision is logged; the deploy is the first item to verify in
   Stage 12 or as soon as an account is available.
-- Home has no closing-soon/featured listing strips yet: they depend on the Explore
-  data layer and arrive in Stage 6.
-- `/dev/design` is enabled in development and hidden in production builds; it must
-  be removed or protected before launch (Stage 11).
-- No search/filter UI or real detail page yet: `/explore` is the temporary
-  Stage 3 list. Stages 5–7 build the search backend, Explore UI and detail page.
+- Home closing-soon/featured strips depend on the Explore data layer (Stage 6).
+- `/dev/design` must be removed or protected before launch (Stage 11).
+- No search/filter UI or real detail page yet; Stages 5–7 build them on top of the
+  temporary Stage 3 `/explore` list.
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
-- Google OAuth and Brevo SMTP are implemented in code but were **not tested**
-  locally because no Google/Brevo credentials exist. The README has the setup
-  steps; local email uses Supabase Mailpit and email confirmations are off.
-- Password reset was exercised in the UI; actual email delivery to a test inbox
-  still needs Brevo configured.
+- Google OAuth and Brevo SMTP are coded but **untested** locally (no credentials).
+  The README has the setup; local email uses Supabase Mailpit, confirmations off.
+- Password reset now has a real `/{locale}/auth/update-password` step; actual
+  email delivery to a test inbox still needs Brevo configured.
 - No first admin row exists yet; the README documents the SQL bootstrap.
-- **Actual hosting deployment not executed** (owner account needed).
 
 ## How to run the project
 
@@ -102,8 +104,15 @@ browser; the profile saved, the completeness bar showed 97%, JSON export returne
 200 with the profile/saved/reports/suggestions, sign-out and login worked, and
 account deletion removed the auth user and profile. A guest visiting `/uz/profile`
 was redirected to login with `?next=/uz/profile` and returned there after login.
-Theme and language switching worked. `typecheck`, lint, i18n (262 keys × 3),
-Prettier, the webpack production build and **72 tests** (9 database tests) pass.
+Theme and language switching worked. The post-Stage-4 audit added the
+update-password page, `token_hash` callback support, the avatar picture and the
+"no certificate" marker. Browser check on 2026-12-02: a fresh user signed up,
+finished onboarding, saved the profile (47%), set a certificate to "none" (score
+and date fields hidden, no completeness points), opened `/uz/auth/update-password`,
+saved a new password, signed out and logged in with it; a guest opening
+`/uz/auth/update-password` was sent to login with `?next=`. The test account was
+deleted afterwards. `typecheck`, lint, i18n (268 keys × 3), Prettier, the webpack
+production build and **73 tests** (9 database tests) pass.
 
 ## Next stage
 

@@ -18,7 +18,6 @@ export type AuthState = {
   error?: AuthErrorCode;
   notice?: 'check_email' | 'reset_sent';
 };
-
 function authError(message: string | undefined): AuthErrorCode {
   const text = message?.toLowerCase() ?? '';
   if (text.includes('invalid login credentials')) return 'invalid_credentials';
@@ -80,7 +79,9 @@ export async function resetPasswordAction(
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${siteConfig.url}/${locale}/auth/callback?next=/${locale}/profile`,
+    redirectTo: `${siteConfig.url}/${locale}/auth/callback?next=${encodeURIComponent(
+      `/${locale}/auth/update-password`,
+    )}`,
   });
 
   if (error) return { error: authError(error.message) };
@@ -115,6 +116,22 @@ export async function signOutAction(formData: FormData): Promise<void> {
   redirect(`/${locale}`);
 }
 
+export async function updatePasswordAction(
+  _state: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const locale = String(formData.get('locale') ?? 'uz');
+  const password = String(formData.get('password') ?? '');
+
+  if (password.length < 8 || password.length > 72) return { error: 'invalid_input' };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { error: 'generic' };
+
+  redirect(`/${locale}/profile`);
+}
+
 export async function deleteAccountAction(formData: FormData): Promise<void> {
   const locale = String(formData.get('locale') ?? 'uz');
   const confirmation = String(formData.get('confirmation') ?? '');
@@ -128,8 +145,12 @@ export async function deleteAccountAction(formData: FormData): Promise<void> {
   }
 
   const admin = createSupabaseAdminClient();
-  const { error } = await admin.auth.admin.deleteUser(data.user.id);
-  if (error) {
+  try {
+    const { error } = await admin.auth.admin.deleteUser(data.user.id);
+    if (error) {
+      redirect(`/${locale}/profile?delete=error`);
+    }
+  } catch {
     redirect(`/${locale}/profile?delete=error`);
   }
 

@@ -38,6 +38,11 @@ export function safeNextPath(
   if (!value) return fallback;
   if (!value.startsWith(`/${locale}/`)) return fallback;
   if (value.startsWith('//')) return fallback;
-  if (value.startsWith(`/${locale}/auth/`)) return fallback;
+  if (
+    value.startsWith(`/${locale}/auth/`) &&
+    !value.startsWith(`/${locale}/auth/update-password`)
+  ) {
+    return fallback;
+  }
   return value;
 }

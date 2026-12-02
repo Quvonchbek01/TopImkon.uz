@@ -339,6 +339,9 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Stage 4: production builds run `next build --webpack`; `next dev` keeps Turbopack | The Next 16.4 Turbopack production output failed at runtime with a module-factory error for the profile server-action graph on Windows, while the webpack production build and the Turbopack dev server work. Revisit when Next fixes the production issue |
 | 2026-12-02 | Stage 4: skipping the onboarding wizard also marks it completed; the profile remains editable | "Skippable" should not trap the user in the wizard, and the completeness bar still shows what is missing |
 | 2026-12-02 | Stage 4: the profile country pickers use a curated ISO list (Uzbekistan, Central Asia and common destinations); the database accepts any ISO code | Keeps a beginner-friendly form without a 249-country wall; Stage 11 can expand it |
+| 2026-12-02 | Stage 4: the avatar comes from the Google account picture (`avatar_url` is written by the signup trigger); there is no upload in MVP | A public storage bucket and image moderation are not part of the MVP scope; the initial letter is the fallback. Revisit when uploads are needed |
+| 2026-12-02 | Stage 4: `/{locale}/auth/callback` accepts both `?code=` (PKCE) and `?token_hash=&type=` (custom email templates) | Makes email confirmation and password reset work with Supabase's default templates and with `{{ .TokenHash }}` templates, including links opened in another browser |
+| 2026-12-02 | Stage 4: a certificate entry `{ test: 'none' }` means "no certificate" and does not count towards profile completeness | Saying "I have no certificate" is not the same as having one; eligibility reads the same marker |
 
 ---
 

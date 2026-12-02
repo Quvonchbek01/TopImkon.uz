@@ -42,6 +42,12 @@ describe('profileCompleteness', () => {
   it('ignores whitespace-only values', () => {
     expect(profileCompleteness({ ...coreProfile, full_name: '   ' })).toBe(75);
   });
+
+  it('does not count "no certificate" as a filled language field', () => {
+    expect(profileCompleteness({ ...coreProfile, language_certificates: [{ test: 'none' }] })).toBe(
+      90,
+    );
+  });
 });
 
 describe('safeNextPath', () => {

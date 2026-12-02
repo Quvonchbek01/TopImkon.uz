@@ -27,6 +27,7 @@ export default async function ProfilePage({
   const locale = await requireLocale(params);
   const user = await requireUser(locale, `/${locale}/profile`);
   const t = await getTranslations('profile');
+  const tPage = await getTranslations('pages.profile');
   const query = await searchParams;
 
   const supabase = await createSupabaseServerClient();
@@ -50,7 +51,7 @@ export default async function ProfilePage({
   return (
     <div className="mx-auto w-full max-w-[900px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
       <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-        {t('personal')}
+        {tPage('title')}
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">{user.email}</p>
 

@@ -68,6 +68,10 @@
     "checkEmail": "We sent a confirmation link to your email.",
     "resetSent": "If this email is registered, a reset link has been sent.",
     "logout": "Log out",
+    "updatePasswordTitle": "New password",
+    "updatePasswordSubtitle": "Enter a new password for your account.",
+    "newPassword": "New password",
+    "updatePasswordButton": "Save password",
     "errors": {
       "invalid_input": "Check the fields and try again.",
       "invalid_credentials": "Wrong email or password.",
@@ -270,6 +274,10 @@
     "reset": {
       "title": "Reset password",
       "description": "We will send a password reset link to your email."
+    },
+    "updatePassword": {
+      "title": "New password",
+      "description": "Choose a new password for your account."
     },
     "suggest": {
       "title": "Suggest an opportunity",

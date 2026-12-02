@@ -16,6 +16,7 @@ const items = [
 type AccountUser = {
   email: string | null;
   name: string | null;
+  avatarUrl: string | null;
 };
 
 /**
@@ -27,6 +28,7 @@ export function AccountMenu({ locale, user }: { locale: string; user: AccountUse
   const tAuth = useTranslations('auth');
   const menuId = useId();
   const [open, setOpen] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,6 +51,7 @@ export function AccountMenu({ locale, user }: { locale: string; user: AccountUse
 
   const label = user?.name ?? user?.email ?? null;
   const initial = (label?.trim().charAt(0) ?? '').toUpperCase();
+  const showAvatar = Boolean(user?.avatarUrl) && !imageFailed;
 
   return (
     <div ref={containerRef} className="relative">
@@ -60,9 +63,24 @@ export function AccountMenu({ locale, user }: { locale: string; user: AccountUse
         aria-label={t('account')}
         className="inline-flex h-11 items-center gap-1 rounded-md px-1 text-foreground hover:bg-accent"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-peach-100 text-sm font-extrabold text-tag-orange-fg">
-          {initial || <User aria-hidden="true" className="size-5" strokeWidth={1.75} />}
-        </span>
+        {showAvatar ? (
+          // The URL comes from the OAuth provider; next/image would need a
+          // remote allowlist and image quota for a 36px avatar.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={user?.avatarUrl ?? ''}
+            alt=""
+            width={36}
+            height={36}
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="size-9 rounded-full object-cover"
+          />
+        ) : (
+          <span className="flex size-9 items-center justify-center rounded-full bg-peach-100 text-sm font-extrabold text-tag-orange-fg">
+            {initial || <User aria-hidden="true" className="size-5" strokeWidth={1.75} />}
+          </span>
+        )}
         <ChevronDown
           aria-hidden="true"
           className={cn(
