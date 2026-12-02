@@ -27,7 +27,7 @@ Editor: VS Code with the "Prettier" and "ESLint" extensions is recommended.
 
 ```bash
 # 1. Go to the project folder
-cd topimkon
+cd TopImkon.uz
 
 # 2. Install dependencies
 npm install
