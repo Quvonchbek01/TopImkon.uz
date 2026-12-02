@@ -1,6 +1,7 @@
-/* TopImkon.uz design tokens.
-   Source of truth: DESIGN.md sections 2 and 10.
-   Components must never use raw hex values — use the mapped Tailwind utilities. */
+/* TopImkon.uz design tokens. Source of truth: DESIGN.md v2 sections 2 and 10.
+   Components must never use raw hex values; use the mapped Tailwind utilities.
+   `src/lib/design/tokens.ts` mirrors this file for the computed contrast table
+   and `tests/contrast.test.ts` fails if the two drift apart. */
 
 :root {
   color-scheme: light;
@@ -8,7 +9,7 @@
   /* 2.1 Core palette (light mode) */
   --orange-500: #ff8a33;
   --orange-600: #b84e06;
-  --orange-700: #a94405;
+  --orange-700: #a34400;
   --apricot-400: #ffb982;
   --peach-100: #ffe6d0;
   --peach-50: #fff3e8;
@@ -20,7 +21,7 @@
   --sand-200: #ebdccb;
   --sand-100: #f5ebdd;
 
-  /* 2.2 Harmonizing palette */
+  /* 2.2 Harmonizing colours */
   --teal-700: #0e5a6b;
   --teal-500: #1b8a9c;
   --teal-100: #ddf0f3;
@@ -29,24 +30,26 @@
   --sunflower-800: #7a5300;
   --plum-600: #7a3e7a;
   --plum-100: #f3e4f3;
-  --berry-600: #b91c3b;
+  --berry-600: #b81d3e;
   --berry-100: #fde3e9;
 
-  /* 2.4 Semantic tokens */
+  /* 2.4 Semantic mapping */
   --background: var(--cream-25);
   --foreground: var(--espresso-900);
-  --surface-raised: var(--surface);
   --card: var(--surface);
   --card-foreground: var(--espresso-900);
+  --surface-raised: var(--surface);
   --popover: var(--surface);
   --popover-foreground: var(--espresso-900);
   --muted: var(--sand-100);
   --muted-foreground: var(--brown-500);
   --border: var(--sand-200);
   --input: var(--sand-200);
-  --ring: var(--teal-700);
+  --ring: var(--teal-500);
+
   --primary: var(--orange-500);
   --primary-foreground: var(--espresso-900);
+  --on-orange: #2b1608;
   --primary-hover: var(--orange-600);
   --primary-hover-foreground: #ffffff;
   --secondary: var(--teal-100);
@@ -55,12 +58,13 @@
   --accent-foreground: var(--espresso-900);
   --destructive: var(--berry-600);
   --destructive-foreground: #ffffff;
+
   --success: var(--teal-700);
   --success-bg: var(--teal-100);
-  --warning-bg: var(--sunflower-100);
   --warning-fg: var(--sunflower-800);
-  --info-bg: var(--teal-100);
+  --warning-bg: var(--sunflower-100);
   --info-fg: var(--teal-700);
+  --info-bg: var(--teal-100);
 
   /* Inverted surface (footer, toasts). Fixed colours so text stays readable in
      both themes, where `--espresso-900` and `--cream-25` are flipped. */
@@ -69,7 +73,7 @@
   --inverse-muted: #c9b3a0;
   --inverse-accent: var(--orange-500);
 
-  /* Opportunity type tag colours (DESIGN.md 2.5), themed for AA contrast. */
+  /* Opportunity type tag colours (DESIGN.md 2.5). */
   --tag-orange-bg: var(--peach-100);
   --tag-orange-fg: var(--orange-700);
   --tag-teal-bg: var(--teal-100);
@@ -93,12 +97,12 @@
   --deadline-far-bg: var(--sand-100);
   --deadline-far-fg: var(--brown-500);
 
-  /* 4. Elevation (soft and warm tinted). Radius values live in the @theme block. */
+  /* 4. Elevation (soft and warm-tinted). */
   --elev-card: 0 2px 8px rgba(43, 22, 8, 0.06);
   --elev-raised: 0 8px 24px rgba(43, 22, 8, 0.1);
 }
 
-/* 2.6 Dark mode — applied by the theme toggle (`data-theme="dark"` on <html>). */
+/* 2.6 Dark mode. Applied by the theme toggle (`data-theme="dark"` on <html>). */
 [data-theme='dark'] {
   color-scheme: dark;
 
@@ -111,7 +115,6 @@
   --muted: #30221a;
   --muted-foreground: #c9b3a0;
 
-  /* Palette overrides from DESIGN.md sections 2.6 and 10. */
   --orange-500: #ffa05a;
   --orange-600: #ffb982;
   --orange-700: #ffc49b;
@@ -135,28 +138,31 @@
   --berry-600: #ff6b88;
   --berry-100: #431f2a;
 
-  --primary: var(--orange-500);
-  --primary-foreground: #2b1608;
-  --primary-hover: var(--orange-600);
-  --primary-hover-foreground: #2b1608;
-
-  --secondary: var(--teal-100);
-  --secondary-foreground: var(--teal-700);
-  --accent: var(--peach-50);
-  --accent-foreground: var(--foreground);
-
   --card: var(--surface);
   --card-foreground: var(--foreground);
   --popover: var(--surface-raised);
   --popover-foreground: var(--foreground);
 
-  --ring: var(--teal-700);
+  --primary: var(--orange-500);
+  --primary-foreground: #2b1608;
+  --on-orange: #2b1608;
+  --primary-hover: var(--orange-600);
+  --primary-hover-foreground: #2b1608;
+  --secondary: var(--teal-100);
+  --secondary-foreground: var(--teal-700);
+  --accent: var(--peach-50);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--berry-600);
+  --destructive-foreground: #2b1608;
+
   --success: var(--teal-700);
   --success-bg: var(--teal-100);
-  --warning-bg: var(--sunflower-100);
   --warning-fg: var(--sunflower-800);
-  --info-bg: var(--teal-100);
+  --warning-bg: var(--sunflower-100);
   --info-fg: var(--teal-700);
+  --info-bg: var(--teal-100);
+
+  --ring: var(--teal-500);
 
   --inverse: #140b06;
   --inverse-foreground: #fbefe3;
@@ -184,8 +190,6 @@
   --deadline-warning-fg: var(--sunflower-400);
   --deadline-far-bg: var(--sand-100);
   --deadline-far-fg: var(--muted-foreground);
-  --destructive: var(--berry-600);
-  --destructive-foreground: #2b1608;
 
   --elev-card: 0 2px 8px rgba(0, 0, 0, 0.35);
   --elev-raised: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -212,6 +216,7 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-on-orange: var(--on-orange);
   --color-primary-hover: var(--primary-hover);
   --color-primary-hover-foreground: var(--primary-hover-foreground);
   --color-secondary: var(--secondary);
@@ -222,10 +227,10 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
-  --color-warning-bg: var(--warning-bg);
   --color-warning-fg: var(--warning-fg);
-  --color-info-bg: var(--info-bg);
+  --color-warning-bg: var(--warning-bg);
   --color-info-fg: var(--info-fg);
+  --color-info-bg: var(--info-bg);
 
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);

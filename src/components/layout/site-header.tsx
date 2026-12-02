@@ -12,7 +12,7 @@ import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
 
 /**
- * Sticky top bar (DESIGN.md section 5).
+ * Sticky top bar (DESIGN.md v2 section 5).
  * Mobile: logo, search icon, language, theme, avatar.
  * Desktop: logo, nav links, centred search field, language, theme, avatar menu.
  */
@@ -36,7 +36,9 @@ export async function SiteHeader() {
           </Button>
 
           <LanguageSwitcher />
-          <ThemeToggle />
+          <div className="hidden sm:flex">
+            <ThemeToggle />
+          </div>
           <AccountMenu />
         </div>
       </div>

@@ -1,23 +1,23 @@
 'use client';
 
-import { Bookmark, Compass, House, Sparkles, User } from 'lucide-react';
+import { Bookmark, Compass, House, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Link, usePathname } from '@/lib/i18n/navigation';
 import { isActivePath } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 
+/** MVP bottom tabs (DESIGN.md v2 section 5): Home, Explore, Saved, Profile. */
 const tabs = [
   { href: '/', labelKey: 'home', icon: House },
   { href: '/explore', labelKey: 'explore', icon: Compass },
-  { href: '/for-you', labelKey: 'forYou', icon: Sparkles },
   { href: '/saved', labelKey: 'saved', icon: Bookmark },
   { href: '/profile', labelKey: 'profile', icon: User },
 ] as const;
 
 /**
- * Mobile bottom tab bar (DESIGN.md section 5): 5 items, 64px tall, active item
- * shows an orange icon on a peach pill. Respects the phone safe area.
+ * Mobile bottom tab bar: 4 items, 64px tall, active item shows an orange icon on
+ * a peach pill. Respects the phone safe area.
  */
 export function BottomTabs() {
   const t = useTranslations('nav');

@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Pills from DESIGN.md sections 2.4, 2.5 and 6.5: 28px tall, caption size.
+ * Pills from DESIGN.md v2 sections 2.4, 2.5 and 6.5: 28px tall, caption size.
  * Colours come from themed tokens so light and dark mode both pass AA.
  */
 const badgeVariants = cva(
@@ -20,7 +20,6 @@ const badgeVariants = cva(
         plum: 'bg-tag-plum-bg text-tag-plum-fg',
         espresso: 'bg-tag-espresso-bg text-tag-espresso-fg',
         berry: 'bg-tag-berry-bg text-tag-berry-fg',
-        match: 'bg-sunflower-400 text-espresso-900',
         urgent: 'bg-deadline-urgent-bg text-deadline-urgent-fg',
         soon: 'bg-deadline-soon-bg text-deadline-soon-fg',
         warning: 'bg-deadline-warning-bg text-deadline-warning-fg',

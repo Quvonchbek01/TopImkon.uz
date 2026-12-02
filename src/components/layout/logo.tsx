@@ -1,39 +1,31 @@
-import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
 /**
- * Wordmark from DESIGN.md section 7: "TopImkon" in Manrope 800 with a small
- * rising-arrow mark in orange. The link text is the accessible name.
+ * TopImkon wordmark (DESIGN.md v2 section 7): a rising-arrow mark in orange-500
+ * plus the name in Manrope 800. `tone="inverse"` is used in the footer.
  */
-export function Logo({
-  className,
-  tone = 'default',
-}: {
-  className?: string;
-  tone?: 'default' | 'inverse';
-}) {
+export function Logo({ tone = 'default' }: { tone?: 'default' | 'inverse' }) {
   return (
-    <Link
-      href="/"
+    <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-md text-xl font-extrabold tracking-tight',
+        'inline-flex items-center gap-2 text-lg font-extrabold tracking-tight',
         tone === 'inverse' ? 'text-inverse-foreground' : 'text-foreground',
-        className,
       )}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 shrink-0" fill="none">
-        <path
-          d="M3.5 17.5 9 12l3.5 3 8-8.5"
-          stroke="var(--orange-500)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20.5" cy="6.5" r="2.5" fill="var(--orange-500)" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-7 shrink-0"
+        fill="none"
+        stroke="var(--orange-500)"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 17 10 11l4 4 6-7" />
+        <path d="M14 8h6v6" />
       </svg>
-      <span>
-        Top<span className="text-tag-orange-fg">Imkon</span>
-      </span>
-    </Link>
+      <span>TopImkon</span>
+    </span>
   );
 }

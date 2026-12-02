@@ -6,10 +6,6 @@ import { Link } from '@/lib/i18n/navigation';
 /**
  * Locale-aware 404. `notFound()` from any nested route renders this inside the
  * normal header/footer shell, so the user can navigate away without a reload.
- *
- * No `metadata` export: Next.js injects `<meta name="robots" content="noindex">`
- * itself for every 404 response, and a nested `not-found` file does not support
- * metadata anyway.
  */
 export default async function LocaleNotFound() {
   const t = await getTranslations('common');

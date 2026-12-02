@@ -9,7 +9,7 @@ const items = [
   { href: '/about', labelKey: 'about' },
 ] as const;
 
-/** Desktop top navigation (DESIGN.md section 5). Account links live in the avatar menu. */
+/** Desktop top navigation (DESIGN.md v2 section 5). Account links live in the avatar menu. */
 export function DesktopNav({ className }: { className?: string }) {
   const t = useTranslations('nav');
 

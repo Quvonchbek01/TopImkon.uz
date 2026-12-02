@@ -4,10 +4,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Guards the three message files against drift. The runtime `i18n:check` script
- * compares keys as well; this test keeps the same guarantee inside CI's test run
- * and additionally rejects empty strings, because next-intl renders those as
- * blank UI instead of failing loudly.
+ * Guards the three message files against drift. `npm run i18n:check` compares
+ * keys and placeholders in CI; this test keeps the same guarantee inside the
+ * unit test run and additionally rejects empty strings, because next-intl
+ * renders those as blank UI instead of failing loudly.
  */
 
 const LOCALES = ['uz', 'ru', 'en'] as const;
@@ -72,11 +72,14 @@ describe('message files', () => {
     }
   });
 
-  it('translate the navigation and opportunity type labels', () => {
+  it('translate every navigation, type and home label', () => {
     for (const locale of LOCALES) {
-      expect(messages[locale].get('nav.home')).toBeTruthy();
+      for (const key of ['nav.home', 'nav.explore', 'nav.saved', 'nav.profile']) {
+        expect(messages[locale].get(key), `${key} in ${locale}.json`).toBeTruthy();
+      }
       expect(messages[locale].get('types.internship')).toBeTruthy();
-      expect(messages[locale].get('pages.home.featuredTitle')).toBeTruthy();
+      expect(messages[locale].get('pages.home.title')).toBeTruthy();
+      expect(messages[locale].get('pages.home.trustTitle')).toBeTruthy();
     }
   });
 });

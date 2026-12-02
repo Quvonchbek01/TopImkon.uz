@@ -16,8 +16,9 @@ type SearchFormProps = {
 };
 
 /**
- * Search field from DESIGN.md section 6.4. It is a plain GET form, so searching
- * works before any JavaScript loads (the results page is built in Stage 4).
+ * Search field from DESIGN.md v2 section 6.4. It is a plain GET form, so it
+ * works before any JavaScript loads. The Explore page reads the query string
+ * from Stage 6.
  */
 export async function SearchForm({
   locale,
@@ -67,6 +68,7 @@ export async function SearchForm({
       </div>
       <Button
         type="submit"
+        variant={isHero ? 'inverse' : 'primary'}
         size={isHero ? 'lg' : 'icon'}
         aria-label={isHero ? undefined : t('submit')}
         className={isHero ? 'h-12 w-full sm:h-14 sm:w-auto' : 'size-11 shrink-0'}

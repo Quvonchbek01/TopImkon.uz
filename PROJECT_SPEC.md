@@ -324,6 +324,10 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Telegram post generator added to MVP admin (manual posting) | Cheap distribution channel; owner already knows Telegram |
 | 2026-12-02 | TopImkon Assistant (voice + text, platform-wide actions, web research) added as [LATER], section 19. Replaces the earlier "AI essay/CV helper" idea, which is dropped | Owner's vision: one button to use the whole platform; not a writing helper |
 | 2026-12-02 | Assistant cannot start before Plus Stages 13-17 and a written cost/provider decision | Free-first rule conflicts with paid AI and realtime voice; needs rate limits first |
+| 2026-12-02 | Stage 1: `deadline_type` defaults to `unknown`, and `fixed` always requires `deadline_date` | The architecture sample default `fixed` cannot satisfy its own date check on a draft, and claiming a fixed deadline before one is known is dishonest |
+| 2026-12-02 | Stage 1: Next.js 16 renamed `middleware.ts` to `proxy.ts`; the project keeps locale routing in `src/proxy.ts` | The framework convention changed; the file stays tiny as required. Verified in `node_modules/next/dist/docs` |
+| 2026-12-02 | Stage 1: focus ring uses a 3px `--teal-500` outline plus a 2px background-coloured gap | DESIGN 6.1 asks for teal-500 focus on orange and cream; the gap keeps the ring visible on the orange hero band in both themes |
+| 2026-12-02 | Stage 1: production host is Netlify Free; Vercel Hobby is for development/previews only; Cloudflare Workers is not selected | Standard Next.js build, commercial use allowed, no 3 MB Worker cap. Measured output is ~2.16 MB gzip before Supabase/Zod/admin code, close to the Cloudflare limit; OpenNext support for Next 16 was not verified. The actual owner-account deployment remains an open item in PROGRESS.md |
 
 ---
 

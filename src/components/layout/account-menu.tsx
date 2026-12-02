@@ -1,24 +1,22 @@
 'use client';
 
-import { Bell, Bookmark, ChevronDown, ClipboardList, LogIn, Sparkles, User } from 'lucide-react';
+import { Bookmark, ChevronDown, LogIn, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
+/** MVP account links. For You, Tracker and Alerts are Plus features. */
 const items = [
-  { href: '/for-you', labelKey: 'forYou', icon: Sparkles },
   { href: '/saved', labelKey: 'saved', icon: Bookmark },
-  { href: '/tracker', labelKey: 'tracker', icon: ClipboardList },
-  { href: '/alerts', labelKey: 'alerts', icon: Bell },
   { href: '/profile', labelKey: 'profile', icon: User },
 ] as const;
 
 /**
- * Avatar menu with the account links (DESIGN.md section 5: For You, Saved and
- * Tracker live here on desktop). A disclosure pattern is used instead of
- * `role="menu"` so nothing promises arrow-key navigation we do not implement.
+ * Avatar menu with the account links (DESIGN.md v2 section 5). A disclosure
+ * pattern is used instead of `role="menu"` so nothing promises arrow-key
+ * navigation we do not implement.
  */
 export function AccountMenu() {
   const t = useTranslations('nav');

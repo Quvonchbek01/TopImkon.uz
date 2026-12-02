@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next';
+import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,16 +8,19 @@ import type { ReactNode } from 'react';
 import { BottomTabs } from '@/components/layout/bottom-tabs';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { QueryProvider } from '@/components/providers/query-provider';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { routing, type Locale } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
 import { THEME_COLORS } from '@/lib/theme';
 import { themeInitScript } from '@/lib/theme-script';
 
+import '../globals.css';
+
 /**
- * Manrope (DESIGN.md section 3). Google Fonts serves Latin and Cyrillic subsets;
- * Next.js self-hosts the files, so no request goes to Google at runtime.
- * `latin` includes U+02BB (ʻ) and U+02BC (ʼ) used by Uzbek.
+ * Manrope (DESIGN.md v2 section 3). Next.js self-hosts the files, so no request
+ * goes to Google at runtime. The `latin` subset includes U+02BB (ʻ) and U+02BC
+ * (ʼ) used by Uzbek; `/dev/design` renders the glyph test.
  */
 const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
@@ -36,7 +39,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: THEME_COLORS.light },
     { media: '(prefers-color-scheme: dark)', color: THEME_COLORS.dark },
@@ -104,23 +107,25 @@ export default async function LocaleLayout({
 
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground"
-            >
-              {t('skipToContent')}
-            </a>
+            <QueryProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground"
+              >
+                {t('skipToContent')}
+              </a>
 
-            {/* The mobile tab bar adds the safe-area inset, so the page reserves both. */}
-            <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
-              <SiteHeader />
-              <main id="main-content" className="flex-1">
-                {children}
-              </main>
-              <SiteFooter />
-            </div>
+              {/* The mobile tab bar adds the safe-area inset, so the page reserves both. */}
+              <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+                <SiteHeader />
+                <main id="main-content" className="flex-1">
+                  {children}
+                </main>
+                <SiteFooter />
+              </div>
 
-            <BottomTabs />
+              <BottomTabs />
+            </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

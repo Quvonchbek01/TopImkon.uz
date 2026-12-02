@@ -56,7 +56,7 @@ export function LanguageSwitcher() {
         strokeWidth={1.75}
       />
       <span className="sr-only" aria-live="polite">
-        {t(locale as Locale)}
+        {t(locale)}
       </span>
     </div>
   );

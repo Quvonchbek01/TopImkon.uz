@@ -83,3 +83,13 @@ If the user pastes an error: (1) say in one plain sentence what it means, (2) gi
 ## 9. Git habits
 
 Small, meaningful commits like `feat(explore): add URL-based filters`. Tell the user the one command to commit at the end of each stage (`git add -A && git commit -m "..."`). Never force-push. Never commit `.env.local`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

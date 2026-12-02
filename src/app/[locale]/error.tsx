@@ -6,9 +6,9 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 
 /**
- * Error boundary for the locale segment. It is rendered inside the layout, so
- * the header, footer and theme provider stay mounted and the retry button can
- * re-render the failed segment without a full page reload.
+ * Error boundary for the locale segment. It renders inside the layout, so the
+ * header, footer and providers stay mounted and retry re-renders the failed
+ * segment without a full reload.
  */
 export default function LocaleError({
   error,

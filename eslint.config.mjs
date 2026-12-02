@@ -8,7 +8,16 @@ import prettierConfig from 'eslint-config-prettier/flat';
  */
 const eslintConfig = [
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts'],
+    ignores: [
+      'node_modules/**',
+      '.next/**',
+      'out/**',
+      'build/**',
+      'coverage/**',
+      'next-env.d.ts',
+      'playwright-report/**',
+      'test-results/**',
+    ],
   },
   ...nextCoreWebVitals,
   ...nextTypescript,
@@ -32,7 +41,6 @@ const eslintConfig = [
     },
   },
   {
-    // Tests may print diagnostics while a case is being written.
     files: ['tests/**/*.ts'],
     rules: {
       'no-console': 'off',

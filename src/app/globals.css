@@ -15,9 +15,8 @@
     min-height: 100dvh;
   }
 
-  /* Visible focus everywhere (DESIGN.md sections 6.1 and 9). The 2px gap is
-     painted with the page colour, so the ring stays readable on the orange
-     hero band as well as on cream and dark cards. */
+  /* Visible focus everywhere (DESIGN.md 6.1 and 9). The 2px gap is painted with
+     the page colour so the ring stays visible on the orange hero band too. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
@@ -26,7 +25,7 @@
 }
 
 @layer utilities {
-  /* Respect prefers-reduced-motion (DESIGN.md section 8). */
+  /* Respect prefers-reduced-motion (DESIGN.md 8). */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

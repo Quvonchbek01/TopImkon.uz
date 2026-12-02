@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 /**
  * Shared body for the Stage 1 placeholder screens: a real, translated title and
- * description plus one visible note that the content arrives later.
- * Each route replaces this component with the real screen in its own stage.
+ * description plus one neutral note. Each route replaces this component with
+ * the real screen in its own stage.
  */
 export function PagePlaceholder({
   title,
@@ -33,7 +33,7 @@ export function PagePlaceholder({
           className="mt-0.5 size-5 shrink-0 text-teal-700"
           strokeWidth={1.75}
         />
-        <span>{t('stageNote')}</span>
+        <span>{t('comingSoon')}</span>
       </p>
     </div>
   );

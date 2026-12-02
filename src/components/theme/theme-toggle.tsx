@@ -15,8 +15,8 @@ const icons: Record<ThemePreference, typeof Sun> = {
 };
 
 /**
- * Cycles light -> dark -> system (DESIGN.md section 2.6). The current state is
- * announced through the button title; the icon shows it visually.
+ * Cycles light -> dark -> system (DESIGN.md v2 section 2.6). The current state
+ * is announced through the accessible label; the icon shows it visually.
  */
 export function ThemeToggle() {
   const t = useTranslations('theme');

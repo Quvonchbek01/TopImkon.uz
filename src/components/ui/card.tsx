@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/utils';
 
-/** White card with 20px radius and the soft warm shadow (DESIGN.md section 4). */
+/** White card, 20px radius and the soft warm shadow (DESIGN.md v2 section 4). */
 export function Card({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div

@@ -16,7 +16,7 @@ const legal = [
   { href: '/contact', labelKey: 'contact' },
 ] as const;
 
-/** Deep espresso footer with cream text and orange hover links (DESIGN.md section 5). */
+/** Deep espresso footer with cream text and orange hover links (DESIGN.md v2 section 5). */
 export async function SiteFooter() {
   const t = await getTranslations('footer');
   const year = new Date().getFullYear();

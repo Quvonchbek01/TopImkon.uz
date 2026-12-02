@@ -8,17 +8,14 @@
     "notFoundTitle": "Sahifa topilmadi",
     "notFoundBody": "Bu manzil mavjud emas yoki koʻchirilgan.",
     "backHome": "Bosh sahifaga qaytish",
-    "stageNote": "Bu sahifada hozircha faqat tuzilma bor. Mazmun keyingi bosqichlarda qoʻshiladi."
+    "comingSoon": "Bu sahifa keyingi bosqichlarda toʻldiriladi."
   },
   "nav": {
     "primary": "Asosiy navigatsiya",
     "home": "Bosh sahifa",
     "explore": "Imkoniyatlar",
-    "forYou": "Siz uchun",
     "saved": "Saqlanganlar",
     "profile": "Profil",
-    "tracker": "Arizalar",
-    "alerts": "Bildirishnomalar",
     "about": "Loyiha haqida",
     "suggest": "Imkoniyat taklif qilish",
     "admin": "Boshqaruv",
@@ -62,20 +59,6 @@
     "job_entry": "Boshlangʻich ish",
     "course": "Kurs"
   },
-  "funding": {
-    "fully_funded": "Toʻliq moliyalashtirilgan",
-    "partially_funded": "Qisman moliyalashtirilgan",
-    "stipend_paid": "Haq toʻlanadi",
-    "unfunded": "Moliyalashtirilmagan",
-    "unknown": "Moliyalashtirish nomaʼlum"
-  },
-  "levels": {
-    "high_school": "Maktab",
-    "bachelor": "Bakalavr",
-    "master": "Magistratura",
-    "phd": "PhD",
-    "graduate_early_career": "Boshlangʻich karyera"
-  },
   "footer": {
     "tagline": "Oʻzbekistonlik talabalar va yoshlar uchun stipendiyalar, amaliyotlar va boshqa imkoniyatlar.",
     "navTitle": "Sahifalar",
@@ -103,57 +86,22 @@
       "step2Title": "Mos imkoniyatlarni oling",
       "step2Body": "Sizga mos stipendiya, amaliyot va tanlovlar roʻyxati shakllanadi.",
       "step3Title": "Muddatni oʻtkazib yubormang",
-      "step3Body": "Saqlang, eslatma qoʻying va arizani kuzatib boring.",
-      "closingSoonTitle": "Muddat tugayapti",
-      "closingSoonSubtitle": "Ariza topshirishga oz vaqt qolgan imkoniyatlar.",
-      "closingSoonCta": "Muddat boʻyicha saralash",
-      "featuredTitle": "Tanlangan imkoniyatlar",
-      "featuredSubtitle": "Tahririyat tanlovi: eng foydali va ishonchli eʼlonlar.",
-      "featuredCta": "Barchasini koʻrish",
-      "closingSoonEmpty": "Hozircha 14 kun ichida tugaydigan eʼlon yoʻq.",
-      "featuredEmpty": "Hozircha tanlangan eʼlonlar yoʻq.",
-      "feedUnavailable": "Eʼlonlarni yuklab boʻlmadi. Barcha imkoniyatlarni koʻrish uchun “Imkoniyatlar” sahifasiga oʻting."
+      "step3Body": "Saqlang, tekshiring va arizani kuzatib boring.",
+      "trustTitle": "Bir qarashda",
+      "trust1Value": "14",
+      "trust1Label": "imkoniyat turi",
+      "trust2Value": "3",
+      "trust2Label": "tilda",
+      "trust3Value": "100%",
+      "trust3Label": "bepul"
     },
     "explore": {
       "title": "Imkoniyatlar",
-      "description": "Eʼlon qilingan barcha imkoniyatlarni qidiring va filtrlang.",
-      "resultsCount": "Topildi: {count} ta imkoniyat",
-      "demoNote": "Bu sahifadagi barcha eʼlonlar demo maʼlumot boʻlib, “Demo” belgisi bilan koʻrsatilgan.",
-      "emptyTitle": "Hozircha imkoniyat yoʻq",
-      "emptyBody": "Bazada eʼlon qilingan imkoniyat topilmadi. Keyinroq qayta tekshirib koʻring.",
-      "setupTitle": "Maʼlumotlar bazasiga ulanib boʻlmadi",
-      "setupBody": "Supabase kalitlarini .env.local fayliga qoʻshing, lokal bazani ishga tushiring va `npm run db:reset` bilan demo maʼlumotlarni yuklang.",
-      "loadErrorTitle": "Eʼlonlarni yuklab boʻlmadi",
-      "loadErrorBody": "Baza ulangan, lekin roʻyxat soʻrovi bajarilmadi. Bir ozdan keyin qayta urinib koʻring.",
-      "emptyAction": "Bosh sahifaga qaytish",
-      "demoBadge": "Demo",
-      "deadlineLabel": "Muddat",
-      "rollingLabel": "Doimiy qabul",
-      "unknownDeadline": "Muddat nomaʼlum",
-      "closedLabel": "Yopilgan",
-      "closesToday": "Bugun tugaydi",
-      "closesInDays": "{days} kun qoldi",
-      "verifiedLabel": "Tekshirilgan",
-      "organizationUnknown": "Tashkilot koʻrsatilmagan",
-      "remoteLabel": "Masofadan",
-      "hybridLabel": "Gibrid",
-      "locationUnknown": "Manzil koʻrsatilmagan"
-    },
-    "forYou": {
-      "title": "Siz uchun",
-      "description": "Profilingizga mos imkoniyatlar shu yerda paydo boʻladi."
+      "description": "Eʼlon qilingan barcha imkoniyatlarni qidiring va filtrlang."
     },
     "saved": {
       "title": "Saqlanganlar",
       "description": "Keyinroq koʻrish uchun saqlagan imkoniyatlaringiz."
-    },
-    "tracker": {
-      "title": "Arizalar",
-      "description": "Arizalaringizni bosqichlar boʻyicha kuzatib boring."
-    },
-    "alerts": {
-      "title": "Bildirishnomalar",
-      "description": "Saqlangan qidiruvlar va eslatma sozlamalari."
     },
     "profile": {
       "title": "Profil",
@@ -161,7 +109,7 @@
     },
     "onboarding": {
       "title": "Tanishuv",
-      "description": "Toʻrt qisqa qadamda profilingizni toʻldiring."
+      "description": "Uch qisqa qadamda profilingizni toʻldiring."
     },
     "login": {
       "title": "Kirish",
@@ -205,7 +153,7 @@
     },
     "devDesign": {
       "title": "Dizayn tizimi",
-      "description": "Tokenlar va komponentlarni tekshirish sahifasi. Ishga tushirishdan oldin yopiladi."
+      "description": "Tokenlar, komponentlar va kontrast tekshiruvi. Ishga tushirishdan oldin yopiladi."
     }
   },
   "dev": {
@@ -216,10 +164,18 @@
     "typographyTitle": "Shrift shkalasi",
     "glyphTitle": "Oʻzbek harflari testi",
     "glyphNote": "Quyidagi matnda oʻ, gʻ va ʼ belgilari bir xil shriftda, uzilishsiz koʻrinishi kerak.",
+    "glyphSample": "Oʻzbekiston, gʻoya, maʼlumot, ЎЗБЕКИСТОН, Tashkent",
     "buttonsTitle": "Tugmalar",
     "badgesTitle": "Belgilar",
     "cardsTitle": "Kartochka",
     "skeletonsTitle": "Yuklanish holatlari",
-    "themeTitle": "Koʻrinish"
+    "themeTitle": "Koʻrinish",
+    "contrastTitle": "Kontrast jadvali",
+    "contrastNote": "DESIGN.md 2.7 dagi juftliklar. Har biri AA (4.5:1) yoki yuqori boʻlishi shart.",
+    "lightTheme": "Yorugʻ koʻrinish",
+    "darkTheme": "Qorongʻi koʻrinish",
+    "ratioLabel": "Nisbat",
+    "passLabel": "AA",
+    "failLabel": "Past"
   }
 }

@@ -5,8 +5,7 @@ import { DEFAULT_THEME, THEME_STORAGE_KEY } from './theme';
  * sees a flash of the light theme. It mirrors `resolveTheme` from `theme.ts`.
  *
  * Rendered with `dangerouslySetInnerHTML` on purpose: it must not wait for React
- * hydration. A CSP nonce/hash will be added together with the security headers
- * in a later stage.
+ * hydration. A CSP nonce/hash arrives with the hardening stage.
  */
 export const themeInitScript = `(function(){try{var key=${JSON.stringify(
   THEME_STORAGE_KEY,

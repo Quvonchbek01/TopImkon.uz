@@ -2,7 +2,7 @@
 /**
  * Fails if the three message files do not share exactly the same keys, if a
  * value is empty, or if the same ICU placeholders are not used in every locale
- * (ARCHITECTURE.md section 14).
+ * (ARCHITECTURE.md v2 section 14).
  *
  * Usage: npm run i18n:check
  */

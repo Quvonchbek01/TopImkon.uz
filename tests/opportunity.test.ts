@@ -49,7 +49,7 @@ describe('type colours', () => {
     }
   });
 
-  it('keeps the type groups from DESIGN.md section 2.5', () => {
+  it('keeps the type groups from DESIGN.md v2 section 2.5', () => {
     expect(typeTone('internship')).toBe('orange');
     expect(typeTone('job_entry')).toBe('orange');
     expect(typeTone('scholarship_master')).toBe('teal');

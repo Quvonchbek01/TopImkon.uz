@@ -8,17 +8,14 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "This address does not exist or has been moved.",
     "backHome": "Back to home",
-    "stageNote": "This page is only a skeleton for now. Content arrives in later stages."
+    "comingSoon": "This page will be filled in a later stage."
   },
   "nav": {
     "primary": "Main navigation",
     "home": "Home",
     "explore": "Explore",
-    "forYou": "For you",
     "saved": "Saved",
     "profile": "Profile",
-    "tracker": "Tracker",
-    "alerts": "Alerts",
     "about": "About",
     "suggest": "Suggest an opportunity",
     "admin": "Admin",
@@ -62,20 +59,6 @@
     "job_entry": "Entry-level job",
     "course": "Course"
   },
-  "funding": {
-    "fully_funded": "Fully funded",
-    "partially_funded": "Partially funded",
-    "stipend_paid": "Paid",
-    "unfunded": "Unfunded",
-    "unknown": "Funding unknown"
-  },
-  "levels": {
-    "high_school": "High school",
-    "bachelor": "Bachelor",
-    "master": "Master",
-    "phd": "PhD",
-    "graduate_early_career": "Early career"
-  },
   "footer": {
     "tagline": "Scholarships, internships and other opportunities for students and young people from Uzbekistan.",
     "navTitle": "Pages",
@@ -103,57 +86,22 @@
       "step2Title": "Get matching opportunities",
       "step2Body": "We build a list of scholarships, internships and competitions for you.",
       "step3Title": "Never miss a deadline",
-      "step3Body": "Save listings, set reminders and follow every application.",
-      "closingSoonTitle": "Closing soon",
-      "closingSoonSubtitle": "Opportunities with little time left to apply.",
-      "closingSoonCta": "Sort by deadline",
-      "featuredTitle": "Featured opportunities",
-      "featuredSubtitle": "Editor's picks: the most useful and reliable listings.",
-      "featuredCta": "See all",
-      "closingSoonEmpty": "No listing closes within the next 14 days yet.",
-      "featuredEmpty": "No featured listings yet.",
-      "feedUnavailable": "Listings could not be loaded. Open Explore to browse all opportunities."
+      "step3Body": "Save listings, check them and follow every application.",
+      "trustTitle": "At a glance",
+      "trust1Value": "14",
+      "trust1Label": "opportunity types",
+      "trust2Value": "3",
+      "trust2Label": "languages",
+      "trust3Value": "100%",
+      "trust3Label": "free"
     },
     "explore": {
       "title": "Explore",
-      "description": "Search and filter every published opportunity.",
-      "resultsCount": "Results: {count}",
-      "demoNote": "All listings on this page are demo data and carry a “Demo” badge.",
-      "emptyTitle": "No opportunities yet",
-      "emptyBody": "No published opportunity was found. Check again later.",
-      "setupTitle": "Could not reach the database",
-      "setupBody": "Add the Supabase keys to .env.local, start the local stack and load the demo rows with `npm run db:reset`.",
-      "loadErrorTitle": "Listings could not be loaded",
-      "loadErrorBody": "The database is connected but the listing request failed. Try again in a moment.",
-      "emptyAction": "Back to home",
-      "demoBadge": "Demo",
-      "deadlineLabel": "Deadline",
-      "rollingLabel": "Rolling",
-      "unknownDeadline": "No fixed deadline",
-      "closedLabel": "Closed",
-      "closesToday": "Closes today",
-      "closesInDays": "{days} days left",
-      "verifiedLabel": "Verified",
-      "organizationUnknown": "Organization not stated",
-      "remoteLabel": "Remote",
-      "hybridLabel": "Hybrid",
-      "locationUnknown": "Location not stated"
-    },
-    "forYou": {
-      "title": "For you",
-      "description": "Opportunities that match your profile will appear here."
+      "description": "Search and filter every published opportunity."
     },
     "saved": {
       "title": "Saved",
       "description": "Opportunities you saved to look at later."
-    },
-    "tracker": {
-      "title": "Tracker",
-      "description": "Follow the stages of every application you sent."
-    },
-    "alerts": {
-      "title": "Alerts",
-      "description": "Saved searches and reminder settings."
     },
     "profile": {
       "title": "Profile",
@@ -161,11 +109,11 @@
     },
     "onboarding": {
       "title": "Getting started",
-      "description": "Complete your profile in four short steps."
+      "description": "Complete your profile in three short steps."
     },
     "login": {
       "title": "Log in",
-      "description": "Sign in with email or Google."
+      "description": "Sign in to your account with email or Google."
     },
     "signup": {
       "title": "Sign up",
@@ -173,11 +121,11 @@
     },
     "reset": {
       "title": "Reset password",
-      "description": "We will email you a link to reset your password."
+      "description": "We will send a password reset link to your email."
     },
     "suggest": {
       "title": "Suggest an opportunity",
-      "description": "Send us an opportunity you know — an admin will verify and publish it."
+      "description": "Send an opportunity you know — an admin reviews and publishes it."
     },
     "about": {
       "title": "About",
@@ -197,29 +145,37 @@
     },
     "admin": {
       "title": "Admin panel",
-      "description": "Add, verify and publish listings."
+      "description": "Add, verify and publish opportunities."
     },
     "opportunity": {
       "title": "Opportunity",
-      "description": "The full details of an opportunity will appear on this page."
+      "description": "The full listing will be on this page."
     },
     "devDesign": {
       "title": "Design system",
-      "description": "A page for checking tokens and components. It is switched off before launch."
+      "description": "Tokens, components and the contrast check. Removed before launch."
     }
   },
   "dev": {
-    "warning": "This page is for development only. It is disabled before launch.",
+    "warning": "This page is for development only. It is removed before launch.",
     "paletteCore": "Core palette",
     "paletteAccent": "Harmonizing colours",
     "semanticTitle": "Semantic states",
     "typographyTitle": "Type scale",
     "glyphTitle": "Uzbek glyph test",
-    "glyphNote": "The characters oʻ, gʻ and ʼ below must render in one font, with no fallback.",
+    "glyphNote": "The text below must show oʻ, gʻ and ʼ in the same font, without fallbacks.",
+    "glyphSample": "Oʻzbekiston, gʻoya, maʼlumot, ЎЗБЕКИСТОН, Tashkent",
     "buttonsTitle": "Buttons",
     "badgesTitle": "Badges",
     "cardsTitle": "Card",
     "skeletonsTitle": "Loading states",
-    "themeTitle": "Theme"
+    "themeTitle": "Theme",
+    "contrastTitle": "Contrast table",
+    "contrastNote": "Pairs from DESIGN.md 2.7. Every one must be AA (4.5:1) or better.",
+    "lightTheme": "Light theme",
+    "darkTheme": "Dark theme",
+    "ratioLabel": "Ratio",
+    "passLabel": "AA",
+    "failLabel": "Low"
   }
 }

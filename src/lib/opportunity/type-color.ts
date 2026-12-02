@@ -1,7 +1,7 @@
 import { type OpportunityType } from './types';
 
 /**
- * Tag colours per type group (DESIGN.md section 2.5). The names match the
+ * Tag colours per type group (DESIGN.md v2 section 2.5). The names match the
  * `Badge` variants, and every colour pair is a themed token so both light and
  * dark mode keep AA contrast.
  */

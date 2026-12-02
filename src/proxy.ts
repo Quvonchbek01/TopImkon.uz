@@ -4,8 +4,8 @@ import { routing } from './lib/i18n/routing';
 
 /**
  * Locale routing proxy (Next.js 16 renamed the `middleware` file convention to
- * `proxy`). Kept intentionally tiny (ARCHITECTURE.md section 3) so the project
- * stays portable to the Cloudflare Workers adapter.
+ * `proxy`). Kept intentionally tiny so the project stays portable to the
+ * Cloudflare Workers and Netlify adapters.
  */
 export default createMiddleware(routing);
 
