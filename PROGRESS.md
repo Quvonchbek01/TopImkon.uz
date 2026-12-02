@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 120 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-02
-**Current stage:** Stage 2 done (next: Stage 3 — Seed data and helpers)
+**Current stage:** Stage 3 done (next: Stage 4 — Auth, profile, onboarding)
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 1 | Foundation + hosting test | done | app shell, tokens, i18n in the new Uzbek alphabet, MVP routes, design/contrast page, CI; hosting decision logged |
 | 2 | Database schema and security | done | migrations 0001–0005: MVP tables, constraints, triggers (`uzbekistan_eligible`, `saves_count`, signup, daily limits), RLS and staff helpers; DB tests pass |
-| 3 | Seed data and helpers | todo | |
+| 3 | Seed data and helpers | done | 40 demo listings + 120 translations, Supabase clients, Zod schemas, `/api/health`, temporary `/explore`, pg_cron archive job |
 | 4 | Auth, profile, onboarding | todo | |
 | 5 | Search backend and URL filters | todo | |
 | 6 | Explore and Home UI | todo | |
@@ -45,6 +45,9 @@ Status values: todo / in progress / Part A done / done.
   report and suggestion writes.
 - Direct reads allow published and archived rows; the Stage 5 search function
   keeps archived rows out of lists.
+- CEFR is stored as a number 1–6 (A1–C2).
+- `archive_expired()` uses the Asia/Tashkent calendar date; `pg_cron` runs it
+  daily at 03:15 UTC (08:15 Tashkent).
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
 - **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
   apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
@@ -63,10 +66,10 @@ Status values: todo / in progress / Part A done / done.
   data layer and arrive in Stage 6.
 - `/dev/design` is enabled in development and hidden in production builds; it must
   be removed or protected before launch (Stage 11).
-- There is no seed data yet; `supabase/seed.sql` and the demo listings arrive in
-  Stage 3. The local stack applies migrations only.
-- No search RPC or `/api/health` yet (Stage 3/5). The app pages are still
-  placeholders except the home shell.
+- No auth yet; account pages are placeholders (Stage 4).
+- `/explore` is the temporary Stage 3 list of open published demo rows; the full
+  search, filters, facets and pagination arrive in Stages 5–6.
+- No admin panel, CSV import or Telegram generator yet (Stages 9–10).
 - No first admin row exists yet; the README documents the SQL bootstrap.
 - The design page labels the contrast pairs in English; it is a developer-only screen.
 
@@ -76,23 +79,25 @@ Status values: todo / in progress / Part A done / done.
 npm install
 Copy-Item .env.example .env.local   # add the Supabase URL and keys
 npm run supabase:start              # Docker Desktop must be running
-npm run db:reset                    # migrations 0001–0005
+npm run db:reset                    # migrations 0001–0006 + 40 demo listings
 npm run db:types                    # regenerate src/lib/database.types.ts
 npm run dev                         # http://localhost:3000 -> /uz
 npm run check                       # typecheck + lint + i18n + tests + Prettier
 npm run build
 ```
 
+Health check: `curl http://localhost:3000/api/health` → `{"status":"ok","db":"ok"}`.
 On a low-RAM Windows machine: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 
-Verification on 2026-12-02: `supabase db reset` applied migrations 0001–0005 to an
-empty local database. Typecheck, lint, i18n (new Uzbek alphabet, 130 keys × 3),
-Prettier and the production build pass. **37 tests** pass, including 8 database
-tests: guest visibility, cross-user isolation, the 6th report/suggestion limit,
-the `uzbekistan_eligible` trigger and the editor/admin boundary. Stage 1 UI checks
-still hold: 360px without horizontal overflow, 0 contrast failures in both themes,
-and the new alphabet glyphs `ö ğ ş ç ’` render in Manrope (legacy forms too).
+Verification on 2026-12-02: `supabase db reset` applied migrations 0001–0006 and
+loaded 40 listings / 120 translations / 27 organizations. The seed has 39
+published and 1 archived listing, all 14 types, one closed-within-grace listing,
+two UZ-ineligible listings, and the `archive-expired-daily` cron job is
+registered. `/api/health` returns 200 and `/uz/explore` renders **38** open
+published listings (closed and archived absent). Typecheck, lint, i18n, Prettier,
+the production build and **63 tests** pass, including 9 database tests. Stage 1
+UI checks still hold (360px, contrast, glyphs).
 
 ## Next stage
 
-Stage 3 — Seed data and helpers.
+Stage 4 — Auth, profile, onboarding.

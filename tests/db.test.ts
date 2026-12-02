@@ -312,6 +312,35 @@ describe.skipIf(!hasDatabase)('database schema and RLS', () => {
     expect(flags.get(fx.nationalityIds.excludedUz)).toBe(false);
   });
 
+  it('archives fixed deadlines only after seven full days', async () => {
+    const isoDate = (offsetDays: number) =>
+      new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    const oldListing = await insertListing({
+      status: 'published',
+      deadline_type: 'fixed',
+      deadline_date: isoDate(-8),
+    });
+    const graceListing = await insertListing({
+      status: 'published',
+      deadline_type: 'fixed',
+      deadline_date: isoDate(-3),
+    });
+
+    const { data: archivedCount, error } = await admin!.rpc('archive_expired');
+    expect(error).toBeNull();
+    expect(archivedCount).toBeGreaterThanOrEqual(1);
+
+    const { data } = await admin!
+      .from('opportunities')
+      .select('id, status')
+      .in('id', [oldListing.id, graceListing.id]);
+    const statuses = new Map((data ?? []).map((row) => [row.id, row.status]));
+
+    expect(statuses.get(oldListing.id)).toBe('archived');
+    expect(statuses.get(graceListing.id)).toBe('published');
+  });
+
   it('lets an editor write listings without making them an admin', async () => {
     const editor = await createUser();
     const plain = await createUser();

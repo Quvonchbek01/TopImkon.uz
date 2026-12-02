@@ -97,7 +97,23 @@
     },
     "explore": {
       "title": "Explore",
-      "description": "Search and filter every published opportunity."
+      "description": "Search and filter every published opportunity.",
+      "resultsCount": "{count} opportunities",
+      "demoNote": "The list contains demo data; every listing carries a “Demo” badge.",
+      "emptyTitle": "No open listings yet",
+      "emptyBody": "No open listing was found. Check again later.",
+      "loadError": "Listings could not be loaded",
+      "loadErrorBody": "The database is connected but the listing query failed. Try again in a moment.",
+      "setupTitle": "The database is not configured",
+      "setupBody": "Add the Supabase URL and anon key to `.env.local`, then run `npm run db:reset`.",
+      "deadlineLabel": "Deadline",
+      "rollingLabel": "Rolling",
+      "yearlyLabel": "Yearly (month unknown)",
+      "unknownDeadline": "No fixed deadline",
+      "remoteLabel": "Remote",
+      "locationUnknown": "Location not stated",
+      "organizationUnknown": "Organization not stated",
+      "demoBadge": "Demo"
     },
     "saved": {
       "title": "Saved",

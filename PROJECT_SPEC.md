@@ -333,6 +333,9 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Stage 2: `opportunities.organization_id` is NOT NULL; the v2 sample leaves it nullable | PROJECT_SPEC.md section 5 requires an organization name for every listing; an orphan listing cannot be shown honestly |
 | 2026-12-02 | Stage 2: added `is_staff()` next to `is_admin()` for editor access | The admin matrix gives editors listing/report/suggestion rights; `is_admin()` stays admin-only |
 | 2026-12-02 | Stage 2: direct table reads allow published and archived listings; the Stage 5 search function excludes archived rows from lists | Archived detail pages stay reachable by direct link and are noindex, but lists never show them (PROJECT_SPEC.md section 4.8) |
+| 2026-12-02 | Stage 3: CEFR is stored as a number from 1 (A1) to 6 (C2) | The reference schema stores `min_score` numerically; one comparable value is simpler than free text |
+| 2026-12-02 | Stage 3: `archive_expired()` compares against the Asia/Tashkent calendar date, and the deadline day is inclusive | "Seven full calendar days" must use the product time zone, not the database's UTC date (PROJECT_SPEC.md sections 4.8 and 7) |
+| 2026-12-02 | Stage 3: `pg_cron` runs `archive_expired()` daily at 03:15 UTC (08:15 Asia/Tashkent) | Daily is enough for a seven-day grace rule; the time avoids the busiest hours |
 
 ---
 

@@ -97,7 +97,23 @@
     },
     "explore": {
       "title": "Imkoniyatlar",
-      "description": "E’lon qilingan barça imkoniyatlarni qidiring va filtrlang."
+      "description": "E’lon qilingan barça imkoniyatlarni qidiring va filtrlang.",
+      "resultsCount": "{count} ta imkoniyat",
+      "demoNote": "Ro’yxat demo ma’lumotlardan iborat; har bir e’lon “Demo” belgisi bilan körsatilgan.",
+      "emptyTitle": "Hozircha e’lon yo’q",
+      "emptyBody": "Ochiq e’lon topilmadi. Keyinroq qayta tekşirib köring.",
+      "loadError": "E’lonlarni yuklab bölmadi",
+      "loadErrorBody": "Baza ulangan, lekin ro’yxat so’rovi bajarilmadi. Bir ozdan keyin qayta urinib köring.",
+      "setupTitle": "Ma’lumotlar bazasi sozlanmagan",
+      "setupBody": "`.env.local` fayliga Supabase URL va anon kalitini qo’şing, keyin `npm run db:reset` ni işga tuşiring.",
+      "deadlineLabel": "Muddat",
+      "rollingLabel": "Doimiy qabul",
+      "yearlyLabel": "Har yili (oyi noma’lum)",
+      "unknownDeadline": "Muddat noma’lum",
+      "remoteLabel": "Masofadan",
+      "locationUnknown": "Manzil körsatilmagan",
+      "organizationUnknown": "Taşkilot körsatilmagan",
+      "demoBadge": "Demo"
     },
     "saved": {
       "title": "Saqlanganlar",
