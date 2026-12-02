@@ -71,6 +71,10 @@ async function main() {
         ["g'", "the ASCII g'"],
         ["O'", "the ASCII O'"],
         ["G'", "the ASCII G'"],
+        ['o\u2019', 'o’ (use ö)'],
+        ['g\u2019', 'g’ (use ğ)'],
+        ['O\u2019', 'O’ (use Ö)'],
+        ['G\u2019', 'G’ (use Ğ)'],
       ];
       for (const [form, label] of oldForms) {
         if (raw.includes(form)) {

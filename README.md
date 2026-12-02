@@ -1,10 +1,10 @@
-# TopImkon.uz
+﻿# TopImkon.uz
 
 TopImkon helps students and young people from Uzbekistan find scholarships,
-internships, exchange programmes and competitions in one place — in Uzbek,
+internships, exchange programmes and competitions in one place â€” in Uzbek,
 Russian and English.
 
-This repository is being built in stages. **Stages 1–3 are complete**: the app
+This repository is being built in stages. **Stages 1â€“3 are complete**: the app
 shell, design system, three-language routing, the MVP database schema with
 triggers, RLS and database tests, 40 demo listings, the Supabase clients, shared
 Zod schemas, `/api/health` and a temporary server-rendered `/explore` list.
@@ -41,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000> — you are redirected to <http://localhost:3000/uz>.
+Open <http://localhost:3000> â€” you are redirected to <http://localhost:3000/uz>.
 Other languages: `/ru` and `/en`.
 
 Stage 1 does not need Supabase yet. The Supabase values in `.env.local` become
@@ -65,6 +65,10 @@ required in Stage 2/3.
 
 `npm run check` and `npm run build` must both pass before you push. CI runs the
 same commands plus a build on GitHub Actions (`.github/workflows/ci.yml`).
+
+Production builds use webpack (`next build --webpack`); the development server
+uses Turbopack. Next 16.4's Turbopack production output failed at runtime on this
+machine (module-factory error), while the webpack build works reliably.
 
 On a low-RAM Windows machine the build can run out of memory. Use:
 
@@ -124,7 +128,7 @@ src/
   proxy.ts                   locale routing (Next.js 16 `proxy` convention)
 supabase/
   config.toml                local stack settings; seed enabled
-  migrations/                0001–0006: MVP schema, triggers, RLS, pg_cron archive
+  migrations/                0001â€“0006: MVP schema, triggers, RLS, pg_cron archive
   seed.sql                   40 demo listings and 120 translations
 tests/                       Vitest suites (unit tests + `db.test.ts` for RLS,
                              daily limits, the nationality trigger, archive job
@@ -140,22 +144,22 @@ scripts/check-i18n-keys.mjs  message-file parity check used by CI
   components or `getTranslations` in server components.
 - `npm run i18n:check` fails when a key is missing in one language, a value is
   empty, or ICU placeholders differ between languages.
-- Uzbek uses the **new Latin alphabet** (`ö`, `ğ`, `ş`, `ç`) and the apostrophe
-  `’` (law No. O‘RQ-1184). `npm run i18n:check` fails if `uz.json` still contains
-  the old forms (`oʻ`, `gʻ`, `o'`, `g'`). Search will understand both spellings
+- Uzbek uses the **new Latin alphabet** (`Ã¶`, `ÄŸ`, `ÅŸ`, `Ã§`) and the apostrophe
+  `â€™` (law No. Oâ€˜RQ-1184). `npm run i18n:check` fails if `uz.json` still contains
+  the old forms (`oÊ»`, `gÊ»`, `o'`, `g'`). Search will understand both spellings
   from Stage 5; stored listing text is never converted automatically.
 
 ## 7. Database (Supabase)
 
-Stages 2–3 add the MVP schema, 40 demo listings and the archive job. Migrations live in `supabase/migrations` (0001–0006) and are applied in order; never edit a migration that was already applied.
+Stages 2â€“3 add the MVP schema, 40 demo listings and the archive job. Migrations live in `supabase/migrations` (0001â€“0006) and are applied in order; never edit a migration that was already applied.
 
 ### Local database
 
 1. Start Docker Desktop.
-2. `npm run supabase:start` — prints the API URL and keys.
+2. `npm run supabase:start` â€” prints the API URL and keys.
 3. Put `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` into `.env.local`.
-4. `npm run db:reset` — applies every migration and loads `supabase/seed.sql` (40 demo listings, 120 translations).
-5. `npm run db:types` — regenerates `src/lib/database.types.ts` after schema changes.
+4. `npm run db:reset` â€” applies every migration and loads `supabase/seed.sql` (40 demo listings, 120 translations).
+5. `npm run db:types` â€” regenerates `src/lib/database.types.ts` after schema changes.
 
 `/api/health` returns `{ "status": "ok", "db": "ok" }` when the database is reachable; an uptime monitor can call it every few minutes. The `pg_cron` job `archive-expired-daily` archives fixed-deadline listings after seven full Asia/Tashkent days.
 
@@ -167,7 +171,7 @@ Stages 2–3 add the MVP schema, 40 demo listings and the archive job. Migration
 
 1. Create a project at supabase.com.
 2. `npx supabase link --project-ref <project-ref>`.
-3. `npx supabase db push` — applies the same numbered migrations.
+3. `npx supabase db push` â€” applies the same numbered migrations.
 4. Copy the project URL and keys into `.env.local` locally and into the hosting dashboard in production. Never commit them.
 
 ### First admin
@@ -184,7 +188,51 @@ insert into public.admin_roles (user_id, role) values ('<user-uuid>', 'admin');
 
 `npm test` loads `.env.local` and runs `tests/db.test.ts` against the local stack: guest visibility, cross-user isolation, the 6th report/suggestion limit, the `uzbekistan_eligible` trigger, the archive job, and the editor/admin boundary. Without a running stack the suite is skipped.
 
-## 8. Design system
+## 8. Authentication (Stage 4)
+
+Email/password, password reset and Google sign-in use Supabase Auth. Sessions
+live in cookies; `src/proxy.ts` refreshes them and redirects guests away from
+`/saved`, `/profile`, `/onboarding` and `/suggest`, remembering the original URL
+in `?next=`.
+
+### Email delivery (Brevo SMTP)
+
+Supabase's built-in sender is limited. Configure Brevo in the Supabase dashboard:
+
+1. Create a free Brevo account â†’ **SMTP & API** â†’ **SMTP** and copy the host,
+   port, login and SMTP key.
+2. Supabase Dashboard â†’ **Project Settings â†’ Authentication â†’ SMTP Settings**:
+   host `smtp-relay.brevo.com`, port `587`, the Brevo login as username, the SMTP
+   key as password, and a sender address you own.
+3. Send a test email from the same screen.
+
+### Google OAuth
+
+1. Google Cloud Console â†’ **APIs & Services â†’ Credentials** â†’ create an **OAuth
+   client ID** (Web application).
+2. Add the authorised redirect URI:
+   `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. Supabase Dashboard â†’ **Authentication â†’ Providers â†’ Google**: enable it and
+   paste the client ID and secret.
+4. Supabase â†’ **Authentication â†’ URL Configuration**: Site URL
+   `http://localhost:3000`; redirect URLs `http://localhost:3000/**` and your
+   production domain with `/**`.
+
+The app sends OAuth users to `/{locale}/auth/callback`, which exchanges the code
+and continues to onboarding or the page they requested.
+
+### Account features
+
+- `/onboarding`: three skippable steps (education; field, GPA and certificates;
+  interests and funding need). Saving marks the profile as onboarded.
+- `/profile`: edits every profile field, certificates, interests, funding need;
+  shows a completeness bar; the language and theme controls apply immediately.
+- **Export** downloads a JSON file of the profile, saved items, reports and
+  suggestions (`/api/account/export`).
+- **Delete account** requires typing `DELETE`; it removes the auth user and all
+  cascaded rows. This cannot be undone.
+
+## 9. Design system
 
 - Colours, spacing, radii and shadows are CSS variables in
   `src/styles/tokens.css`, mapped to Tailwind classes by the `@theme inline`
@@ -201,7 +249,7 @@ insert into public.admin_roles (user_id, role) values ('<user-uuid>', 'admin');
 - `tests/contrast.test.ts` fails if the CSS tokens, the TypeScript mirror or the
   AA contrast pairs drift apart.
 
-## 9. Hosting decision (Stage 1 spike)
+## 10. Hosting decision (Stage 1 spike)
 
 - **Vercel Hobby** is used for development and previews only. Its current terms
   restrict it to personal, non-commercial use.
@@ -210,15 +258,15 @@ insert into public.admin_roles (user_id, role) values ('<user-uuid>', 'admin');
   Worker script limit.
 - **Cloudflare Workers (OpenNext) was not selected in Stage 1.** The built Next
   output is already about 2.1 MB gzipped (`.next/server` + `.next/static`) before
-  Supabase, Zod schemas and the admin panel are added — close enough to the
-  ~3 MB Worker limit to risk a late migration — and OpenNext support for this
+  Supabase, Zod schemas and the admin panel are added â€” close enough to the
+  ~3 MB Worker limit to risk a late migration â€” and OpenNext support for this
   Next.js version was not verified.
 - Measured on 2026-12-02 (Windows, Node 26): 15 client JS chunks = 683.7 KB raw
   / **212.5 KB gzip**; `.next/server` = 6.78 MB raw / **1.87 MB gzip**;
   `.next/static` = 0.77 MB raw / 0.29 MB gzip. The real Vercel/Netlify deployment
   still has to be run from the owner's hosting account; see `PROGRESS.md`.
 
-## 10. What is not built yet
+## 11. What is not built yet
 
 The database and demo content exist, and `/explore` shows the open published
 demo listings as a temporary server-rendered list. Login, the profile and
@@ -227,13 +275,13 @@ admin panel are still to come. Their routes exist with a translated title and a
 neutral "will be filled in a later stage" note. The `/dev/design` page is the
 only developer-facing screen and is hidden in production.
 
-## 11. Troubleshooting
+## 12. Troubleshooting
 
 | Problem                                   | Fix                                                                                                                           |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `npm run start` says the build is missing | Run `npm run build` first                                                                                                     |
 | Port 3000 is busy                         | `npm run dev -- -p 3001`, then open localhost:3001                                                                            |
-| Node version error during install         | Install Node 22 LTS (`node -v` must be ≥ 20.9)                                                                                |
+| Node version error during install         | Install Node 22 LTS (`node -v` must be â‰¥ 20.9)                                                                                |
 | `npm` says `npm.ps1 cannot be loaded`     | PowerShell blocks scripts. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or call `npm.cmd` instead of `npm` |
 | Lint or types fail after pulling          | `npm install`, then `npm run check`                                                                                           |
 | Text looks unstyled                       | Restart `npm run dev` after CSS/Tailwind changes                                                                              |

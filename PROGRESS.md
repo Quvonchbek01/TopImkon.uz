@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 120 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-02
-**Current stage:** Stage 3 done (next: Stage 4 — Auth, profile, onboarding)
+**Current stage:** Stage 4 done (next: Stage 5 — Search backend and URL filters)
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -13,7 +13,7 @@
 | 1 | Foundation + hosting test | done | app shell, tokens, i18n in the new Uzbek alphabet, MVP routes, design/contrast page, CI; hosting decision logged |
 | 2 | Database schema and security | done | migrations 0001–0005: MVP tables, constraints, triggers (`uzbekistan_eligible`, `saves_count`, signup, daily limits), RLS and staff helpers; DB tests pass |
 | 3 | Seed data and helpers | done | 40 demo listings + 120 translations, Supabase clients, Zod schemas, `/api/health`, temporary `/explore`, pg_cron archive job |
-| 4 | Auth, profile, onboarding | todo | |
+| 4 | Auth, profile, onboarding | done | email/password, Google button, reset, session proxy, 3-step onboarding, full profile, export, delete |
 | 5 | Search backend and URL filters | todo | |
 | 6 | Explore and Home UI | todo | |
 | 7 | Detail page and eligibility | todo | |
@@ -48,6 +48,10 @@ Status values: todo / in progress / Part A done / done.
 - CEFR is stored as a number 1–6 (A1–C2).
 - `archive_expired()` uses the Asia/Tashkent calendar date; `pg_cron` runs it
   daily at 03:15 UTC (08:15 Tashkent).
+- Production builds use webpack (`next build --webpack`); dev uses Turbopack
+  (Next 16.4 Turbopack production failed on this graph).
+- Skipping onboarding marks it completed; the profile stays editable.
+- Profile country pickers use a curated ISO list; the database accepts any code.
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
 - **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
   apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
@@ -66,12 +70,16 @@ Status values: todo / in progress / Part A done / done.
   data layer and arrive in Stage 6.
 - `/dev/design` is enabled in development and hidden in production builds; it must
   be removed or protected before launch (Stage 11).
-- No auth yet; account pages are placeholders (Stage 4).
-- `/explore` is the temporary Stage 3 list of open published demo rows; the full
-  search, filters, facets and pagination arrive in Stages 5–6.
+- No search/filter UI or real detail page yet: `/explore` is the temporary
+  Stage 3 list. Stages 5–7 build the search backend, Explore UI and detail page.
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
+- Google OAuth and Brevo SMTP are implemented in code but were **not tested**
+  locally because no Google/Brevo credentials exist. The README has the setup
+  steps; local email uses Supabase Mailpit and email confirmations are off.
+- Password reset was exercised in the UI; actual email delivery to a test inbox
+  still needs Brevo configured.
 - No first admin row exists yet; the README documents the SQL bootstrap.
-- The design page labels the contrast pairs in English; it is a developer-only screen.
+- **Actual hosting deployment not executed** (owner account needed).
 
 ## How to run the project
 
@@ -89,15 +97,14 @@ npm run build
 Health check: `curl http://localhost:3000/api/health` → `{"status":"ok","db":"ok"}`.
 On a low-RAM Windows machine: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 
-Verification on 2026-12-02: `supabase db reset` applied migrations 0001–0006 and
-loaded 40 listings / 120 translations / 27 organizations. The seed has 39
-published and 1 archived listing, all 14 types, one closed-within-grace listing,
-two UZ-ineligible listings, and the `archive-expired-daily` cron job is
-registered. `/api/health` returns 200 and `/uz/explore` renders **38** open
-published listings (closed and archived absent). Typecheck, lint, i18n, Prettier,
-the production build and **63 tests** pass, including 9 database tests. Stage 1
-UI checks still hold (360px, contrast, glyphs).
+Verification on 2026-12-02: signup → onboarding → profile worked end to end in the
+browser; the profile saved, the completeness bar showed 97%, JSON export returned
+200 with the profile/saved/reports/suggestions, sign-out and login worked, and
+account deletion removed the auth user and profile. A guest visiting `/uz/profile`
+was redirected to login with `?next=/uz/profile` and returned there after login.
+Theme and language switching worked. `typecheck`, lint, i18n (262 keys × 3),
+Prettier, the webpack production build and **72 tests** (9 database tests) pass.
 
 ## Next stage
 
-Stage 4 — Auth, profile, onboarding.
+Stage 5 — Search backend and URL filters.

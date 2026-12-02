@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { SearchForm } from '@/components/search/search-form';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { getSessionUser } from '@/lib/auth/session';
 import { Link } from '@/lib/i18n/navigation';
 
 import { AccountMenu } from './account-menu';
@@ -13,12 +14,19 @@ import { Logo } from './logo';
 
 /**
  * Sticky top bar (DESIGN.md v2 section 5).
- * Mobile: logo, search icon, language, theme, avatar.
+ * Mobile: logo, search icon, language, avatar.
  * Desktop: logo, nav links, centred search field, language, theme, avatar menu.
  */
 export async function SiteHeader() {
   const locale = await getLocale();
   const t = await getTranslations('search');
+  const user = await getSessionUser();
+
+  const metadata = user?.user_metadata ?? {};
+  const name =
+    (typeof metadata.full_name === 'string' ? metadata.full_name : null) ??
+    (typeof metadata.name === 'string' ? metadata.name : null);
+  const account = user ? { email: user.email ?? null, name } : null;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
@@ -39,7 +47,7 @@ export async function SiteHeader() {
           <div className="hidden sm:flex">
             <ThemeToggle />
           </div>
-          <AccountMenu />
+          <AccountMenu locale={locale} user={account} />
         </div>
       </div>
     </header>

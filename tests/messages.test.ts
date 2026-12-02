@@ -75,7 +75,7 @@ describe('message files', () => {
   it('writes the Uzbek file in the new Latin alphabet', () => {
     const raw = readFileSync(join(MESSAGES_DIR, 'uz.json'), 'utf8');
 
-    for (const oldForm of ['\u02BB', '\u02BC', "o'", "g'", "O'", "G'"]) {
+    for (const oldForm of ['\u02BB', '\u02BC', "o'", "g'", "O'", "G'", 'o\u2019', 'g\u2019']) {
       expect(raw, `uz.json still contains ${JSON.stringify(oldForm)}`).not.toContain(oldForm);
     }
 

@@ -336,6 +336,9 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-02 | Stage 3: CEFR is stored as a number from 1 (A1) to 6 (C2) | The reference schema stores `min_score` numerically; one comparable value is simpler than free text |
 | 2026-12-02 | Stage 3: `archive_expired()` compares against the Asia/Tashkent calendar date, and the deadline day is inclusive | "Seven full calendar days" must use the product time zone, not the database's UTC date (PROJECT_SPEC.md sections 4.8 and 7) |
 | 2026-12-02 | Stage 3: `pg_cron` runs `archive_expired()` daily at 03:15 UTC (08:15 Asia/Tashkent) | Daily is enough for a seven-day grace rule; the time avoids the busiest hours |
+| 2026-12-02 | Stage 4: production builds run `next build --webpack`; `next dev` keeps Turbopack | The Next 16.4 Turbopack production output failed at runtime with a module-factory error for the profile server-action graph on Windows, while the webpack production build and the Turbopack dev server work. Revisit when Next fixes the production issue |
+| 2026-12-02 | Stage 4: skipping the onboarding wizard also marks it completed; the profile remains editable | "Skippable" should not trap the user in the wizard, and the completeness bar still shows what is missing |
+| 2026-12-02 | Stage 4: the profile country pickers use a curated ISO list (Uzbekistan, Central Asia and common destinations); the database accepts any ISO code | Keeps a beginner-friendly form without a 249-country wall; Stage 11 can expand it |
 
 ---
 

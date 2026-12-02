@@ -1,25 +1,30 @@
 'use client';
 
-import { Bookmark, ChevronDown, LogIn, User } from 'lucide-react';
+import { Bookmark, ChevronDown, LogIn, LogOut, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { signOutAction } from '@/lib/auth/actions';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 
-/** MVP account links. For You, Tracker and Alerts are Plus features. */
 const items = [
   { href: '/saved', labelKey: 'saved', icon: Bookmark },
   { href: '/profile', labelKey: 'profile', icon: User },
 ] as const;
 
+type AccountUser = {
+  email: string | null;
+  name: string | null;
+};
+
 /**
- * Avatar menu with the account links (DESIGN.md v2 section 5). A disclosure
- * pattern is used instead of `role="menu"` so nothing promises arrow-key
- * navigation we do not implement.
+ * Avatar menu (DESIGN.md v2 section 5). A disclosure pattern is used instead of
+ * `role="menu"` so nothing promises arrow-key navigation we do not implement.
  */
-export function AccountMenu() {
+export function AccountMenu({ locale, user }: { locale: string; user: AccountUser | null }) {
   const t = useTranslations('nav');
+  const tAuth = useTranslations('auth');
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -42,6 +47,9 @@ export function AccountMenu() {
     };
   }, [open]);
 
+  const label = user?.name ?? user?.email ?? null;
+  const initial = (label?.trim().charAt(0) ?? '').toUpperCase();
+
   return (
     <div ref={containerRef} className="relative">
       <button
@@ -52,8 +60,8 @@ export function AccountMenu() {
         aria-label={t('account')}
         className="inline-flex h-11 items-center gap-1 rounded-md px-1 text-foreground hover:bg-accent"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-peach-100 text-tag-orange-fg">
-          <User aria-hidden="true" className="size-5" strokeWidth={1.75} />
+        <span className="flex size-9 items-center justify-center rounded-full bg-peach-100 text-sm font-extrabold text-tag-orange-fg">
+          {initial || <User aria-hidden="true" className="size-5" strokeWidth={1.75} />}
         </span>
         <ChevronDown
           aria-hidden="true"
@@ -68,11 +76,23 @@ export function AccountMenu() {
       {open ? (
         <div
           id={menuId}
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 rounded-md border border-border bg-popover p-1.5 text-popover-foreground shadow-raised"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 rounded-md border border-border bg-popover p-1.5 text-popover-foreground shadow-raised"
         >
-          <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {t('account')}
-          </p>
+          {user ? (
+            <div className="px-3 pb-2 pt-2">
+              <p className="truncate text-sm font-bold text-foreground">
+                {user.name ?? user.email}
+              </p>
+              {user.email && user.name ? (
+                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+              ) : null}
+            </div>
+          ) : (
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {t('account')}
+            </p>
+          )}
+
           <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.href}>
@@ -87,15 +107,40 @@ export function AccountMenu() {
               </li>
             ))}
           </ul>
+
           <div className="my-1.5 border-t border-border" />
-          <Link
-            href="/auth/login"
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm font-semibold text-foreground hover:bg-accent"
-          >
-            <LogIn aria-hidden="true" className="size-5" strokeWidth={1.75} />
-            {t('login')}
-          </Link>
+
+          {user ? (
+            <form action={signOutAction}>
+              <input type="hidden" name="locale" value={locale} />
+              <button
+                type="submit"
+                className="flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-left text-sm font-semibold text-foreground hover:bg-accent"
+              >
+                <LogOut aria-hidden="true" className="size-5" strokeWidth={1.75} />
+                {tAuth('logout')}
+              </button>
+            </form>
+          ) : (
+            <div className="flex flex-col">
+              <Link
+                href="/auth/login"
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm font-semibold text-foreground hover:bg-accent"
+              >
+                <LogIn aria-hidden="true" className="size-5" strokeWidth={1.75} />
+                {t('login')}
+              </Link>
+              <Link
+                href="/auth/signup"
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm font-semibold text-foreground hover:bg-accent"
+              >
+                <User aria-hidden="true" className="size-5" strokeWidth={1.75} />
+                {tAuth('signupLink')}
+              </Link>
+            </div>
+          )}
         </div>
       ) : null}
     </div>
