@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 120 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-02
-**Current stage:** Stage 4 done (next: Stage 5 — Search backend and URL filters)
+**Current stage:** Stage 5 done (next: Stage 6 — Explore and Home UI)
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -14,7 +14,7 @@
 | 2 | Database schema and security | done | migrations 0001–0005: MVP tables, constraints, triggers (`uzbekistan_eligible`, `saves_count`, signup, daily limits), RLS and staff helpers; DB tests pass |
 | 3 | Seed data and helpers | done | 40 demo listings + 120 translations, Supabase clients, Zod schemas, `/api/health`, temporary `/explore`, pg_cron archive job |
 | 4 | Auth, profile, onboarding | done | email/password, Google button, reset + update-password page, session proxy, 3-step onboarding, full profile, export, delete; post-audit fixes applied |
-| 5 | Search backend and URL filters | todo | |
+| 5 | Search backend and URL filters | done | migration 0007: `normalize_uz`, trigger-maintained `search_text`/`search_vector`, 10 filters, facets, keyset cursor, lifecycle, eligibility pre-filter; URL parser/serializer; 31 DB/search tests; p95 235 ms |
 | 6 | Explore and Home UI | todo | |
 | 7 | Detail page and eligibility | todo | |
 | 8 | Saved, suggest, report | todo | |
@@ -58,6 +58,17 @@ Status values: todo / in progress / Part A done / done.
   templates); expired/invalid links return to login with a message.
 - A `{ test: 'none' }` certificate means "no certificate" and earns no
   completeness points.
+- Search URL keys are `q`, `type`, `level`, `field`, `country`, `region`,
+  `funding`, `deadline`, `from`, `to`, `test`, `score`, `mode`, `eligible`,
+  `verified`, `closed`, `sort`, `cursor`. Invalid values are dropped, not
+  rejected, so a shared link always renders.
+- `search_opportunities(jsonb)` returns one JSON object: `rows`, `total`,
+  `facets`, `next_cursor`. The cursor is a base64url JSON object in the URL.
+- `search_text` is one canonical lower/unaccented copy; `search_vector` is
+  weighted. Triggers keep both fresh on opportunity, translation and
+  organization-name changes; counter-only updates skip the rebuild.
+- The eligibility pre-filter is deliberately permissive: missing profile data
+  (or a guest) keeps every listing. Full `checkEligibility` is Stage 7.
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
 - **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
   apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
@@ -74,8 +85,10 @@ Status values: todo / in progress / Part A done / done.
   Stage 12 or as soon as an account is available.
 - Home closing-soon/featured strips depend on the Explore data layer (Stage 6).
 - `/dev/design` must be removed or protected before launch (Stage 11).
-- No search/filter UI or real detail page yet; Stages 5–7 build them on top of the
-  temporary Stage 3 `/explore` list.
+- Search backend is complete but has no UI yet: Stage 6 wires it into Explore and
+  Home. Search p95 on the 40 seed rows is 235 ms (target 400 ms); query-heavy
+  scenarios take 200–320 ms because every facet re-runs the match predicate.
+  Revisit with a single-scan facet query if p95 approaches the target at 20k rows.
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
 - Google OAuth and Brevo SMTP are coded but **untested** locally (no credentials).
   The README has the setup; local email uses Supabase Mailpit, confirmations off.
@@ -89,10 +102,11 @@ Status values: todo / in progress / Part A done / done.
 npm install
 Copy-Item .env.example .env.local   # add the Supabase URL and keys
 npm run supabase:start              # Docker Desktop must be running
-npm run db:reset                    # migrations 0001–0006 + 40 demo listings
+npm run db:reset                    # migrations 0001–0007 + 40 demo listings
 npm run db:types                    # regenerate src/lib/database.types.ts
 npm run dev                         # http://localhost:3000 -> /uz
 npm run check                       # typecheck + lint + i18n + tests + Prettier
+npm run bench:search                # search latency, p95 on the seed data
 npm run build
 ```
 
@@ -115,6 +129,17 @@ login with `?next=`. Test accounts were deleted afterwards. `typecheck`, lint,
 i18n (268 keys × 3), Prettier, the webpack production build and **73 tests**
 (9 database tests) pass.
 
+Stage 5 verification on 2026-12-02: `npm run db:reset` applies migration 0007 and
+re-seeds 40 listings; every listing has `search_text`. The SQL fixture suite
+proves: "scolarship" and "stipendya" return relevant rows; `özbekiston`,
+`oʻzbekiston`, `o'zbekiston` and `ozbekiston` return the same IDs; the closed
+Warsaw listing is hidden by default and shown with "include closed"; the archived
+listing never appears; all 10 filters, three sorts, facets and keyset pagination
+work; the eligibility pre-filter keeps a bachelor UZ user on the UZ-only grant
+and drops master-only rows. `npm run bench:search` over 200 requests:
+**p50 75.7 ms, p95 235.0 ms, p99 303.5 ms** (target p95 < 400 ms). `npm run check`
+passes with **117 tests** (31 database/search tests); the webpack build passes.
+
 ## Next stage
 
-Stage 5 — Search backend and URL filters.
+Stage 6 — Explore and Home UI.

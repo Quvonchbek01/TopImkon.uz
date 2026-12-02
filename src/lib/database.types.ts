@@ -445,9 +445,23 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      country_search_names: { Args: { code: string }; Returns: string };
+      current_profile_for_search: {
+        Args: Record<PropertyKey, never>;
+        Returns: { education_level: string; citizenship: string }[];
+      };
+      field_search_names: { Args: { fields: string[] }; Returns: string };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_iso_country_list: { Args: { p_countries: string[] }; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      jsonb_text_array: { Args: { p: Json; key: string }; Returns: string[] };
+      normalize_uz: { Args: { value: string }; Returns: string };
+      search_key: { Args: { value: string }; Returns: string };
+      search_matches: {
+        Args: { params: Json; skip?: string | null };
+        Returns: Database['public']['Tables']['opportunities']['Row'][];
+      };
+      search_opportunities: { Args: { params: Json }; Returns: Json };
     };
     Enums: {
       [_ in never]: never;
