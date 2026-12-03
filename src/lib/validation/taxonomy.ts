@@ -120,7 +120,14 @@ export const httpUrlSchema = z
   .trim()
   .regex(/^https?:\/\/[^ ]+$/, 'Expected an http(s) URL');
 
-export const isoDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD');
+// ISO dates are checked for real calendar validity (rejects 2027-13-45).
+export const isoDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD')
+  .refine((value) => {
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }, 'Expected a real calendar date');
 
 /** CEFR levels are stored as numbers: A1 = 1 ... C2 = 6. */
 export const CEFR_MIN = 1;

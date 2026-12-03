@@ -599,7 +599,9 @@
       "listings": "Listings",
       "reports": "Reports",
       "suggestions": "Suggestions",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "import": "CSV import",
+      "telegram": "Telegram"
     },
     "status": {
       "draft": "Draft",
@@ -809,6 +811,119 @@
         "entity": "Entity",
         "actor": "Actor"
       }
+    },
+    "import": {
+      "title": "CSV import",
+      "description": "Upload a CSV file of listings.",
+      "subtitle": "Upload a CSV file, check every row, then import only the valid ones as drafts.",
+      "downloadTemplate": "Download template",
+      "downloadSample": "Download 100-row sample",
+      "formatHint": "The first line is the header. Separate list values (education levels, fields) with “|”. Dates use YYYY-MM-DD. A row needs at least one title (uz, ru or en).",
+      "fileLabel": "CSV file",
+      "fileHint": "Up to 3 MB, up to 5000 rows. Imported listings always start as drafts.",
+      "checking": "Checking the file and for duplicates…",
+      "summary": "{total} rows: {valid} ready to import",
+      "invalidCount": "{count} with problems",
+      "invalidHint": "Only valid rows are imported; fix the others and upload again.",
+      "moreRows": "and {count} more rows not shown",
+      "columns": {
+        "row": "Line",
+        "slug": "Slug",
+        "status": "Status"
+      },
+      "noSlug": "no slug",
+      "ok": "Ready",
+      "commit": "Import {count} valid rows",
+      "importing": "Importing…",
+      "reset": "Choose another file",
+      "resultTitle": "Imported {count} listings as drafts",
+      "resultBody": "Review them in the listings list and publish when they are correct.",
+      "resultSkipped": "{count} were skipped because the slug already exists.",
+      "openDrafts": "Open the drafts",
+      "draftNote": "Imported listings are drafts until you check and publish them.",
+      "resultErrors": {
+        "forbidden": "You do not have permission to import.",
+        "invalid": "The file has a problem. Check the header and the rows.",
+        "duplicate": "A listing with one of these slugs already exists.",
+        "save": "The import failed and nothing was saved. Please try again.",
+        "too_large": "The file is larger than 3 MB.",
+        "empty": "The file has no rows.",
+        "unclosed_quote": "A quoted cell was never closed.",
+        "missing_columns": "A required column is missing.",
+        "missing_columns_list": "Missing columns: {columns}"
+      },
+      "errors": {
+        "empty": "The file has no rows.",
+        "unclosed_quote": "A quoted cell was never closed.",
+        "too_large": "The file is larger than 3 MB.",
+        "missing_columns": "A required column is missing. Use the template."
+      },
+      "codes": {
+        "required": "is required",
+        "invalid_value": "is not one of the allowed values",
+        "invalid_url": "must start with https://",
+        "invalid_date": "is not a YYYY-MM-DD date",
+        "bad_slug": "use lowercase letters, numbers and hyphens",
+        "missing_title": "add a title in at least one language",
+        "duplicate_in_file": "this slug appears more than once in the file",
+        "duplicate_listing": "a listing with this slug already exists"
+      },
+      "fields": {
+        "type": "Type",
+        "organization": "Organization",
+        "slug": "Slug",
+        "country": "Country",
+        "region": "Region",
+        "city": "City",
+        "is_remote": "Remote",
+        "funding_type": "Funding",
+        "deadline_type": "Deadline type",
+        "deadline_date": "Deadline date",
+        "duration_months": "Duration",
+        "education_levels": "Education levels",
+        "fields_of_study": "Fields of study",
+        "application_url": "Application link",
+        "source_url": "Source link",
+        "summary_uz": "Summary (uz)"
+      }
+    },
+    "telegram": {
+      "title": "Telegram post",
+      "description": "Generate a ready post for the channel.",
+      "subtitle": "Pick up to five published listings, generate the text and copy it into Telegram.",
+      "localeLabel": "Language",
+      "locales": {
+        "uz": "Uzbek",
+        "ru": "Russian",
+        "en": "English"
+      },
+      "selected": "{count} of {max} selected",
+      "noCandidates": "There are no published listings to post yet.",
+      "generate": "Generate post",
+      "generating": "Generating…",
+      "length": "{count} / {limit} characters",
+      "copy": "Copy",
+      "copied": "Copied",
+      "postLabel": "Post for {slug}",
+      "errors": {
+        "invalid": "Select between 1 and 5 listings.",
+        "failed": "The post could not be generated. Please try again."
+      }
+    }
+  },
+  "telegram": {
+    "heading": "New opportunity for students from Uzbekistan",
+    "remote": "Online",
+    "locationUnknown": "Not stated",
+    "labels": {
+      "deadline": "Deadline",
+      "funding": "Funding",
+      "location": "Location",
+      "rolling": "Rolling",
+      "noDeadline": "No fixed deadline",
+      "closed": "Closed",
+      "duration": "{count} months",
+      "more": "Details:"
     }
   }
 }

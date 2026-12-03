@@ -366,6 +366,10 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-03 | Stage 9: `admin_roles` stays service-role only; the first admin is created from the SQL editor / Studio and the MVP app cannot grant roles | PROJECT_SPEC section 11 has no role-management screen; keeping it out removes a privilege-escalation path from the MVP |
 | 2026-12-03 | Stage 9: the old-alphabet warning flags `sh`/`ch` only in Uzbek text, with a small exemption list for real names, and never converts | AGENTS.md asks for a warning, not a conversion; English uses "sh"/"ch" as normal letters |
 | 2026-12-03 | Stage 9: report outcomes are dismiss, hide (set the listing to draft) and archive; a held listing returns to published only through a staff status change | Simpler than a separate "restore" queue; held rows already satisfy the lifecycle rules |
+| 2026-12-03 | Stage 10: CSV import parses the file in the browser for the preview and again on the server before committing; imports are all-or-nothing and every row starts as a draft | The preview must stay instant, but only the server is trusted to write; a half-imported file would be hard for a beginner owner to clean up |
+| 2026-12-03 | Stage 10: duplicate rule = same slug (existing slugs are skipped and reported), plus the organization + normalized title + deadline year check stays for the manual form (Stage 9 warning) | Slug is the public URL and the database key; skipping is safer than silently overwriting a real listing |
+| 2026-12-03 | Stage 10: `;;` marks comment lines in the downloaded template, and the sample/template download is staff-only | The file explains itself without breaking the import, and a note containing commas can never be read as a row |
+| 2026-12-03 | Stage 10: the Telegram text is a pure function with translated labels; titles are shortened at word boundaries, closed deadlines are written as "Closed", long texts are split into numbered parts | Keeps the post honest and under Telegram's 4096-character cap; the tests cover long titles, missing and rolling deadlines |
 
 ---
 

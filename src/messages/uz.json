@@ -599,7 +599,9 @@
       "listings": "E’lonlar",
       "reports": "Şikoyatlar",
       "suggestions": "Takliflar",
-      "audit": "Amallar jurnali"
+      "audit": "Amallar jurnali",
+      "import": "CSV import",
+      "telegram": "Telegram"
     },
     "status": {
       "draft": "Qoralama",
@@ -809,6 +811,119 @@
         "entity": "Obyekt",
         "actor": "Kim"
       }
+    },
+    "import": {
+      "title": "CSV import",
+      "description": "E’lonlar CSV faylini yükleń.",
+      "subtitle": "CSV faylni yüklań, har bir qatorni tekşiriń va faqat töğri qatorlarni qoralama sifatida import qiliń.",
+      "downloadTemplate": "Şablonni yüklaş",
+      "downloadSample": "100 qatorli namunani yüklaş",
+      "formatHint": "Birinçi qator — sarlavha. Röyxat qiymatlarini (talim darajalari, yönalişlar) “|” bilan ajrating. Sanalar YYYY-MM-DD şaklida. Har bir qatorda kamida bitta sarlavha (uz, ru yoki en) bolşi kerak.",
+      "fileLabel": "CSV fayl",
+      "fileHint": "3 MB gacha, 5000 qatorgacha. Import qilingan e’lonlar doim qoralama boladi.",
+      "checking": "Fayl va dublikatlar tekshirilmoqda…",
+      "summary": "{total} qator: {valid} tasi importga tayyor",
+      "invalidCount": "{count} tasida xato bor",
+      "invalidHint": "Faqat töğri qatorlar import qilinadi; qolganlarini tuzatib, qayta yüklań.",
+      "moreRows": "körsatilmagan yana {count} qator",
+      "columns": {
+        "row": "Qator",
+        "slug": "Slug",
+        "status": "Holat"
+      },
+      "noSlug": "slug yoq",
+      "ok": "Tayyor",
+      "commit": "{count} töğri qatorni import qiliş",
+      "importing": "Import qilinmoqda…",
+      "reset": "Boshqa faylni tanlaş",
+      "resultTitle": "{count} e’lon qoralama sifatida import qilindi",
+      "resultBody": "Ularni e’lonlar röyxatida tekshirib, töğri bolsa e’lon qiling.",
+      "resultSkipped": "{count} tasi ötkazib yuborildi, çunki bunday slug allaqachon mavjud.",
+      "openDrafts": "Qoralamalarni oçiş",
+      "draftNote": "Import qilingan e’lonlar tekshirilib, e’lon qilinmagunça qoralama boladi.",
+      "resultErrors": {
+        "forbidden": "Import qiliş uçun ruxsatingiz yoq.",
+        "invalid": "Faylda xato bor. Sarlavha va qatorlarni tekshiriń.",
+        "duplicate": "Bu sluglardan biri bilan e’lon allaqachon mavjud.",
+        "save": "Import bajarilmadi va heç narsa saqlanmadi. Qayta urinib köriń.",
+        "too_large": "Fayl 3 MB dan katta.",
+        "empty": "Faylda qator yoq.",
+        "unclosed_quote": "Qavs içidağı matn yopilmagan.",
+        "missing_columns": "Kerakli ustun yetişmayapti.",
+        "missing_columns_list": "Yetişmayotgan ustunlar: {columns}"
+      },
+      "errors": {
+        "empty": "Faylda qator yoq.",
+        "unclosed_quote": "Qavs içidağı matn yopilmagan.",
+        "too_large": "Fayl 3 MB dan katta.",
+        "missing_columns": "Kerakli ustun yetişmayapti. Şablondan foydalaning."
+      },
+      "codes": {
+        "required": "toldirilişi şart",
+        "invalid_value": "ruxsat etilgan qiymatlardan biri emas",
+        "invalid_url": "https:// bilan boşlanişi kerak",
+        "invalid_date": "YYYY-MM-DD sanasi emas",
+        "bad_slug": "kıçik harflar, raqamlar va tiredan foydalaning",
+        "missing_title": "kamida bitta tilde sarlavha qöşiń",
+        "duplicate_in_file": "bu slug faylda bir neça marta takrorlangan",
+        "duplicate_listing": "bu slug bilan e’lon allaqachon mavjud"
+      },
+      "fields": {
+        "type": "Turi",
+        "organization": "Tashkilot",
+        "slug": "Slug",
+        "country": "Davlat",
+        "region": "Mintaqa",
+        "city": "Şahar",
+        "is_remote": "Onlayn",
+        "funding_type": "Moliyalaş",
+        "deadline_type": "Muddat turi",
+        "deadline_date": "Muddat sanasi",
+        "duration_months": "Davomiyligi",
+        "education_levels": "Talim darajalari",
+        "fields_of_study": "Talim yönalişlari",
+        "application_url": "Ariza havolasi",
+        "source_url": "Manba havolasi",
+        "summary_uz": "Qısqa tavsif (uz)"
+      }
+    },
+    "telegram": {
+      "title": "Telegram post",
+      "description": "Kanal uçun tayyor post yaratiş.",
+      "subtitle": "Beştagacha e’lon qilingan imkoniyatni tanlań, matnni yaratiń va Telegramga köçirib qöyiń.",
+      "localeLabel": "Til",
+      "locales": {
+        "uz": "Özbekça",
+        "ru": "Rusça",
+        "en": "İnglizça"
+      },
+      "selected": "{count} / {max} tanlandi",
+      "noCandidates": "Hali e’lon qilingan e’lon yoq.",
+      "generate": "Post yaratiş",
+      "generating": "Yaratilmoqda…",
+      "length": "{count} / {limit} belgi",
+      "copy": "Köçiriş",
+      "copied": "Köçirildi",
+      "postLabel": "{slug} uçun post",
+      "errors": {
+        "invalid": "1 dan 5 tagacha e’lon tanlań.",
+        "failed": "Postni yaratib bolmadi. Qayta urinib köriń."
+      }
+    }
+  },
+  "telegram": {
+    "heading": "Özbekistonlik yoshlar uçun yańi imkoniyat",
+    "remote": "Onlayn",
+    "locationUnknown": "Körsatilmagan",
+    "labels": {
+      "deadline": "Muddat",
+      "funding": "Moliyalaş",
+      "location": "Manzil",
+      "rolling": "Doimiy qabul",
+      "noDeadline": "Aniq muddat yöq",
+      "closed": "Yopilgan",
+      "duration": "{count} oy",
+      "more": "Batafsil:"
     }
   }
 }

@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils';
 const LINKS = [
   { href: '/admin', key: 'dashboard' },
   { href: '/admin/listings', key: 'listings' },
+  { href: '/admin/import', key: 'import' },
+  { href: '/admin/telegram', key: 'telegram' },
   { href: '/admin/reports', key: 'reports' },
   { href: '/admin/suggestions', key: 'suggestions' },
   { href: '/admin/audit', key: 'audit' },
