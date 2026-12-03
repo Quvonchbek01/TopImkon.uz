@@ -14,8 +14,8 @@ suggest and report forms with the `reported_hold` rule, the admin panel
 (dashboard, listing CRUD, reports and suggestions queues, audit log), CSV import,
 the Telegram post generator, and the Stage 11 hardening pass (sitemap, robots,
 Open Graph image, security headers, Sentry switch, RLS tests and Playwright
-end-to-end tests). Stage 12 deploys it. Read `AGENTS.md`, `PROGRESS.md` and
-`STAGE_PROMPTS.md` before changing anything.
+end-to-end tests). Stage 12 deploys it. Read `AGENTS.md`, `PROGRESS.md`,
+`DEFERRED.md` and `STAGE_PROMPTS.md` before changing anything.
 
 ---
 

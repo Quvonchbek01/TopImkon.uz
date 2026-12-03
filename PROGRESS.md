@@ -57,14 +57,15 @@
 
 ## Known issues / open items
 
+> The long list of everything we deliberately postponed (with reasons and where to
+> start again) lives in `DEFERRED.md`. These are the short, current ones.
+
 - **Hosting deployment not executed** (needs the owner's accounts; Stage 12).
 - Content gate: no real listings yet (150 needed before launch).
 - Google OAuth and Brevo SMTP are coded but untested locally (no credentials).
 - Sentry is wired but has no DSN/account yet; set `NEXT_PUBLIC_SENTRY_DSN` on the host.
-- The local Supabase CLI is newer than the committed `database.types.ts`
-  generator format; edit that file by hand when a migration changes types.
-- Lighthouse mobile performance is the weakest score (see the verification log);
-  a nonce-based CSP and further JS trimming are Plus-stage work.
+- Mobile Lighthouse performance is below 90 (see the verification log and
+  `DEFERRED.md` section 2).
 
 ## How to run the project
 
