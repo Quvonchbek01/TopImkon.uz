@@ -22,7 +22,7 @@
 | Layer | Service | Release | Free tier (unverified, see note) | Notes |
 |---|---|---|---|---|
 | Frontend + server | **Next.js** (App Router, TypeScript strict) | MVP | open source | SSR/ISR for SEO, server actions |
-| Hosting | **Vercel Hobby** for build/testing; **Cloudflare Workers (OpenNext)** or **Netlify Free** before any revenue | MVP | see section 3 | Vercel Hobby is non-commercial only |
+| Hosting | **Vercel Hobby** for build/testing; **Netlify Free** before any revenue (chosen in Stage 1) | MVP | see section 3; **2026-12-04: Netlify Free is 300 credits/month** (deploy 15, bandwidth 20/GB, requests 2/10k, compute 10/GB-hour) | Vercel Hobby is non-commercial only |
 | Database + Auth + Storage | **Supabase Free** | MVP | 500 MB DB, 50,000 MAU, 1 GB storage, 5 GB egress; pauses after 7 days of inactivity | Postgres, RLS, Google OAuth, email auth, `pg_cron` |
 | Search | **Postgres FTS + pg_trgm** | MVP | included | No Algolia/Elastic |
 | Auth emails | **Brevo Free as custom SMTP in Supabase** | MVP | 300 emails/day | Configured in the Supabase dashboard, no code. Needed because Supabase's built-in email sender is very limited |

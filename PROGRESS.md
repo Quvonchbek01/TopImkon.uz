@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-04
-**Current stage:** Stage 11 done (next: Stage 12 — Deployment and launch)
+**Current stage:** Stage 12 — deployment, **Part A done** (docs + config); the live deploy needs the owner's accounts
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -21,7 +21,7 @@
 | 9 | Admin panel (core) | done | 0012 `staff_role()`; guarded `/{locale}/admin`; dashboard; listing CRUD; reports + suggestions queues; audit log |
 | 10 | CSV import and Telegram post generator | done | `/admin/import` (template, 100-row sample, preview, duplicates, valid-only commit); `/admin/telegram` |
 | 11 | Hardening | done | sitemap/robots/OG image; security headers + CSP; `staff_role` + RLS probe (0013) and RLS tests for every table; Sentry env switch; Playwright e2e (2 flows) in CI; performance and a11y pass (Home cards server-rendered, Query only on Explore, `/dev/design` staff-only) |
-| 12 | Deployment and launch | next | |
+| 12 | Deployment and launch | Part A done | `netlify.toml`, `docs/DEPLOY.md` (beginner Uzbek), `docs/DEPLOY_NETLIFY.md`, `docs/BACKUPS.md` + opt-in backup Action, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql`; free tiers re-checked (Netlify is now 300 credits/month). **Owner actions left:** Supabase project, deploy, domain, content gate |
 | 13-17 | Plus (tracker, notifications, saved searches, For You, abuse protection/analytics) | blocked until MVP launch | |
 | L1 | TopImkon Assistant (voice + text, platform actions, web research) | Later: blocked until Plus done | |
 
@@ -67,8 +67,17 @@
 - Mobile Lighthouse performance is below 90 (see the verification log and
   `DEFERRED.md` section 2).
 
-## How to run the project
+## Deployment (Stage 12)
 
+- Beginner guide (Uzbek): `docs/DEPLOY.md` — Supabase project, migrations,
+  `pg_cron`, first admin, Brevo SMTP, Google OAuth, Sentry, Netlify env vars,
+  Cloudflare domain, UptimeRobot, Search Console.
+- Netlify limits and upgrade triggers: `docs/DEPLOY_NETLIFY.md`.
+- Backups (monthly manual + opt-in weekly Action): `docs/BACKUPS.md`.
+- Launch checklist with pass/open per item: `docs/LAUNCH_CHECKLIST.md`.
+- Demo data removal before launch: `scripts/delete-demo-data.sql`.
+
+## How to run the project
 ```powershell
 npm install
 Copy-Item .env.example .env.local   # add the Supabase URL and keys
@@ -81,6 +90,7 @@ npm run test:e2e                    # Playwright (needs build + local Supabase)
 ```
 
 Health check: `curl http://localhost:3000/api/health` -> `{"status":"ok","db":"ok"}`.
+Deploying to the internet: follow `docs/DEPLOY.md` (Uzbek, step by step).
 Low-RAM Windows: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 First admin: README, section "First admin". E2E editor: `node --env-file=.env.local scripts/e2e-admin.mjs`.
 

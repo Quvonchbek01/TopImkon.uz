@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Official Next.js runtime: serves SSR/ISR pages, server actions and the
+# /api routes from Functions, and static assets from the CDN.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Keep the production branch strict so a broken PR cannot be published.
+[context.deploy-preview]
+  command = "npm run build"
+
+[context.branch-deploy]
+  command = "npm run build"

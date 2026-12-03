@@ -16,6 +16,10 @@ next-env.d.ts
 /playwright-report
 /test-results
 
+# database dumps and Netlify state (never commit a dump)
+/backups
+/.netlify
+
 # misc
 .DS_Store
 *.pem
