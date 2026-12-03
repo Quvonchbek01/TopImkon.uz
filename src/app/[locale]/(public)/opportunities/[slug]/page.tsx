@@ -12,14 +12,20 @@ import {
 } from 'lucide-react';
 import { cache } from 'react';
 
+import { Suspense } from 'react';
+
 import { DeadlineDisplay } from '@/components/opportunity/deadline-display';
 import { EligibilityChecklist } from '@/components/opportunity/eligibility-checklist';
 import { Markdown } from '@/components/opportunity/markdown';
 import { OpportunityCard } from '@/components/opportunity/opportunity-card';
+import { OpportunitySavedSkeleton } from '@/components/opportunity/opportunity-actions-skeleton';
+import { OpportunitySaveButton } from '@/components/opportunity/opportunity-save-button';
+import { ReportButton } from '@/components/opportunity/report-button';
 import { ShareButton } from '@/components/opportunity/share-button';
 import { ViewTracker } from '@/components/opportunity/view-tracker';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { getSessionUser } from '@/lib/auth/session';
 import { todayInTimeZone } from '@/lib/date';
 import { Link } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
@@ -126,6 +132,9 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
     : '';
 
   const similar = await fetchSimilar(detail.slug, detail.type, 3);
+
+  const user = await getSessionUser();
+  const nextPath = `/${locale}/opportunities/${detail.slug}`;
 
   const location = [detail.city, detail.country].filter(Boolean).join(', ');
   const jsonLd = buildJsonLd({ detail, translation, locale, open });
@@ -269,6 +278,9 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
               </a>
             </Button>
             <ShareButton title={translation.title} />
+            <Suspense fallback={<OpportunitySavedSkeleton />}>
+              <OpportunitySaveButton opportunityId={detail.id} />
+            </Suspense>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">{t('applyHint')}</p>
         </div>
@@ -342,6 +354,16 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
         {detail.views_count > 0 ? (
           <span className="text-xs text-muted-foreground">
             {t('viewsCount', { count: detail.views_count })}
+          </span>
+        ) : null}
+        {open ? (
+          <span className="sm:ml-auto">
+            <ReportButton
+              opportunityId={detail.id}
+              signedIn={Boolean(user)}
+              nextPath={nextPath}
+              slug={detail.slug}
+            />
           </span>
         ) : null}
       </div>

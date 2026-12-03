@@ -59,6 +59,7 @@ describe.skipIf(!hasDatabase)('search backend (SQL fixtures)', () => {
   let fixtureId = '';
   let userClient: SupabaseClient | null = null;
   let userId = '';
+  let saverId = '';
 
   beforeAll(async () => {
     const organization = await admin!
@@ -120,6 +121,25 @@ describe.skipIf(!hasDatabase)('search backend (SQL fixtures)', () => {
     }
     userId = created.data.user.id;
 
+    // Stage 8 cleaned the local database, so the "most saved" sort needs at
+    // least one save to prove the ordering; it also exercises saves_count.
+    await admin!.auth.admin
+      .createUser({
+        email: `search-saver-${suffix}@example.com`,
+        password: PASSWORD,
+        email_confirm: true,
+      })
+      .then(async (saver) => {
+        if (saver.error || !saver.data.user) {
+          throw new Error(`saver user failed: ${saver.error?.message}`);
+        }
+        saverId = saver.data.user.id;
+        const save = await admin!
+          .from('saved_opportunities')
+          .insert({ user_id: saver.data.user.id, opportunity_id: fixtureId });
+        if (save.error) throw new Error(`fixture save failed: ${save.error.message}`);
+      });
+
     await admin!
       .from('profiles')
       .update({ education_level: 'bachelor', citizenship: 'UZ' })
@@ -143,6 +163,10 @@ describe.skipIf(!hasDatabase)('search backend (SQL fixtures)', () => {
       await admin!.from('organizations').delete().eq('id', fixtureOrgId);
     }
     if (userId) await admin!.auth.admin.deleteUser(userId);
+    if (saverId) {
+      await admin!.from('saved_opportunities').delete().eq('user_id', saverId);
+      await admin!.auth.admin.deleteUser(saverId);
+    }
   });
 
   it('backfills search text for every seeded listing', async () => {

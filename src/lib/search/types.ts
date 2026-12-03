@@ -73,6 +73,8 @@ export type SearchRpcParams = {
   modes?: WorkMode[];
   eligible_only?: boolean;
   verified_only?: boolean;
+  /** Restrict to these listing ids (/saved page); empty array = no rows. */
+  ids?: string[];
   sort: SearchSort;
   limit: number;
   cursor?: SearchCursor;

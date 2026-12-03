@@ -4,12 +4,14 @@ TopImkon helps students and young people from Uzbekistan find scholarships,
 internships, exchange programmes and competitions in one place — in Uzbek,
 Russian and English.
 
-This repository is being built in stages. **Stages 1–6 are complete**: the app
+This repository is being built in stages. **Stages 1–8 are complete**: the app
 shell, design system, three-language routing, the MVP database schema with
 triggers, RLS and database tests, 40 demo listings, the Supabase clients, shared
 Zod schemas, `/api/health`, auth with profile and onboarding, the search backend
-(full-text + filters + facets + keyset pagination) and the Explore and Home UI.
-The detail page and eligibility arrive in Stage 7. Read `AGENTS.md`,
+(full-text + filters + facets + keyset pagination), the Explore and Home UI, the
+listing detail page with the eligibility checklist, saved items (`/saved`),
+suggest and report forms, and the `reported_hold` rule (three open reports hide a
+listing until staff review). The admin panel arrives in Stage 9. Read `AGENTS.md`,
 `PROGRESS.md` and `STAGE_PROMPTS.md` before changing anything.
 
 ---

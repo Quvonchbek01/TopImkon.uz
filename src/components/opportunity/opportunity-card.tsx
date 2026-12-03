@@ -21,7 +21,10 @@ import { isOpportunityType } from '@/lib/opportunity/types';
 import { deadlineInfo, deadlineTone, fieldTags, locationLabel } from '@/lib/search/display';
 import type { SearchHit } from '@/lib/search/types';
 import { useCurrentUserProfile } from '@/lib/profile/use-current-user-profile';
+import { useSavedIds } from '@/lib/saved/use-saved-ids';
 import { cn } from '@/lib/utils';
+
+import { SaveButton } from './save-button';
 
 type OpportunityCardProps = {
   hit: SearchHit;
@@ -43,6 +46,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
   const activeLocale = useLocale();
   const t = useTranslations();
   const profile = useCurrentUserProfile();
+  const { saved } = useSavedIds();
 
   const resolvedLocale = (locale ?? activeLocale) as 'uz' | 'ru' | 'en';
   const title = hit.translations[resolvedLocale]?.title ?? hit.translations.en?.title ?? hit.slug;
@@ -66,7 +70,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
       )}
     >
       <article className="flex h-full flex-col gap-3">
-        {/* Row 1: logo + organization name (save button arrives in Stage 8). */}
+        {/* Row 1: logo + organization name, save button on the right. */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {hit.organization?.logo_url ? (
@@ -105,11 +109,19 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
             ) : null}
           </div>
 
-          {hit.is_demo ? (
-            <Badge variant="outline" size="sm">
-              {t('pages.explore.demoBadge')}
-            </Badge>
-          ) : null}
+          <div className="flex shrink-0 items-center gap-1">
+            {hit.is_demo ? (
+              <Badge variant="outline" size="sm">
+                {t('pages.explore.demoBadge')}
+              </Badge>
+            ) : null}
+            <SaveButton
+              opportunityId={hit.id}
+              initialSaved={saved.has(hit.id)}
+              variant="icon"
+              insideLink
+            />
+          </div>
         </div>
 
         {/* Title: H3, max two lines. */}

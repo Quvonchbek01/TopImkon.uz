@@ -407,6 +407,13 @@ export type Database = {
             referencedRelation: 'opportunities';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'saved_opportunities_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
         ];
       };
       suggestions: {

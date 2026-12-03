@@ -177,7 +177,7 @@ describe.skipIf(!hasDatabase)('database schema and RLS', () => {
     }
   });
 
-  it('shows guests published and archived listings only', async () => {
+  it('shows guests published listings only', async () => {
     const { data, error } = await guest!
       .from('opportunities')
       .select('id, status')
@@ -186,7 +186,9 @@ describe.skipIf(!hasDatabase)('database schema and RLS', () => {
     expect(error).toBeNull();
     const statuses = new Set((data ?? []).map((row) => row.status));
     expect(statuses.has('published')).toBe(true);
-    expect(statuses.has('archived')).toBe(true);
+    // Stage 8 (migration 0010): archived and held rows moved out of public
+    // reads; staff still see them, the search RPC never returns them.
+    expect(statuses.has('archived')).toBe(false);
     expect(statuses.has('draft')).toBe(false);
     expect(statuses.has('reported_hold')).toBe(false);
   });

@@ -94,4 +94,27 @@ describe('message files', () => {
       expect(messages[locale].get('pages.home.trustTitle')).toBeTruthy();
     }
   });
+
+  it('translate every Stage 8 report reason, form error and saved-state label', () => {
+    for (const locale of LOCALES) {
+      for (const key of [
+        'saved.saveLabel',
+        'saved.savedLabel',
+        'saved.loginToSave',
+        'saved.sort.deadline',
+        'saved.sort.saved',
+        'userContent.errors.auth',
+        'userContent.errors.invalid',
+        'userContent.errors.dailyLimit',
+        'userContent.errors.failed',
+        'userContent.report.reasons.expired',
+        'userContent.report.reasons.wrong_info',
+        'userContent.report.reasons.scam',
+        'userContent.report.success',
+        'userContent.suggest.successTitle',
+      ]) {
+        expect(messages[locale].get(key), `${key} in ${locale}.json`).toBeTruthy();
+      }
+    }
+  });
 });

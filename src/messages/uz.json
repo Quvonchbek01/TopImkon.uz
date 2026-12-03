@@ -522,5 +522,67 @@
     "portfolio": "Portfolio",
     "research_proposal": "Ilmiy taklif",
     "other": "Boshqa hujjatlar"
+  },
+  "saved": {
+    "saveLabel": "Saqlash",
+    "savedLabel": "Saqlangan",
+    "loginToSave": "Saqlash uçun kiriş",
+    "pageTitle": "Saqlangan imkoniyatlar",
+    "pageSubtitle": "Keyinroq körib çiqish uçun saqlangan imkoniyatlar.",
+    "count": "{count} ta saqlangan",
+    "sortLabel": "Saqlanganlarni tartiblash",
+    "sort": {
+      "deadline": "Muddat böyiça",
+      "saved": "Yaında saqlangan"
+    },
+    "emptyTitle": "Hali heç narsa saqlanmagan",
+    "emptyBody": "İstagan imkoniyatdagi saqlash belgisini bossangiz, u şu yerda turadi.",
+    "emptyCta": "İmkoniyatlarni köriş",
+    "closedTitle": "Hozirça körsatish uçun heç narsa yoq",
+    "closedBody": "Siz saqlagan imkoniyatlar yopilgan yoki vaqtinça töxtatilgan. Yangilarini toping.",
+    "errorTitle": "Saqlanganlar yüklenmadi",
+    "errorBody": "Internet aloqasini tekshirib, qayta urinib köring.",
+    "retry": "Qayta uriniş",
+    "loading": "Saqlangan holat yüklenmoqda"
+  },
+  "userContent": {
+    "login": "Kiriş",
+    "signup": "Hisob yaratish",
+    "close": "Yopish",
+    "cancel": "Bekor qiliş",
+    "sending": "Yuborilmoqda…",
+    "errors": {
+      "auth": "Avval tizimga kiriş kerak.",
+      "invalid": "Formani tekshirib, qayta urinib köring.",
+      "dailyLimit": "Kunlik limitga yetdişiz (24 soatda 5 ta). Ertaga qayta urinib köring.",
+      "failed": "Xatolik yuz berdi. Qayta urinib köring."
+    },
+    "report": {
+      "trigger": "Şikoyat",
+      "title": "Bu imkoniyat haqida şikoyat qiliş",
+      "loginHint": "E’londagi muammo haqida şikoyat qiliş uçun tizimga kiriş kerak.",
+      "reasonLabel": "Nima xato?",
+      "reasons": {
+        "expired": "Muddat ötib ketgan",
+        "wrong_info": "Malumot notöğri",
+        "scam": "Firibgarlikka öxşaydi"
+      },
+      "detailsLabel": "Qöşimça malumot (ixtiyoriy)",
+      "detailsPlaceholder": "Nima sezganingizni yozing.",
+      "submit": "Şikoyatni yuboriş",
+      "success": "Rahmat. Jamoamiz bu e’lonni körib çiqadi."
+    },
+    "suggest": {
+      "urlLabel": "İmkoniyat havolasi",
+      "urlHelp": "Rasmiy sahifa, https:// bilan boşlanadi",
+      "noteLabel": "İzoh (ixtiyoriy)",
+      "noteHelp": "{max} ta belgigacha.",
+      "notePlaceholder": "Nima uçun qöşiş arziydi?",
+      "submit": "Taklifni yuboriş",
+      "successTitle": "Taklif uçun rahmat",
+      "successBody": "Jamoamiz takliflarni körib çiqadi va mos kelganlarini qöşadi.",
+      "again": "Yana taklif qiliş",
+      "loginHint": "İmkoniyat taklif qiliş uçun tizimga kiriş kerak."
+    }
   }
 }

@@ -522,5 +522,67 @@
     "ratioLabel": "Ratio",
     "passLabel": "AA",
     "failLabel": "Low"
+  },
+  "saved": {
+    "saveLabel": "Save",
+    "savedLabel": "Saved",
+    "loginToSave": "Log in to save",
+    "pageTitle": "Saved opportunities",
+    "pageSubtitle": "Opportunities you keep to look at later.",
+    "count": "{count} saved",
+    "sortLabel": "Sort saved opportunities",
+    "sort": {
+      "deadline": "By deadline",
+      "saved": "Recently saved"
+    },
+    "emptyTitle": "Nothing saved yet",
+    "emptyBody": "Tap the bookmark on any opportunity to keep it here.",
+    "emptyCta": "Browse opportunities",
+    "closedTitle": "Nothing to show right now",
+    "closedBody": "The opportunities you saved are closed or paused. Find something new to apply for.",
+    "errorTitle": "Saved items could not load",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "loading": "Loading saved state"
+  },
+  "userContent": {
+    "login": "Log in",
+    "signup": "Create an account",
+    "close": "Close",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "errors": {
+      "auth": "Please log in first.",
+      "invalid": "Please check the form and try again.",
+      "dailyLimit": "You have reached today’s limit (5 in 24 hours). Try again tomorrow.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "report": {
+      "trigger": "Report",
+      "title": "Report this opportunity",
+      "loginHint": "Log in to report a problem with this listing.",
+      "reasonLabel": "What is wrong?",
+      "reasons": {
+        "expired": "The deadline has passed",
+        "wrong_info": "The information is wrong",
+        "scam": "It looks like a scam"
+      },
+      "detailsLabel": "More details (optional)",
+      "detailsPlaceholder": "Tell us what you noticed.",
+      "submit": "Send report",
+      "success": "Thank you. Our team will review this listing."
+    },
+    "suggest": {
+      "urlLabel": "Link to the opportunity",
+      "urlHelp": "The official page, starting with https://",
+      "noteLabel": "Note (optional)",
+      "noteHelp": "Up to {max} characters.",
+      "notePlaceholder": "Why is it worth adding?",
+      "submit": "Send suggestion",
+      "successTitle": "Thank you for the suggestion",
+      "successBody": "Our team reviews suggestions and adds the ones that fit.",
+      "again": "Suggest another",
+      "loginHint": "Log in to suggest an opportunity."
+    }
   }
 }
