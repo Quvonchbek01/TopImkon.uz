@@ -228,6 +228,35 @@ export function parseImportRow(row: CsvRow, header: string[]): ParsedRow {
     if (data.deadline_type !== 'fixed' && data.deadline_date) {
       errors.push({ column: 'deadline_date', code: 'invalid_value', value: data.deadline_date });
     }
+    if (data.duration_months != null) {
+      const months = Number(data.duration_months);
+      if (!Number.isFinite(months) || months < 1 || months > 120) {
+        errors.push({
+          column: 'duration_months',
+          code: 'invalid_value',
+          value: data.duration_months,
+        });
+      }
+    }
+  }
+
+  // Title and summary lengths are database limits; catching them per row keeps
+  // one bad cell from failing the whole import at commit time.
+  for (const translation of translations) {
+    if (translation.title.length > 200) {
+      errors.push({
+        column: `title_${translation.locale}`,
+        code: 'invalid_value',
+        value: translation.title.slice(0, 40),
+      });
+    }
+    if (translation.summary.length > 400) {
+      errors.push({
+        column: `summary_${translation.locale}`,
+        code: 'invalid_value',
+        value: translation.summary.slice(0, 40),
+      });
+    }
   }
 
   if (errors.length > 0 || !parsed.success) {

@@ -17,7 +17,9 @@ npm run test:e2e
 ```
 
 `playwright.config.ts` starts `next start` on port 3000 by itself (and reuses a
-server already running there).
+server already running there). The CSV test uploads the sample with a unique slug
+prefix (`e2e-<timestamp>-listing-…`), so it can run again without cleaning the
+database; those drafts are harmless and disappear with `npm run db:reset`.
 
 ## The editor account
 

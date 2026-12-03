@@ -35,6 +35,9 @@ export function BottomTabs() {
             <li key={tab.href} className="flex-1">
               <Link
                 href={tab.href}
+                // Four RSC prefetches on every page would compete with hydration
+                // on a phone; the tab bar stays instant enough without them.
+                prefetch={false}
                 aria-current={active ? 'page' : undefined}
                 className="flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
               >

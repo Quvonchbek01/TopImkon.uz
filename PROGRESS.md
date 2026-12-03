@@ -2,24 +2,9 @@
 
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
-**Last updated:** 2026-12-03
-**Current stage:** Stage 11 — hardening, **code complete, final verification paused** (next: finish Stage 11 checks, then Stage 12)
+**Last updated:** 2026-12-04
+**Current stage:** Stage 11 done (next: Stage 12 — Deployment and launch)
 **Release target:** MVP v1.0 (Stages 1-12)
-
-## RESUME HERE (paused 2026-12-03, battery)
-
-Stage 11 code is written and committed; `npm run check` passes (26 files,
-**248 tests**). What is left to do in the next session, in order:
-
-1. `npm run build` (webpack) — must pass after the last Explore change.
-2. `npm run test:e2e` with the local stack + the editor exported
-   (`node --env-file=.env.local scripts/e2e-admin.mjs`); expect 4 green tests.
-3. Lighthouse mobile numbers for Home / Explore / Detail, recorded honestly:
-   on this laptop they varied a lot while Docker was running (performance
-   64–89, TBT 300–1160 ms; a11y / best practices / SEO were 100 each). Decide:
-   accept and document, or keep trimming JavaScript.
-4. Write the Stage 11 report (Uzbek) and the "Avvalgi bosqichda tuzatilgan
-   xatolar" section for Stage 10 review, then start Stage 12.
 
 ## Stage status
 
@@ -100,18 +85,31 @@ First admin: README, section "First admin". E2E editor: `node --env-file=.env.lo
 
 ## Verification log (latest first)
 
-**Stage 11, 2026-12-03.** `npm run check` passes with **249 tests** (26 files) and
-the webpack build passes. New coverage: RLS on every table (`rls-coverage.test.ts`
-+ migration 0013), security headers, and the Playwright suite
-(`guest-search.spec.ts`, `admin-import.spec.ts` — 4 tests, all green on a
-production build with the local stack). Lighthouse mobile (Chromium, simulated
-slow 4G): Home **89 performance / 100 a11y / 100 best practices / 100 SEO**
-(LCP 2.9 s, TBT 300 ms, CLS 0), Explore 76 performance at the first pass, detail
-page 100 / 100 / 100 (SEO, a11y, best practices) on the desktop-profile check.
-Fixed this stage: color contrast on the Home hero label, heading order on
-Explore (sr-only h2 before the h3 cards), CSP blocking the local Supabase origin,
-an async server card that broke the client-rendered Explore grid (caught by e2e),
-`opengraph-image` outside the locale layout (metadataBase warning).
+**Stage 11, 2026-12-04.** `npm run check` passes (typecheck, lint, i18n, tests,
+Prettier) and the webpack build passes. **Playwright: 4/4 green** on a production
+build with the local stack (`guest-search.spec.ts`, `admin-import.spec.ts`).
+**Lighthouse mobile** (Chromium 1255, simulated slow 4G, `lighthouse@12`):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Home `/uz` | 84 (best run 89) | 100 | 100 | 100 | 3.0 s | 400 ms | 0 |
+| Explore `/uz/explore` | 71 | 100 | 100 | 100 | 3.9 s | 670 ms | 0 |
+| Detail `/uz/opportunities/…` | 72 | 100 | 100 | 100 | 3.3 s | 770 ms | 0 |
+
+The performance numbers swing by 10–15 points between runs on this laptop while
+Docker/Supabase run in the background, so they are reported as a range, not a
+single truth. Target was 90+: **not reached on mobile simulation**; LCP 3.0–4.0 s
+against a 2.5 s target. Accessibility, best practices and SEO are 100 with zero
+console errors. Optimisations shipped this stage: server-rendered Home cards,
+TanStack Query only on Explore, `prefetch={false}` on cards and bottom tabs, first
+Explore page down to 12 cards, design tokens in the OG image. Left for later
+(documented): a nonce-based CSP (needs dynamic rendering), deeper JS trimming and
+a real-device measurement on the deployed host.
+
+Fixed this stage: hero label contrast, Explore heading order (sr-only h2), CSP
+blocking the local Supabase origin, an async server card that broke the
+client-rendered Explore grid (caught by e2e), `opengraph-image` placed outside the
+locale layout, and (from the Stage 10 review) per-row CSV length/range errors.
 
 **Stage 10, 2026-12-03.** CSV import (100-row sample: 92 valid, 8 errors) and the
 Telegram generator verified in the browser; 239 tests.

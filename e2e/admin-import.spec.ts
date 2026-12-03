@@ -16,22 +16,31 @@ test.describe('editor imports a CSV', () => {
 
   test('previews 100 rows, shows the errors and imports the valid ones', async ({ page }) => {
     await page.goto('/uz/auth/login');
-    await page.getByLabel('Email').fill(EMAIL!);
-    await page.getByLabel('Parol').fill(PASSWORD);
-    await page.getByRole('button', { name: 'Kiriş', exact: true }).click();
-    await page.waitForURL(/\/uz\/profile|next=%2Fuz/);
+    // Ids are stable regardless of the translated label text.
+    await expect(page.locator('#login-email')).toBeVisible();
+    await page.locator('#login-email').fill(EMAIL!);
+    await page.locator('#login-password').fill(PASSWORD);
+    await page.getByRole('button', { name: /^Kir/ }).click();
+    await page.waitForURL(/\/(uz\/)?(profile|admin)/);
 
     await page.goto('/uz/admin/import');
     await expect(page.getByRole('heading', { name: 'CSV import' })).toBeVisible();
 
-    // Download the sample (the same 100 rows with eight deliberate errors).
-    const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('link', { name: /100 qatorli namunani/ }).click();
-    const download = await downloadPromise;
+    // Take the sample through the authenticated download route, then upload the
+    // same bytes with a unique slug prefix so the run is repeatable (the demo
+    // rows from an earlier run cannot make every row a duplicate).
+    const sample = await page.request.get('/uz/admin/import/template/sample');
+    expect(sample.ok()).toBeTruthy();
+    expect(sample.headers()['content-type']).toContain('text/csv');
 
-    const samplePath = await download.path();
-    if (!samplePath) throw new Error('The sample download produced no file.');
-    await page.locator('input[type="file"]').setInputFiles(samplePath);
+    const prefix = `e2e-${Date.now()}`;
+    const csv = (await sample.text()).split('sample-listing').join(`${prefix}-listing`);
+
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'sample.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(csv, 'utf8'),
+    });
 
     await expect(page.getByText(/tasida xato bor/)).toBeVisible();
     await expect(page.getByText(/töğri qatorni import qiliş/)).toBeVisible();

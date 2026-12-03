@@ -374,6 +374,8 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-03 | Stage 11: Home renders cards with the server-only `HomeListingCard` (no save button, no eligibility badge) and `prefetch={false}`; Explore keeps the interactive card | Twelve hydrated cards were the main cost of the Home route; the detail page still offers save and eligibility |
 | 2026-12-03 | Stage 11: TanStack Query mounts only on Explore; `/dev/design` is staff-only in production; Sentry is env-switched and imported dynamically | Less JavaScript everywhere else, no public design page, and no monitoring dependency for deployments without an account |
 | 2026-12-03 | Stage 11: RLS coverage is enforced by a service-role probe (`rls_enabled_tables()`, migration 0013) plus tests for every table; `authenticated` lost its last grants on `admin_roles` and `audit_log` | A new table can no longer ship unprotected by accident; role and audit data are unreachable even before RLS runs |
+| 2026-12-04 | Stage 11 (review of Stage 10): an imported CSV row is also checked against the database limits (`duration_months` 1–120, title ≤ 200 characters, summary ≤ 400), and the e2e CSV test uploads the sample with a unique slug prefix | One long cell used to fail the whole import at commit time; without the unique prefix a repeated e2e run saw every row as a duplicate |
+| 2026-12-04 | Stage 11: listing cards and the bottom tabs do not prefetch, and Explore renders 12 cards on the first page | Fewer RSC requests and less hydration work on a phone; infinite scroll still adds 20 per page |
 
 ---
 
