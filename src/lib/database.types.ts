@@ -464,6 +464,10 @@ export type Database = {
       jsonb_text_array: { Args: { p: Json; key: string }; Returns: string[] };
       normalize_uz: { Args: { value: string }; Returns: string };
       record_opportunity_view: { Args: { p_id: string }; Returns: undefined };
+      rls_enabled_tables: {
+        Args: Record<PropertyKey, never>;
+        Returns: { table_name: string; enabled: boolean }[];
+      };
       staff_role: { Args: Record<PropertyKey, never>; Returns: string };
       search_key: { Args: { value: string }; Returns: string };
       search_matches: {

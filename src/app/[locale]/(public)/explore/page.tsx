@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { ExploreClient } from '@/components/explore/explore-client';
+import { ExploreQueryProvider } from '@/components/explore/explore-query-provider';
 import { SearchForm } from '@/components/search/search-form';
 import { pageMetadata } from '@/lib/i18n/metadata';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
@@ -30,7 +31,9 @@ export default async function ExplorePage({
 
   try {
     const supabase = await createSupabaseServerClient();
-    const rpcParams = buildSearchRpcParams(filters, 20);
+    // The first page is rendered into the HTML, so it stays small (twelve
+    // cards); the client continues with the normal 20-per-page infinite scroll.
+    const rpcParams = buildSearchRpcParams(filters, 12);
     const { data, error } = await supabase.rpc('search_opportunities', { params: rpcParams });
 
     if (error) {
@@ -66,7 +69,9 @@ export default async function ExplorePage({
             </p>
           </div>
         ) : (
-          <ExploreClient initial={initial} />
+          <ExploreQueryProvider>
+            <ExploreClient initial={initial} />
+          </ExploreQueryProvider>
         )}
       </div>
     </div>

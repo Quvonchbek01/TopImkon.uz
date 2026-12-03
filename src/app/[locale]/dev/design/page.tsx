@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getStaff } from '@/lib/admin/access';
 import {
   CONTRAST_PAIRS,
   PALETTE_GROUPS,
@@ -18,19 +19,24 @@ import {
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
 
 /**
- * Stage 1 visual check page. It shows tokens, components, the Uzbek glyph test
- * and the computed contrast table from DESIGN.md 2.7. It is hidden in
- * production unless `NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM=true` (see .env.example)
- * and is removed or protected before launch.
+ * Stage 1 visual check page: tokens, components, the Uzbek glyph test and the
+ * computed contrast table from DESIGN.md 2.7.
+ *
+ * Access (Stage 11): the design system is visible in development, or in
+ * production to signed-in staff only (`admin` / `editor`). Everyone else gets
+ * a 404, so the page is never a public surface before launch.
  */
 export const dynamic = 'force-dynamic';
 
-const designSystemEnabled =
-  process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM === 'true';
+async function canViewDesignSystem(): Promise<boolean> {
+  if (process.env.NODE_ENV !== 'production') return true;
+  if (process.env.NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM === 'true') return true;
+  return (await getStaff()) !== null;
+}
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = await requireLocale(params);
-  if (!designSystemEnabled) return {};
+  if (!(await canViewDesignSystem())) return {};
 
   const t = await getTranslations({ locale, namespace: 'pages.devDesign' });
 
@@ -115,7 +121,7 @@ function ContrastTable({ theme, label }: { theme: 'light' | 'dark'; label: strin
 }
 
 export default async function DesignPage({ params }: { params: LocaleParams }) {
-  if (!designSystemEnabled) {
+  if (!(await canViewDesignSystem())) {
     notFound();
   }
 

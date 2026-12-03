@@ -66,13 +66,17 @@ export function ExploreResults({
       ) : null}
 
       {rows.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map((hit) => (
-            <li key={hit.id} className="h-full">
-              <OpportunityCard hit={hit} />
-            </li>
-          ))}
-        </ul>
+        <>
+          {/* The cards use h3, so the list needs its own h2 for a valid outline. */}
+          <h2 className="sr-only">{t('pages.explore.title')}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rows.map((hit) => (
+              <li key={hit.id} className="h-full">
+                <OpportunityCard hit={hit} />
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
 
       {isFetchingNextPage ? (

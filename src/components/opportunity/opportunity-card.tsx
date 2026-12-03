@@ -1,34 +1,21 @@
 'use client';
 
-import {
-  BadgeCheck,
-  CalendarClock,
-  CheckCircle2,
-  CircleDollarSign,
-  CircleHelp,
-  GraduationCap,
-  MapPin,
-  XCircle,
-} from 'lucide-react';
+import { BadgeCheck, CalendarClock, CircleDollarSign, GraduationCap, MapPin } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { ExploreCardControls } from '@/components/explore/explore-card-controls';
 import { Badge } from '@/components/ui/badge';
-import { badgeFor } from '@/lib/eligibility/badge';
-import { todayInTimeZone } from '@/lib/date';
 import { Link } from '@/lib/i18n/navigation';
 import { typeTone } from '@/lib/opportunity/type-color';
 import { isOpportunityType } from '@/lib/opportunity/types';
 import { deadlineInfo, deadlineTone, fieldTags, locationLabel } from '@/lib/search/display';
 import type { SearchHit } from '@/lib/search/types';
-import { useCurrentUserProfile } from '@/lib/profile/use-current-user-profile';
-import { useSavedIds } from '@/lib/saved/use-saved-ids';
+import { todayInTimeZone } from '@/lib/date';
 import { cn } from '@/lib/utils';
-
-import { SaveButton } from './save-button';
 
 type OpportunityCardProps = {
   hit: SearchHit;
-  /** Optional locale override for server-rendered cards (e.g. Home). */
+  /** Optional locale override for server-rendered cards. */
   locale?: string;
 };
 
@@ -39,14 +26,13 @@ function fallbackInitial(name: string): string {
 /**
  * OpportunityCard exactly as DESIGN.md 6.2: organization logo + name, title,
  * meta row, tags and the footer deadline badge. The save button and the
- * eligibility badge arrive in Stages 8 and 7 respectively; there is no match
- * badge in MVP.
+ * eligibility badge live in one small island (`ExploreCardControls`), which
+ * keeps this component usable inside the client-side Explore list while the
+ * Home page uses the JS-free `HomeListingCard` (Stage 11).
  */
 export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
   const activeLocale = useLocale();
   const t = useTranslations();
-  const profile = useCurrentUserProfile();
-  const { saved } = useSavedIds();
 
   const resolvedLocale = (locale ?? activeLocale) as 'uz' | 'ru' | 'en';
   const title = hit.translations[resolvedLocale]?.title ?? hit.translations.en?.title ?? hit.slug;
@@ -57,11 +43,12 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
   const location = locationLabel(hit, t('pages.explore.remoteLabel'));
   const tags = fieldTags(hit.fields_of_study);
   const deadline = deadlineInfo(hit, todayInTimeZone());
-  const eligibility = badgeFor(profile, hit, todayInTimeZone());
 
   return (
     <Link
       href={`/opportunities/${hit.slug}`}
+      // Twenty prefetches on a phone compete with the first paint and the list.
+      prefetch={false}
       className={cn(
         'group block h-full rounded-lg border border-border bg-card p-5 shadow-card',
         'transition-[box-shadow,transform] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-raised',
@@ -80,6 +67,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
                 alt=""
                 width={40}
                 height={40}
+                loading="lazy"
                 className="size-10 shrink-0 rounded-xl border border-border bg-surface object-cover"
               />
             ) : (
@@ -115,12 +103,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
                 {t('pages.explore.demoBadge')}
               </Badge>
             ) : null}
-            <SaveButton
-              opportunityId={hit.id}
-              initialSaved={saved.has(hit.id)}
-              variant="icon"
-              insideLink
-            />
+            <ExploreCardControls hit={hit} />
           </div>
         </div>
 
@@ -172,25 +155,12 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
           <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">{summary}</p>
         ) : null}
 
-        {/* Footer: deadline badge on the left, eligibility badge on the right. */}
+        {/* Footer: deadline badge. */}
         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
           <DeadlineBadge deadline={deadline} />
-          {eligibility ? <EligibilityBadge status={eligibility.status} /> : null}
         </div>
       </article>
     </Link>
-  );
-}
-
-function EligibilityBadge({ status }: { status: 'eligible' | 'likely' | 'not_eligible' }) {
-  const t = useTranslations('eligibility');
-  const variant = status === 'eligible' ? 'teal' : status === 'likely' ? 'sunflower' : 'berry';
-  const Icon = status === 'eligible' ? CheckCircle2 : status === 'likely' ? CircleHelp : XCircle;
-  return (
-    <Badge variant={variant}>
-      <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-      {t(`badge.${status}`)}
-    </Badge>
   );
 }
 

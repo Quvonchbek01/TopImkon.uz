@@ -398,7 +398,8 @@
       "trust2Value": "3",
       "trust2Label": "languages",
       "trust3Value": "100%",
-      "trust3Label": "free"
+      "trust3Label": "free",
+      "viewListing": "View opportunity"
     },
     "explore": {
       "title": "Explore",

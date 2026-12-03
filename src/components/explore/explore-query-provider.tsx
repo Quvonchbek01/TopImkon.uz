@@ -4,11 +4,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 
 /**
- * TanStack Query provider (ARCHITECTURE.md section 2). Infinite lists and
- * optimistic updates arrive with Explore, saved items and the Plus stages; the
- * provider is mounted here so pages can use the client from day one.
+ * TanStack Query, mounted only on Explore (Stage 11 performance): the infinite
+ * results list is the one place that needs it, so Home, the detail page and
+ * `/saved` no longer download the library. Defaults match the previous global
+ * provider.
  */
-export function QueryProvider({ children }: { children: ReactNode }) {
+export function ExploreQueryProvider({ children }: { children: ReactNode }) {
   const [client] = useState(
     () =>
       new QueryClient({

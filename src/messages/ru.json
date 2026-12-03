@@ -366,7 +366,8 @@
       "trust2Value": "3",
       "trust2Label": "языка",
       "trust3Value": "100%",
-      "trust3Label": "бесплатно"
+      "trust3Label": "бесплатно",
+      "viewListing": "Подробнее"
     },
     "explore": {
       "title": "Возможности",

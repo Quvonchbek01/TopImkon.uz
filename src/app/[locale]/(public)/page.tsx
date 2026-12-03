@@ -1,7 +1,7 @@
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
-import { OpportunityCard } from '@/components/opportunity/opportunity-card';
+import { HomeListingCard } from '@/components/home/home-listing-card';
 import { SearchForm } from '@/components/search/search-form';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/i18n/navigation';
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             </div>
           </div>
 
-          <h2 className="mt-8 text-xs font-bold uppercase tracking-wide text-on-orange/70">
+          <h2 className="mt-8 text-xs font-bold uppercase tracking-wide text-on-orange">
             {t('shortcutsTitle')}
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {closingSoon.map((hit) => (
                 <li key={hit.id} className="h-full">
-                  <OpportunityCard hit={hit} locale={locale} />
+                  <HomeListingCard hit={hit} locale={locale} />
                 </li>
               ))}
             </ul>
@@ -143,7 +143,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((hit) => (
                 <li key={hit.id} className="h-full">
-                  <OpportunityCard hit={hit} locale={locale} />
+                  <HomeListingCard hit={hit} locale={locale} />
                 </li>
               ))}
             </ul>
