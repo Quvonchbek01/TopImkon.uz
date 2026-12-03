@@ -464,6 +464,7 @@ export type Database = {
       jsonb_text_array: { Args: { p: Json; key: string }; Returns: string[] };
       normalize_uz: { Args: { value: string }; Returns: string };
       record_opportunity_view: { Args: { p_id: string }; Returns: undefined };
+      staff_role: { Args: Record<PropertyKey, never>; Returns: string };
       search_key: { Args: { value: string }; Returns: string };
       search_matches: {
         Args: { params: Json; skip?: string | null };

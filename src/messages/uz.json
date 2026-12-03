@@ -123,7 +123,8 @@
     "saved": "Saqlandi.",
     "save": "Saqlash",
     "error": "Saqlab bölmadi. Maydonlarni tekşirib, qayta urinib köring.",
-    "notFound": "Profil topilmadi."
+    "notFound": "Profil topilmadi.",
+    "forbidden": "Bu sahifani oçiş uçun ruxsatingiz yoq."
   },
   "onboarding": {
     "step": "{current}/{total} qadam",
@@ -583,6 +584,231 @@
       "successBody": "Jamoamiz takliflarni körib çiqadi va mos kelganlarini qöşadi.",
       "again": "Yana taklif qiliş",
       "loginHint": "İmkoniyat taklif qiliş uçun tizimga kiriş kerak."
+    }
+  },
+  "admin": {
+    "panelTitle": "Admin panel",
+    "signedInAs": "Kirdi: {email}",
+    "roles": {
+      "admin": "Admin",
+      "editor": "Muharrir"
+    },
+    "nav": {
+      "label": "Admin bölimlari",
+      "dashboard": "Boshqaruv paneli",
+      "listings": "E’lonlar",
+      "reports": "Şikoyatlar",
+      "suggestions": "Takliflar",
+      "audit": "Amallar jurnali"
+    },
+    "status": {
+      "draft": "Qoralama",
+      "published": "E’lon qilingan",
+      "reported_hold": "Töxtatilgan",
+      "archived": "Arxivlangan"
+    },
+    "common": {
+      "failed": "Amal bajarilmadi"
+    },
+    "dashboard": {
+      "title": "Boshqaruv paneli",
+      "description": "E’tiboringizni talab qiladigan e’lonlar, şikoyatlar va takliflar.",
+      "countsTitle": "Umumiy köriniş",
+      "counts": {
+        "published": "E’lon qilingan",
+        "drafts": "Qoralama",
+        "held": "Töxtatilgan",
+        "reports": "Oçiq şikoyatlar",
+        "suggestions": "Yańi takliflar"
+      },
+      "closingSoonTitle": "30 kun içida yopiladigan",
+      "closingSoonEmpty": "Keyingi 30 kunda heç narsa yopilmaydi.",
+      "daysLeft": "{count} kun qoldi",
+      "allListings": "Barça e’lonlar",
+      "reverifyTitle": "Qayta tekshirish kerak",
+      "reverifyBody": "Oxirgi 90 kunda tekshirilmagan tasdiqlangan e’lonlar.",
+      "reverifyEmpty": "Barça tasdiqlangan e’lonlar oxirgi 90 kunda tekshirilgan.",
+      "lastVerified": "oxirgi tekshiruv {date}",
+      "openReportsTitle": "Oçiq şikoyatlar",
+      "openReportsEmpty": "Oçiq şikoyat yoq.",
+      "reasons": {
+        "expired": "Muddati ötgan",
+        "wrong_info": "Xato malumot",
+        "scam": "Firibgarlik ehtimoli"
+      },
+      "suggestionsTitle": "Yańi takliflar",
+      "suggestionsEmpty": "Yańi taklif yoq.",
+      "viewAll": "Barchasini köriş",
+      "createListing": "E’lon yaratish",
+      "reviewReports": "Şikoyatlarni körib çiqish"
+    },
+    "listings": {
+      "title": "E’lonlar",
+      "description": "Katalogdagi barça e’lonlar.",
+      "create": "Yańi e’lon",
+      "filters": {
+        "all": "Barchasi",
+        "draft": "Qoralama",
+        "published": "E’lon qilingan",
+        "reported_hold": "Töxtatilgan",
+        "archived": "Arxivlangan"
+      },
+      "searchLabel": "Slug böyiça qidirish",
+      "searchPlaceholder": "Slugni qidiring…",
+      "search": "Qidiriş",
+      "emptyTitle": "Mos e’lon topilmadi",
+      "emptyBody": "Holat filtrini özgartiring yoki boşqa slugni qidiring.",
+      "columns": {
+        "title": "Sarlavha",
+        "organization": "Tashkilot",
+        "status": "Holat",
+        "actions": "Amallar"
+      },
+      "quick": {
+        "publish": "E’lon qiliş",
+        "unpublish": "Qoralama qiliş",
+        "archive": "Arxivga",
+        "restoreDraft": "Qoralamaga qaytariş"
+      }
+    },
+    "listingForm": {
+      "title": "E’lon",
+      "description": "E’lonni tahrirlang va bir marta saqlang.",
+      "newTitle": "Yańi e’lon",
+      "newSubtitle": "Malumotlarni töldiring; tayyor bolguncha qoralama sıfatida saqlang.",
+      "editTitle": "E’lonni tahrirlash",
+      "editSubtitle": "Tahrirlanmoqda: {slug}",
+      "basics": "Asosiy",
+      "slug": "Slug (havola)",
+      "slugHint": "Kıçik harflar, raqamlar va tire, masalan demo-yozgi-maktab",
+      "organization": "Tashkilot",
+      "type": "Turi",
+      "status": "Holat",
+      "statusDraft": "Qoralama",
+      "statusPublished": "E’lon qilingan",
+      "statusArchived": "Arxivlangan",
+      "applicationUrl": "Ariza havolasi",
+      "sourceUrl": "Rasmiy manba havolasi",
+      "location": "Joylashuv",
+      "country": "Davlat",
+      "region": "Mintaqa",
+      "city": "Şahar",
+      "remote": "Onlayn",
+      "hybrid": "Gibrid",
+      "fundingAndDeadline": "Moliyalaştiriş va muddat",
+      "fundingType": "Moliyalaştiriş",
+      "deadlineType": "Muddat turi",
+      "deadlineTypes": {
+        "fixed": "Aniq sana",
+        "rolling": "Doimiy qabul",
+        "yearly_recurring": "Har yili",
+        "unknown": "Hali malum emas"
+      },
+      "deadlineDate": "Muddat sanasi",
+      "typicalMonth": "Oy (har yillik e’lonlar uçun)",
+      "startDate": "Boşlaniş sanasi",
+      "durationMonths": "Davomiyligi (oy)",
+      "stipendAmount": "Stipendiya miqdori",
+      "currency": "Valyuta",
+      "fundingDetails": "Moliyalaştiriş tafsilotlari",
+      "audience": "Kim ariza bera oladi",
+      "educationLevels": "Talim darajalari",
+      "fieldsOfStudy": "Talim yönalişlari",
+      "nationalityRule": "Fuqarolik qoidasi",
+      "nationalityRules": {
+        "open_to_all": "Barchaga oçiq",
+        "only_listed": "Faqat körsatilgan davlatlar",
+        "excluded_listed": "Körsatilgan davlatlardan taşqari"
+      },
+      "nationalityCountries": "Davlatlar",
+      "minGpa": "Minimal GPA",
+      "gpaScale": "GPA şkalasi",
+      "ageMin": "Minimal yosh",
+      "ageMax": "Maksimal yosh",
+      "requiredDocuments": "Kerakli hujjatlar",
+      "texts": "Matnlar",
+      "languages": {
+        "uz": "Özbekça",
+        "ru": "Rusça",
+        "en": "İnglizça"
+      },
+      "titleField": "Sarlavha",
+      "summaryField": "Qısqa tavsif",
+      "descriptionField": "Tavsif",
+      "markdownHint": "Oddiy Markdown: ## sarlavhalar, - röyxat, **qalin**, [havola](https://…)",
+      "benefitsField": "Nima beriladi",
+      "howToApplyField": "Qanday ariza beriladi",
+      "alphabetHintTitle": "Eski özbek imlosi topildi",
+      "alphabetHintBody": "Bu matnda eski şakllar (o‘, g‘, sh, ch) bor. Sayt yańi alfabettan foydalanadi: ö, ğ, ş, ç. Matnni qolda qayta yozing; heç narsa avtomatik özgartirilmaydi.",
+      "save": "Saqlash",
+      "saving": "Saqlanmoqda…",
+      "saved": "Saqlandi",
+      "savedHint": "E’lon saqlandi.",
+      "preview": "Public sahifani oçiş",
+      "cancel": "Bekor qiliş",
+      "errors": {
+        "invalid": "Bázi maydonlarni tekshiriş kerak. Pastdagi qızıl xabarni köring.",
+        "duplicate": "Bu slug bilan e’lon allaqachon mavjud.",
+        "forbidden": "Bu amal uçun ruxsatingiz yoq.",
+        "save": "E’lonni saqlab bolmadi. Qayta urinib köring."
+      }
+    },
+    "reports": {
+      "title": "Şikoyatlar",
+      "description": "E’lonlar haqidagi foydalanuvçi şikoyatlari.",
+      "subtitle": "Şikoyat qilingan e’lonni rad etiş, yashiriş yoki arxivlaştiriş.",
+      "filters": {
+        "open": "Oçiq",
+        "reviewing": "Körib çiqilmoqda",
+        "all": "Barchasi"
+      },
+      "emptyTitle": "Bu yerda şikoyat yoq",
+      "emptyBody": "Foydalanuvçilardan kelgan yańi şikoyatlar şu yerda körinadi.",
+      "reasons": {
+        "expired": "Muddati ötgan",
+        "wrong_info": "Xato malumot",
+        "scam": "Firibgarlik ehtimoli"
+      },
+      "outcomes": {
+        "reviewing": "Körib çiqilmoqda",
+        "dismissed": "Rad etilgan",
+        "hidden": "Yashirilgan",
+        "archived": "Arxivlangan"
+      },
+      "listingGone": "E’lon öçirilgan",
+      "dismiss": "Rad etiş",
+      "hide": "Yashiriş",
+      "archive": "Arxivga",
+      "working": "Bajarilmoqda…"
+    },
+    "suggestions": {
+      "title": "Takliflar",
+      "description": "Foydalanuvçilar taklif qilgan imkoniyatlar.",
+      "subtitle": "Taklifni qoralama e’longa aylantiring yoki rad eting.",
+      "emptyTitle": "Hali taklif yoq",
+      "emptyBody": "Public formadan kelgan takliflar şu yerda körinadi.",
+      "status": {
+        "new": "Yańi",
+        "reviewing": "Körib çiqilmoqda",
+        "converted": "Aylantirilgan",
+        "rejected": "Rad etilgan"
+      },
+      "convert": "Qoralamaga aylantiriş",
+      "reject": "Rad etiş",
+      "working": "Bajarilmoqda…"
+    },
+    "audit": {
+      "title": "Amallar jurnali",
+      "description": "Har bir admin amali, eng yańilari böşida.",
+      "subtitle": "Faqat qöşiladi; uni faqat jamoa a’zolari köra oladi.",
+      "emptyTitle": "Hali amal yoq",
+      "emptyBody": "Admin amallari sodir bolgan sari şu yerda yoziladi.",
+      "columns": {
+        "time": "Vaqt",
+        "action": "Amal",
+        "entity": "Obyekt",
+        "actor": "Kim"
+      }
     }
   }
 }

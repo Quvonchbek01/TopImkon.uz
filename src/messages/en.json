@@ -123,7 +123,8 @@
     "saved": "Saved.",
     "save": "Save",
     "error": "Could not save. Check the fields and try again.",
-    "notFound": "Profile not found."
+    "notFound": "Profile not found.",
+    "forbidden": "You do not have permission to open that page."
   },
   "onboarding": {
     "step": "Step {current} of {total}",
@@ -583,6 +584,231 @@
       "successBody": "Our team reviews suggestions and adds the ones that fit.",
       "again": "Suggest another",
       "loginHint": "Log in to suggest an opportunity."
+    }
+  },
+  "admin": {
+    "panelTitle": "Admin panel",
+    "signedInAs": "Signed in as {email}",
+    "roles": {
+      "admin": "Admin",
+      "editor": "Editor"
+    },
+    "nav": {
+      "label": "Admin sections",
+      "dashboard": "Dashboard",
+      "listings": "Listings",
+      "reports": "Reports",
+      "suggestions": "Suggestions",
+      "audit": "Audit log"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "reported_hold": "On hold",
+      "archived": "Archived"
+    },
+    "common": {
+      "failed": "Action failed"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Listings, reports and suggestions that need your attention.",
+      "countsTitle": "Overview",
+      "counts": {
+        "published": "Published",
+        "drafts": "Drafts",
+        "held": "On hold",
+        "reports": "Open reports",
+        "suggestions": "New suggestions"
+      },
+      "closingSoonTitle": "Closing within 30 days",
+      "closingSoonEmpty": "Nothing closes in the next 30 days.",
+      "daysLeft": "{count} days left",
+      "allListings": "All listings",
+      "reverifyTitle": "Needs re-verification",
+      "reverifyBody": "Verified listings that were not checked in the last 90 days.",
+      "reverifyEmpty": "Every verified listing was checked in the last 90 days.",
+      "lastVerified": "last checked {date}",
+      "openReportsTitle": "Open reports",
+      "openReportsEmpty": "No open reports.",
+      "reasons": {
+        "expired": "Expired",
+        "wrong_info": "Wrong info",
+        "scam": "Possible scam"
+      },
+      "suggestionsTitle": "New suggestions",
+      "suggestionsEmpty": "No new suggestions.",
+      "viewAll": "View all",
+      "createListing": "Create a listing",
+      "reviewReports": "Review reports"
+    },
+    "listings": {
+      "title": "Listings",
+      "description": "Every listing in the catalogue.",
+      "create": "New listing",
+      "filters": {
+        "all": "All",
+        "draft": "Drafts",
+        "published": "Published",
+        "reported_hold": "On hold",
+        "archived": "Archived"
+      },
+      "searchLabel": "Search by slug",
+      "searchPlaceholder": "Search slug…",
+      "search": "Search",
+      "emptyTitle": "No listings match",
+      "emptyBody": "Change the status filter or search for another slug.",
+      "columns": {
+        "title": "Title",
+        "organization": "Organization",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "quick": {
+        "publish": "Publish",
+        "unpublish": "Unpublish",
+        "archive": "Archive",
+        "restoreDraft": "Back to draft"
+      }
+    },
+    "listingForm": {
+      "title": "Listing",
+      "description": "Edit a listing and save it once.",
+      "newTitle": "New listing",
+      "newSubtitle": "Fill in the details; save as a draft until it is ready.",
+      "editTitle": "Edit listing",
+      "editSubtitle": "Editing {slug}",
+      "basics": "Basics",
+      "slug": "Slug (URL)",
+      "slugHint": "Lowercase letters, numbers and hyphens, e.g. demo-summer-school",
+      "organization": "Organization",
+      "type": "Type",
+      "status": "Status",
+      "statusDraft": "Draft",
+      "statusPublished": "Published",
+      "statusArchived": "Archived",
+      "applicationUrl": "Application link",
+      "sourceUrl": "Official source link",
+      "location": "Location",
+      "country": "Country",
+      "region": "Region",
+      "city": "City",
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "fundingAndDeadline": "Funding and deadline",
+      "fundingType": "Funding",
+      "deadlineType": "Deadline type",
+      "deadlineTypes": {
+        "fixed": "Fixed date",
+        "rolling": "Rolling",
+        "yearly_recurring": "Every year",
+        "unknown": "Not known yet"
+      },
+      "deadlineDate": "Deadline date",
+      "typicalMonth": "Month (yearly listings)",
+      "startDate": "Start date",
+      "durationMonths": "Duration (months)",
+      "stipendAmount": "Stipend amount",
+      "currency": "Currency",
+      "fundingDetails": "Funding details",
+      "audience": "Who can apply",
+      "educationLevels": "Education levels",
+      "fieldsOfStudy": "Fields of study",
+      "nationalityRule": "Nationality rule",
+      "nationalityRules": {
+        "open_to_all": "Open to everyone",
+        "only_listed": "Only listed countries",
+        "excluded_listed": "Everyone except listed countries"
+      },
+      "nationalityCountries": "Countries",
+      "minGpa": "Minimum GPA",
+      "gpaScale": "GPA scale",
+      "ageMin": "Minimum age",
+      "ageMax": "Maximum age",
+      "requiredDocuments": "Required documents",
+      "texts": "Texts",
+      "languages": {
+        "uz": "Uzbek",
+        "ru": "Russian",
+        "en": "English"
+      },
+      "titleField": "Title",
+      "summaryField": "Short summary",
+      "descriptionField": "Description",
+      "markdownHint": "Simple Markdown: ## headings, - lists, **bold**, [links](https://…)",
+      "benefitsField": "What you get",
+      "howToApplyField": "How to apply",
+      "alphabetHintTitle": "Old Uzbek spelling found",
+      "alphabetHintBody": "This text still uses the old forms (oʻ, gʻ, sh, ch). The site uses the new alphabet: ö, ğ, ş, ç. Please rewrite the text by hand; nothing is converted automatically.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "savedHint": "Listing saved.",
+      "preview": "Open the public page",
+      "cancel": "Cancel",
+      "errors": {
+        "invalid": "Some fields need attention. Check the red message below.",
+        "duplicate": "A listing with this slug already exists.",
+        "forbidden": "You do not have permission for this action.",
+        "save": "The listing could not be saved. Please try again."
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "User reports about listings.",
+      "subtitle": "Dismiss, hide or archive the reported listing.",
+      "filters": {
+        "open": "Open",
+        "reviewing": "Reviewing",
+        "all": "All"
+      },
+      "emptyTitle": "No reports here",
+      "emptyBody": "New reports from users appear here.",
+      "reasons": {
+        "expired": "Expired",
+        "wrong_info": "Wrong info",
+        "scam": "Possible scam"
+      },
+      "outcomes": {
+        "reviewing": "Under review",
+        "dismissed": "Dismissed",
+        "hidden": "Hidden",
+        "archived": "Archived"
+      },
+      "listingGone": "Listing removed",
+      "dismiss": "Dismiss",
+      "hide": "Hide",
+      "archive": "Archive",
+      "working": "Working…"
+    },
+    "suggestions": {
+      "title": "Suggestions",
+      "description": "Opportunities users suggested.",
+      "subtitle": "Convert a suggestion into a draft listing, or reject it.",
+      "emptyTitle": "No suggestions yet",
+      "emptyBody": "Suggestions sent from the public form appear here.",
+      "status": {
+        "new": "New",
+        "reviewing": "Reviewing",
+        "converted": "Converted",
+        "rejected": "Rejected"
+      },
+      "convert": "Convert to draft",
+      "reject": "Reject",
+      "working": "Working…"
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "Every admin action, newest first.",
+      "subtitle": "Append-only; only staff can read it.",
+      "emptyTitle": "No actions yet",
+      "emptyBody": "Admin actions are recorded here as they happen.",
+      "columns": {
+        "time": "Time",
+        "action": "Action",
+        "entity": "Entity",
+        "actor": "Actor"
+      }
     }
   }
 }

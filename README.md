@@ -4,15 +4,15 @@ TopImkon helps students and young people from Uzbekistan find scholarships,
 internships, exchange programmes and competitions in one place — in Uzbek,
 Russian and English.
 
-This repository is being built in stages. **Stages 1–8 are complete**: the app
+This repository is being built in stages. **Stages 1–9 are complete**: the app
 shell, design system, three-language routing, the MVP database schema with
 triggers, RLS and database tests, 40 demo listings, the Supabase clients, shared
 Zod schemas, `/api/health`, auth with profile and onboarding, the search backend
 (full-text + filters + facets + keyset pagination), the Explore and Home UI, the
 listing detail page with the eligibility checklist, saved items (`/saved`),
-suggest and report forms, and the `reported_hold` rule (three open reports hide a
-listing until staff review). The admin panel arrives in Stage 9. Read `AGENTS.md`,
-`PROGRESS.md` and `STAGE_PROMPTS.md` before changing anything.
+suggest and report forms with the `reported_hold` rule, and the admin panel
+(dashboard, listing CRUD, reports and suggestions queues, audit log). Read
+`AGENTS.md`, `PROGRESS.md` and `STAGE_PROMPTS.md` before changing anything.
 
 ---
 
@@ -179,13 +179,15 @@ Stages 2–3 add the MVP schema, 40 demo listings and the archive job. Migration
 
 ### First admin
 
-Create the first user (the signup flow arrives in Stage 4, or add a user in the Supabase dashboard), copy its UUID, then run this in the SQL editor:
+Create the first user (sign up on `/uz/auth/signup` or add one in the Supabase dashboard), copy its UUID from **Authentication → Users**, then run this in the SQL editor:
 
 ```sql
 insert into public.admin_roles (user_id, role) values ('<user-uuid>', 'admin');
 ```
 
-`admin_roles` is service-role only. The Stage 9 admin panel will manage roles; until then the SQL editor is the documented bootstrap path.
+For a helper who may edit listings but not manage roles, use the same visit with `role = 'editor'`. In the local stack you can also open **Studio** (`http://127.0.0.1:54323`, `supabase status`), table `admin_roles`, and insert the row there.
+
+`admin_roles` is service-role only, so it is written from the SQL editor / Studio, not from the app. The panel is at `/{locale}/admin`: dashboard, listings (create, edit, publish, archive, verify, feature), the reports queue (dismiss, hide, archive), the suggestions queue (convert to draft, reject) and the append-only audit log. Every page and every action re-checks the role on the server; a signed-in non-staff user is sent back to `/profile` with a short "no permission" note, and a guest is sent to login.
 
 ### Database tests
 

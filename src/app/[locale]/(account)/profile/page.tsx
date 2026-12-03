@@ -15,7 +15,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const generateMetadata = pageMetadata('pages.profile');
 
-type ProfileSearchParams = Promise<{ delete?: string | string[] }>;
+type ProfileSearchParams = Promise<{ delete?: string | string[]; forbidden?: string | string[] }>;
 
 export default async function ProfilePage({
   params,
@@ -47,6 +47,7 @@ export default async function ProfilePage({
 
   const completeness = profileCompleteness(profile);
   const deleteFailed = query.delete === 'error';
+  const forbidden = query.forbidden === '1';
 
   return (
     <div className="mx-auto w-full max-w-[900px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
@@ -54,6 +55,15 @@ export default async function ProfilePage({
         {tPage('title')}
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">{user.email}</p>
+
+      {forbidden ? (
+        <p
+          role="status"
+          className="mt-4 rounded-md border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground"
+        >
+          {t('forbidden')}
+        </p>
+      ) : null}
 
       <div className="mt-6 rounded-lg border border-border bg-card p-5">
         <div className="flex items-center justify-between gap-3">

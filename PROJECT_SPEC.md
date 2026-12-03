@@ -362,6 +362,10 @@ Role-protected (`admin`, `editor`), enforced on the server.
 | 2026-12-03 | Stage 8: saving uses a plain INSERT (23505 = already saved) instead of an upsert | Users deliberately have no UPDATE grant on `saved_opportunities`; an upsert needs it and was rejected by PostgREST |
 | 2026-12-03 | Stage 8: the saved state on cards is one module-level store read with `useSyncExternalStore` | Every card on a page shares one query and one optimistic state, so a save on one card is visible on the others and after going back from `/saved` |
 | 2026-12-03 | Stage 8: client-safe types live in `src/lib/saved/types.ts` and `src/lib/user-content/types.ts`; `'use server'` files export only async functions | Next.js rejects a `'use server'` module that exports objects or constants (`initialSubmitState`, `SaveResult`) |
+| 2026-12-03 | Stage 9: `staff_role()` (SECURITY DEFINER, migration 0012) returns the caller's own role and is the one check used by `requireStaff()` for every admin page and every admin action | One rule in one place, matching the RLS policies; hidden links are never treated as security |
+| 2026-12-03 | Stage 9: `admin_roles` stays service-role only; the first admin is created from the SQL editor / Studio and the MVP app cannot grant roles | PROJECT_SPEC section 11 has no role-management screen; keeping it out removes a privilege-escalation path from the MVP |
+| 2026-12-03 | Stage 9: the old-alphabet warning flags `sh`/`ch` only in Uzbek text, with a small exemption list for real names, and never converts | AGENTS.md asks for a warning, not a conversion; English uses "sh"/"ch" as normal letters |
+| 2026-12-03 | Stage 9: report outcomes are dismiss, hide (set the listing to draft) and archive; a held listing returns to published only through a staff status change | Simpler than a separate "restore" queue; held rows already satisfy the lifecycle rules |
 
 ---
 
