@@ -206,6 +206,38 @@
     "hsk": "HSK",
     "torfl": "TORFL"
   },
+  "facts": {
+    "deadlineLabel": "Deadline",
+    "fundingLabel": "Funding",
+    "locationLabel": "Location",
+    "levelLabel": "Level",
+    "online": "Online",
+    "remote": "Remote",
+    "anyLevel": "Any level",
+    "days": "{count} days",
+    "day": "1 day",
+    "today": "Today",
+    "closedOn": "Closed on {date}",
+    "rolling": "Rolling — apply any time",
+    "yearly": "Usually opens in {month}",
+    "yearlyUnknown": "Opens every year",
+    "noDeadline": "No fixed deadline",
+    "closed": "Closed",
+    "durationLabel": "Duration",
+    "durationUnit": "months",
+    "locationUnknown": "Location not stated"
+  },
+  "documents": {
+    "cv": "CV",
+    "motivation_letter": "Motivation letter",
+    "recommendation_letters": "Recommendation letters",
+    "transcript": "Transcript",
+    "passport": "Passport",
+    "language_certificate": "Language certificate",
+    "portfolio": "Portfolio",
+    "research_proposal": "Research proposal",
+    "other": "Other documents"
+  },
   "filters": {
     "title": "Filters",
     "open": "Filters",
@@ -284,6 +316,44 @@
     "deadline": "Deadline soonest",
     "newest": "Newest",
     "saved": "Most saved"
+  },
+  "eligibility": {
+    "badge": {
+      "eligible": "You are eligible",
+      "likely": "Likely eligible",
+      "not_eligible": "Not eligible"
+    },
+    "title": "Eligibility",
+    "meets": "You meet {count} of {total} requirements",
+    "pass": "Meets",
+    "fail": "Does not meet",
+    "unknown": "Not enough data",
+    "signupPrompt": "Sign up and complete your profile to see your eligibility.",
+    "loginPrompt": "Log in to see your eligibility.",
+    "criteria": {
+      "education": "Education level",
+      "nationality": "Citizenship",
+      "language": "Language requirement",
+      "gpa": "GPA",
+      "age": "Age",
+      "field": "Field of study",
+      "deadline": "Deadline"
+    },
+    "reasons": {
+      "profile_missing": "Your profile is missing this detail.",
+      "level_mismatch": "This programme is for a different education level.",
+      "not_listed": "Your citizenship is not in the accepted list.",
+      "excluded": "Your citizenship is excluded.",
+      "score_below_minimum": "Your certificate score is below the requirement.",
+      "no_certificate": "You have no certificate for this test.",
+      "below_minimum": "Your GPA is below the requirement.",
+      "outside_age_range": "Your age is outside the accepted range.",
+      "field_mismatch": "Your field of study does not overlap with this programme.",
+      "closed": "The deadline has passed."
+    },
+    "signupCta": "Create a free account",
+    "loginCta": "Log in",
+    "allMet": "You meet every requirement for this opportunity."
   },
   "explore": {
     "loadMore": "Load more",
@@ -404,7 +474,26 @@
     },
     "opportunity": {
       "title": "Opportunity",
-      "description": "The full listing will be on this page."
+      "description": "A published opportunity on TopImkon.",
+      "applyCta": "Apply now",
+      "applyHint": "Opens the official page in a new tab.",
+      "sourceLink": "Official source",
+      "share": "Share",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "about": "About this opportunity",
+      "benefits": "What you get",
+      "howToApply": "How to apply",
+      "documentsTitle": "Documents you need",
+      "documentsEmpty": "No specific document list was stated.",
+      "similar": "Similar opportunities",
+      "closedBanner": "This opportunity is closed ({date}).",
+      "archivedBanner": "This opportunity is archived and no longer accepting applications.",
+      "backToExplore": "Back to all opportunities",
+      "notFound": "Opportunity not found",
+      "notFoundBody": "This listing does not exist or has been removed.",
+      "completeProfile": "Complete your profile",
+      "viewsCount": "{count} views"
     },
     "devDesign": {
       "title": "Design system",

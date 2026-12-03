@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 120 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-03
-**Current stage:** Stage 6 done (next: Stage 7 — Detail page and eligibility)
+**Current stage:** Stage 7 done (next: Stage 8 — Saved items, suggest, report)
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -16,7 +16,7 @@
 | 4 | Auth, profile, onboarding | done | email/password, Google button, reset + update-password page, session proxy, 3-step onboarding, full profile, export, delete; post-audit fixes applied |
 | 5 | Search backend and URL filters | done | migration 0007: `normalize_uz`, trigger-maintained `search_text`/`search_vector`, 10 filters, facets, keyset cursor, lifecycle, eligibility pre-filter; URL parser/serializer; 31 DB/search tests; p95 235 ms |
 | 6 | Explore and Home UI | done | Explore: quick chips, bottom sheet + desktop sidebar, active chips, sort, infinite scroll, skeleton/empty/error; OpportunityCard (DESIGN 6.2); Home hero + closing-soon + featured; browser-verified |
-| 7 | Detail page and eligibility | todo | |
+| 7 | Detail page and eligibility | done | migration 0008 (eligibility fields in search) + 0009 (view RPC); `checkEligibility` + shared-fixture test; detail page with facts, countdown, checklist, markdown, documents, similar, JSON-LD/hreflang, sticky bar; Lighthouse SEO 100 |
 | 8 | Saved, suggest, report | todo | |
 | 9 | Admin panel (core) | todo | |
 | 10 | CSV import and Telegram post generator | todo | |
@@ -68,7 +68,8 @@ Status values: todo / in progress / Part A done / done.
   weighted. Triggers keep both fresh on opportunity, translation and
   organization-name changes; counter-only updates skip the rebuild.
 - The eligibility pre-filter is deliberately permissive: missing profile data
-  (or a guest) keeps every listing. Full `checkEligibility` is Stage 7.
+  (or a guest) keeps every listing. The full `checkEligibility` (Stage 7) makes
+  the final decision in TypeScript.
 - Next.js 16 uses `src/proxy.ts` (renamed from `middleware.ts`); locale routing only.
 - **Uzbek alphabet:** all UI text uses the new Latin alphabet (ö ğ ş ç,
   apostrophe ’; law No. O‘RQ-1184). `npm run i18n:check` rejects the old forms in
@@ -86,9 +87,10 @@ Status values: todo / in progress / Part A done / done.
 - Home closing-soon/featured strips depend on the Explore data layer (Stage 6).
 - `/dev/design` must be removed or protected before launch (Stage 11).
 - No admin panel, CSV import or Telegram generator yet (Stages 9–10).
-- The detail page (`/opportunities/[slug]`) is still the Stage 3 placeholder;
-  the full page, eligibility checklist and JSON-LD arrive in Stage 7. Cards link
-  there already.
+- The detail page (`/opportunities/[slug]`) is done (Stage 7); it needs real
+  listings in Stage 9-10 to look complete (demo rows are short).
+- The view counter is approximate (one increment per browser session per
+  listing, atomic RPC). It is not unique-visitor analytics; Stage 17 covers that.
 - Save/unsave buttons are not wired yet: cards show no bookmark until Stage 8.
 - Google OAuth and Brevo SMTP are coded but **untested** locally (no credentials).
   The README has the setup; local email uses Supabase Mailpit, confirmations off.
@@ -102,7 +104,7 @@ Status values: todo / in progress / Part A done / done.
 npm install
 Copy-Item .env.example .env.local   # add the Supabase URL and keys
 npm run supabase:start              # Docker Desktop must be running
-npm run db:reset                    # migrations 0001–0007 + 40 demo listings
+npm run db:reset                    # migrations 0001–0009 + 40 demo listings
 npm run db:types                    # regenerate src/lib/database.types.ts
 npm run dev                         # http://localhost:3000 -> /uz
 npm run check                       # typecheck + lint + i18n + tests + Prettier
@@ -152,6 +154,23 @@ identical 3 results; closed Warsaw hidden by default and shown with `closed=1`.
 no console errors. `npm run check` passes with **124 tests**; the webpack build
 passes.
 
+Stage 7 verification on 2026-12-03: migration 0009 applied locally; the
+view-counter DB test proves a guest can increment a published row, a draft row
+stays at 0, and a guest still cannot update `opportunities` directly. In the
+browser (`npm run start`, production build): `/uz/opportunities/<slug>` renders
+the key facts, the 20-day countdown, the markdown description, documents and
+similar cards with no console errors; a guest sees the "Moslik" card with
+"Bepul hisob yaratish / Kiriş"; a logged-in user with a profile sees the 7/7
+ring, "Sizga mos" and "barcha talablarga javob berasiz". A closed listing shows
+"Bu imkoniyat yopilgan (30-noyabr, 2026)", "Yopilgan" in the countdown and **no
+Apply button**; an archived listing shows its banner and `noindex, follow`; an
+unknown slug renders the listing 404 page "Imkoniyat topilmadi". The HTML
+carries `<link rel="canonical">`, three `hreflang` alternates and a valid
+`EducationalOccupationalProgram` JSON-LD block. Lighthouse on the detail page:
+**SEO 100, Accessibility 100, Best Practices 100** (desktop emulation; the
+report tool does not emulate a phone). `npm run check` passes with **181 tests**
+(18 files) and the webpack build passes.
+
 ## Next stage
 
-Stage 7 — Detail page and eligibility.
+Stage 8 — Saved items, suggest, report.

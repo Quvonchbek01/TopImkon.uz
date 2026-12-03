@@ -100,6 +100,12 @@ export type SearchHit = {
   education_levels: EducationLevel[];
   fields_of_study: FieldOfStudy[];
   language_requirements: { test: string; min_score?: number }[];
+  nationality_rule: string;
+  nationality_countries: string[];
+  min_gpa: number | null;
+  gpa_scale: number | null;
+  age_min: number | null;
+  age_max: number | null;
   is_verified: boolean;
   is_featured: boolean;
   is_demo: boolean;

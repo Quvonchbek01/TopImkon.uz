@@ -285,6 +285,44 @@
     "newest": "Eng yangi",
     "saved": "Eng köp saqlangan"
   },
+  "eligibility": {
+    "badge": {
+      "eligible": "Sizga mos",
+      "likely": "Ehtimol mos",
+      "not_eligible": "Mos emas"
+    },
+    "title": "Moslik",
+    "meets": "Siz {count}/{total} şartni bajarasiz",
+    "pass": "Bajariladi",
+    "fail": "Bajarilmaydi",
+    "unknown": "Ma’lumot yetarli emas",
+    "signupPrompt": "Röyxatdan ötib profilni töldiring — moslikni körasiz.",
+    "loginPrompt": "Moslikni köriş uçun kiriş qiling.",
+    "criteria": {
+      "education": "Ta’lim darajasi",
+      "nationality": "Fuqarolik",
+      "language": "Til talabi",
+      "gpa": "GPA",
+      "age": "Yos",
+      "field": "Yönaliş",
+      "deadline": "Muddat"
+    },
+    "reasons": {
+      "profile_missing": "Profilingizda bu ma’lumot yöq.",
+      "level_mismatch": "Bu dastur böşqa ta’lim darajasi uçun.",
+      "not_listed": "Fuqaroligingiz qabul qilinadiganlar röyxatida yöq.",
+      "excluded": "Fuqaroligingiz istisno qilingan.",
+      "score_below_minimum": "Sertifikat ballingiz talabdan past.",
+      "no_certificate": "Bu test uçun sertifikatingiz yöq.",
+      "below_minimum": "GPA’ingiz talabdan past.",
+      "outside_age_range": "Yoshingiz qabul qilinadigan oralikda emas.",
+      "field_mismatch": "Yönalişingiz dasturga mos emas.",
+      "closed": "Muddat tugagan."
+    },
+    "signupCta": "Bepul hisob yaratish",
+    "loginCta": "Kirish",
+    "allMet": "Bu imkoniyat uchun barcha talablarga javob berasiz."
+  },
   "explore": {
     "loadMore": "Köproq yuklash",
     "noMore": "Barçasini kördingiz",
@@ -404,7 +442,26 @@
     },
     "opportunity": {
       "title": "Imkoniyat",
-      "description": "Imkoniyat haqida töliq ma’lumot şu sahifada böladi."
+      "description": "TopImkon’dagi e’lon qilingan imkoniyat.",
+      "applyCta": "Hozir ariza topshiring",
+      "applyHint": "Rasmiy sahifa yangi oynada ochiladi.",
+      "sourceLink": "Rasmiy manba",
+      "share": "Ulashish",
+      "copyLink": "Havolani nusxalash",
+      "copied": "Havola nusxalandi",
+      "about": "Bu imkoniyat haqida",
+      "benefits": "Sizga nima beradi",
+      "howToApply": "Qanday ariza topshiriladi",
+      "documentsTitle": "Kerakli hujjatlar",
+      "documentsEmpty": "Aniq hujjatlar röyxati körsatilmagan.",
+      "similar": "Öxshash imkoniyatlar",
+      "closedBanner": "Bu imkoniyat yopilgan ({date}).",
+      "archivedBanner": "Bu imkoniyat arxivlangan va endi ariza qabul qilmaydi.",
+      "backToExplore": "Barcha imkoniyatlarga qaytish",
+      "notFound": "Imkoniyat topilmadi",
+      "notFoundBody": "Bu e’lon möjud emas yoki öçirilgan.",
+      "completeProfile": "Profilingizni töldiring",
+      "viewsCount": "{count} marta körilgan"
     },
     "devDesign": {
       "title": "Dizayn tizimi",
@@ -433,5 +490,37 @@
     "ratioLabel": "Nisbat",
     "passLabel": "AA",
     "failLabel": "Past"
+  },
+  "facts": {
+    "deadlineLabel": "Muddat",
+    "fundingLabel": "Moliyalaş",
+    "locationLabel": "Manzil",
+    "levelLabel": "Daraja",
+    "online": "Onlayn",
+    "remote": "Masofadan",
+    "anyLevel": "Har qanday daraja",
+    "days": "{count} kun",
+    "day": "1 kun",
+    "today": "Bugun",
+    "closedOn": "{date} da yopilgan",
+    "rolling": "Doimiy qabul — istalgan vaqtda",
+    "yearly": "Odatda {month} oyida ochiladi",
+    "yearlyUnknown": "Har yili ochiladi",
+    "noDeadline": "Aniq muddat yöq",
+    "closed": "Yopilgan",
+    "durationLabel": "Davomiyligi",
+    "durationUnit": "oy",
+    "locationUnknown": "Manzil körsatilmagan"
+  },
+  "documents": {
+    "cv": "CV (rézyume)",
+    "motivation_letter": "Motivatsion xat",
+    "recommendation_letters": "Tavsiyanomalar",
+    "transcript": "Transkript (baholar varaqasi)",
+    "passport": "Pasport",
+    "language_certificate": "Til sertifikati",
+    "portfolio": "Portfolio",
+    "research_proposal": "Ilmiy taklif",
+    "other": "Boshqa hujjatlar"
   }
 }
