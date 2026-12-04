@@ -27,9 +27,9 @@
 
 ## Content launch gate (owner updates)
 
-- Published real listings: 25 / 150
-- Types covered: 10 / 14 (gate needs 10)
-- Verified in last 30 days: 100% (25 / 25)
+- Published real listings: 49 / 150
+- Types covered: 13 / 14 (gate needs 10) ✅
+- Verified in last 30 days: 100% (49 / 49)
 - Demo data deleted: yes (2026-12-04)
 
 ## Key decisions since Stage 9 (full log: PROJECT_SPEC.md section 18)
@@ -66,7 +66,7 @@
   so signup and login work; Brevo SMTP is still to be added, then confirmation and
   password-reset emails must be re-enabled and tested.
 - Google OAuth is coded but not configured (needs Google Cloud + Supabase provider).
-- Content gate: 25 real listings of 150; type coverage is met (10 of 14). The
+- Content gate: 49 real listings of 150; type coverage is met (13 of 14). The
   remaining work is more listings and re-verification within 30 days.
 - Sentry is wired but has no DSN/account yet; set `NEXT_PUBLIC_SENTRY_DSN` on the host.
 - Mobile Lighthouse performance is below 90 (see the verification log and
@@ -121,13 +121,13 @@ the production Supabase project `grqowerwtulrsgyrvpxa`: 13 migrations applied an
 | Check | Result |
 |---|---|
 | `GET /api/health` | `{"status":"ok","db":"ok"}` |
-| `GET /uz` | 200, 155 KB, real listings on Home sorted by deadline |
-| `sitemap.xml` | 75 listing URLs (25 published x 3 languages) plus the static pages |
+| `GET /uz` | 200, real listings on Home sorted by deadline |
+| `sitemap.xml` | 147 listing URLs (49 published x 3 languages) plus the static pages |
 | `robots.txt` | serves `Disallow` for `/api/`, `/*/admin`, `/*/auth/`, `/*/saved`, `/*/dev/` |
 | CSP | lists `https://grqowerwtulrsgyrvpxa.supabase.co` and `wss://` in `connect-src` |
 | HSTS, X-Frame-Options, Referrer-Policy | present |
-| Admin panel | `/{locale}/admin` opens for the owner account (25 published, 0 queues) |
-| Content | 25 real listings (10 types, 9 countries), each with an official source; demo data deleted |
+| Admin panel | `/{locale}/admin` opens for the owner account (49 published, 0 queues) |
+| Content | 49 real listings (13 types, 15 countries), each with an official source; demo data deleted |
 
 Not verified yet: custom domain, real email delivery, Google OAuth, Lighthouse on
 the deployed host.

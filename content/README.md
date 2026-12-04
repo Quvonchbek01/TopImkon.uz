@@ -4,9 +4,10 @@ Bu papka **haqiqiy e’lonlar** uchun CSV fayllarni saqlaydi. Admin panelda
 `/{locale}/admin/import` orqali yuklanadi; import har doim **qoralama (draft)**
 yaratadi, e’lon qilish uchun qo’lda **Publish** bosiladi.
 
-`batch-01.csv` allaqachon production bazaga kiritilgan (2026-12-04, 25 e’lon,
-hammasi `published` va `verified`). Fayl keyingi tahrirlar va zaxira uchun turadi;
-uni qayta import qilsangiz, slug takrori sababli preview xato beradi.
+`batch-01.csv` va `batch-02.csv` allaqachon production bazaga kiritilgan
+(2026-12-04, jami 49 e’lon, hammasi `published` va `verified`). Fayllar keyingi
+tahrirlar va zaxira uchun turadi; ularni qayta import qilsangiz, slug takrori
+sababli preview xato beradi.
 
 ## Qoidalar (PROJECT_SPEC.md §16)
 
@@ -22,6 +23,8 @@ uni qayta import qilsangiz, slug takrori sababli preview xato beradi.
 |---|---|---|
 | `batch-01.csv` | 25 (9 davlat, 10 tur) | 2026-12-04 |
 | `batch-01-sources.json` | har bir e’lonning manbasi va dalili | 2026-12-04 |
+| `batch-02.csv` | 24 (12 davlat, 13 tur; 1 takror tashlandi) | 2026-12-04 |
+| `batch-02-sources.json` | har bir e’lonning manbasi va dalili | 2026-12-04 |
 
-Demo ma’lumotlar 2026-12-04 da production bazadan o’chirildi; saytda faqat shu
-25 real e’lon qoldi. Launch darvozasi uchun yana 125 ta kerak.
+Demo ma’lumotlar 2026-12-04 da production bazadan o’chirildi; saytda 49 real
+e’lon bor. Launch darvozasi uchun yana 101 ta kerak.
