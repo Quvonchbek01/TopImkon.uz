@@ -58,12 +58,25 @@ Terminalda, loyiha papkasida:
 ```powershell
 npx supabase login
 npx supabase link --project-ref <project-ref>
-npx supabase db push
+npx supabase db push --remote --yes
+npx supabase db push --remote --yes --include-seed   # 40 ta demo e'lon (ixtiyoriy)
 ```
 
 `<project-ref>` — loyiha manzilidagi `xxxxx` qismi (`https://xxxxx.supabase.co`).
 
-`db push` 0001–0013 migratsiyalarni va demo e'lonlarni (40 ta) yuklaydi.
+> ⚠️ **CLI 3.3.0:** `db push` sukut bo'yicha **lokal** bazaga yozadi va
+> `Target: local stack (127.0.0.1:54322)` deb chiqaradi. Har doim **`--remote`** qo'shing.
+>
+> Migratsiyalar demo ma'lumotni yuklamaydi — demo e'lonlar `supabase/seed.sql` da,
+> ular faqat `--include-seed` bilan yuboriladi.
+
+Tekshirish:
+
+```powershell
+npx supabase migration list --remote
+```
+
+Har bir qatorda `remote` ustunida raqam bo'lishi kerak (0001–0013).
 
 **Tekshirish:** Supabase → **Table Editor** → `opportunities` jadvalida 40 qator bo'lishi kerak.
 
@@ -114,6 +127,10 @@ Supabase'ning o'z xat yuboruvchisi juda cheklangan, shuning uchun Brevo.
 5. **Save**.
 
 **Tekshirish:** saytda parolni tiklashni so'rang — xat kelishi kerak (spam papkasini ham ko'ring).
+
+> ⚠️ **Brevo ulanmaguncha** ro'yxatdan o'tish ishlamaydi (tasdiqlash xati kelmaydi).
+> Vaqtincha Supabase → **Authentication → Providers → Email → "Confirm email"** ni
+> **o'chirib** turing. Brevo ishlagach uni **qayta yoqing** va bitta haqiqiy xat bilan sinang.
 
 ---
 

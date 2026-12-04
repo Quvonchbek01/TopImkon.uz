@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-04
-**Current stage:** Stage 12 — deployment, **Part A done** (docs + config); the live deploy needs the owner's accounts
+**Current stage:** Stage 12 — **live on Netlify**, Supabase production linked and migrated. Left before launch: domain + DNS, Brevo SMTP, Google OAuth, UptimeRobot, the content gate
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -21,7 +21,7 @@
 | 9 | Admin panel (core) | done | 0012 `staff_role()`; guarded `/{locale}/admin`; dashboard; listing CRUD; reports + suggestions queues; audit log |
 | 10 | CSV import and Telegram post generator | done | `/admin/import` (template, 100-row sample, preview, duplicates, valid-only commit); `/admin/telegram` |
 | 11 | Hardening | done | sitemap/robots/OG image; security headers + CSP; `staff_role` + RLS probe (0013) and RLS tests for every table; Sentry env switch; Playwright e2e (2 flows) in CI; performance and a11y pass (Home cards server-rendered, Query only on Explore, `/dev/design` staff-only) |
-| 12 | Deployment and launch | Part A done | `netlify.toml`, `docs/DEPLOY.md` (beginner Uzbek), `docs/DEPLOY_NETLIFY.md`, `docs/BACKUPS.md` + opt-in backup Action, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql`; free tiers re-checked (Netlify is now 300 credits/month). **Owner actions left:** Supabase project, deploy, domain, content gate |
+| 12 | Deployment and launch | deployed | `netlify.toml`, `docs/DEPLOY.md` (beginner Uzbek), `docs/DEPLOY_NETLIFY.md`, `docs/BACKUPS.md` + opt-in backup Action, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql`; free tiers re-checked (Netlify is now 300 credits/month). **Live:** `https://topimkon.netlify.app` on Supabase `grqowerwtulrsgyrvpxa` (13 migrations, `pg_cron`, 40 demo listings, first admin). **Left:** domain, Brevo SMTP, Google OAuth, UptimeRobot, content gate |
 | 13-17 | Plus (tracker, notifications, saved searches, For You, abuse protection/analytics) | blocked until MVP launch | |
 | L1 | TopImkon Assistant (voice + text, platform actions, web research) | Later: blocked until Plus done | |
 
@@ -60,22 +60,39 @@
 > The long list of everything we deliberately postponed (with reasons and where to
 > start again) lives in `DEFERRED.md`. These are the short, current ones.
 
-- **Hosting deployment not executed** (needs the owner's accounts; Stage 12).
-- Content gate: no real listings yet (150 needed before launch).
-- Google OAuth and Brevo SMTP are coded but untested locally (no credentials).
+- **No custom domain yet**: the live site is `https://topimkon.netlify.app`;
+  `topimkon.uz` needs the Cloudflare nameservers at the registrar (owner action).
+- **Email delivery is not configured**: "Confirm email" is switched off in Supabase
+  so signup and login work; Brevo SMTP is still to be added, then confirmation and
+  password-reset emails must be re-enabled and tested.
+- Google OAuth is coded but not configured (needs Google Cloud + Supabase provider).
+- Content gate: only demo listings exist (40 seeded, 39 published); 150 real listings are needed before launch.
 - Sentry is wired but has no DSN/account yet; set `NEXT_PUBLIC_SENTRY_DSN` on the host.
 - Mobile Lighthouse performance is below 90 (see the verification log and
   `DEFERRED.md` section 2).
 
-## Deployment (Stage 12)
+## Production (live, Stage 12)
 
-- Beginner guide (Uzbek): `docs/DEPLOY.md` — Supabase project, migrations,
-  `pg_cron`, first admin, Brevo SMTP, Google OAuth, Sentry, Netlify env vars,
-  Cloudflare domain, UptimeRobot, Search Console.
-- Netlify limits and upgrade triggers: `docs/DEPLOY_NETLIFY.md`.
-- Backups (monthly manual + opt-in weekly Action): `docs/BACKUPS.md`.
-- Launch checklist with pass/open per item: `docs/LAUNCH_CHECKLIST.md`.
-- Demo data removal before launch: `scripts/delete-demo-data.sql`.
+| Item | Value |
+|---|---|
+| Docs | `docs/DEPLOY.md` (Uzbek guide), `docs/DEPLOY_NETLIFY.md` (limits), `docs/BACKUPS.md`, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql` |
+| URL | `https://topimkon.netlify.app` (custom domain pending) |
+| Host | Netlify Free, site `topimkon`, builds from `origin main` |
+| Database | Supabase `grqowerwtulrsgyrvpxa` (`eu-central-1`), 13 migrations, `pg_cron` job `archive-expired-daily` at `15 3 * * *` |
+| Admin | owner account in `admin_roles` (role `admin`) |
+| Netlify env vars | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SENTRY_DSN` (empty), `SENTRY_TRACES_SAMPLE_RATE=0`, `NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM=false` |
+
+`npm run build` runs on Netlify from `netlify.toml`; `git push origin main` deploys.
+`NEXT_PUBLIC_*` values are inlined at build time, so any change needs
+**Deploys -> Trigger deploy**, not just a variable save.
+
+**Supabase CLI 3.3.0 gotcha:** `db push` writes to the **local** stack by default and
+prints `Target: local stack (127.0.0.1:54322)`; always add `--remote`:
+
+```powershell
+npx supabase db push --remote --yes --include-seed   # migrations + 40 demo listings
+npx supabase migration list --remote                  # local vs remote state
+```
 
 ## How to run the project
 ```powershell
@@ -95,6 +112,23 @@ Low-RAM Windows: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 First admin: README, section "First admin". E2E editor: `node --env-file=.env.local scripts/e2e-admin.mjs`.
 
 ## Verification log (latest first)
+
+**Stage 12, 2026-12-04.** Deployed to Netlify (`https://topimkon.netlify.app`) against
+the production Supabase project `grqowerwtulrsgyrvpxa`: 13 migrations applied and the
+40 demo listings seeded through `db push --remote`. Checks run against the live site:
+
+| Check | Result |
+|---|---|
+| `GET /api/health` | `{"status":"ok","db":"ok"}` |
+| `GET /uz` | 200, 154 KB of HTML, 10 listing links rendered |
+| `sitemap.xml` | 117 listing URLs (39 published x 3 languages) plus the static pages |
+| `robots.txt` | serves `Disallow` for `/api/`, `/*/admin`, `/*/auth/`, `/*/saved`, `/*/dev/` |
+| CSP | lists `https://grqowerwtulrsgyrvpxa.supabase.co` and `wss://` in `connect-src` |
+| HSTS, X-Frame-Options, Referrer-Policy | present |
+| Admin panel | `/{locale}/admin` opens for the owner account (39 published, 0 queues) |
+
+Not verified yet: custom domain, real email delivery, Google OAuth, Lighthouse on
+the deployed host.
 
 **Stage 11, 2026-12-04.** `npm run check` passes (typecheck, lint, i18n, tests,
 Prettier) and the webpack build passes. **Playwright: 4/4 green** on a production
@@ -138,4 +172,8 @@ limit, `reported_hold`; 193 tests.
 
 ## Next stage
 
-Stage 12 - Deployment and launch (Netlify, real Supabase project, domain, content gate).
+Stage 12 completion — attach `topimkon.uz` (Cloudflare nameservers, Netlify domain,
+`NEXT_PUBLIC_SITE_URL`), then Brevo SMTP (and re-enable "Confirm email"), Google
+OAuth, UptimeRobot and Search Console. The launch gate itself is content work:
+150 real listings, at least 10 of 14 types, 70% verified in 30 days, then
+`scripts/delete-demo-data.sql`.
