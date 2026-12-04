@@ -31,7 +31,7 @@
 | 2.4 | Netlify'da sayt ishlaydi | ✅ `topimkon.uz` | `/api/health` → `db: ok` |
 | 2.5 | Domen + SSL (Cloudflare, Full strict) | ✅ | `https://topimkon.uz` |
 | 2.6 | Env o'zgaruvchilar Netlify'da (5 ta) | ✅ | deploy log'ida xato yo'q |
-| 2.7 | Brevo SMTP: tasdiqlash xati keladi | ⛔ | parolni tiklash |
+| 2.7 | Brevo SMTP: tasdiqlash xati keladi | ✅ | parolni tiklash |
 | 2.8 | Google bilan kirish ishlaydi | ⛔ | bir marta sinab ko'rish |
 | 2.9 | Sentry xatoni ushlaydi (ixtiyoriy) | ⛔ | ataylab xato chaqirish |
 | 2.10 | UptimeRobot `/api/health` ni kuzatadi | ⛔ | monitor "Up" |

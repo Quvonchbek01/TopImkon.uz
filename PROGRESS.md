@@ -60,9 +60,9 @@
 > The long list of everything we deliberately postponed (with reasons and where to
 > start again) lives in `DEFERRED.md`. These are the short, current ones.
 
-- **Email delivery is not configured**: "Confirm email" is switched off in Supabase
-  so signup and login work; Brevo SMTP is still to be added, then confirmation and
-  password-reset emails must be re-enabled and tested.
+- **Email delivery is live**: Brevo SMTP is configured in Supabase Auth and a real
+  password-reset mail was delivered (2026-12-04). "Confirm email" is being switched
+  back on; test signup once it is.
 - Google OAuth is coded but not configured (needs Google Cloud + Supabase provider).
 - Content gate: 49 real listings of 150; type coverage is met (13 of 14). The
   remaining work is more listings and re-verification within 30 days.
@@ -79,6 +79,7 @@
 | Host | Netlify Free, site `topimkon`, builds from `origin main` |
 | Database | Supabase `grqowerwtulrsgyrvpxa` (`eu-central-1`), 13 migrations, `pg_cron` job `archive-expired-daily` at `15 3 * * *` |
 | Admin | owner account in `admin_roles` (role `admin`) |
+| Email | Brevo SMTP (`smtp-relay.brevo.com:587`), sender `no-reply@topimkon.uz`; `topimkon.uz` authenticated (DKIM + DMARC + branded `mail`); SMTP IP restriction off |
 | Netlify env vars | `NEXT_PUBLIC_SITE_URL=https://topimkon.uz`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SENTRY_DSN` (empty), `SENTRY_TRACES_SAMPLE_RATE=0`, `NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM=false` |
 
 `npm run build` runs on Netlify from `netlify.toml`; `git push origin main` deploys.
@@ -111,6 +112,23 @@ Low-RAM Windows: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 First admin: README, section "First admin". E2E editor: `node --env-file=.env.local scripts/e2e-admin.mjs`.
 
 ## Verification log (latest first)
+
+**Stage 12 (email), 2026-12-04.** Configured Brevo SMTP for Supabase Auth. In
+Brevo: the domain `topimkon.uz` was authenticated and branded (4 auth records +
+3 branded CNAMEs, all green), an SMTP key was generated, and the SMTP-key IP
+restriction was deactivated. In Supabase: custom SMTP set to
+`smtp-relay.brevo.com:587`, user `c6a5d7001@smtp-brevo.com`, sender
+`no-reply@topimkon.uz` / `TopImkon`. Verified with a real password-reset mail:
+
+| Check | Result |
+|---|---|
+| Brevo SMTP login (curl, STARTTLS 587) | `235 Authentication succeeded` |
+| Sender accepted after domain auth | `250 I'll make sure <…> gets this` |
+| Brevo transactional log | `Delivered` for “Reset your password” |
+| Supabase `POST /auth/v1/recover` | 200, mail delivered to the owner |
+
+> The SMTP-key IP restriction had to be **off** (`525 Unauthorized IP address`
+> otherwise) because Supabase sends from changing IPs.
 
 **Stage 12 (domain), 2026-12-04.** Attached `topimkon.uz`: Cloudflare DNS (apex
 `CNAME` → `apex-loadbalancer.netlify.com`, `www` CNAME → `topimkon.netlify.app`,
