@@ -28,8 +28,8 @@
 | 2.1 | Supabase production loyihasi + 0013 migratsiya | ✅ `grqowerwtulrsgyrvpxa` | `supabase migration list --remote` |
 | 2.2 | `pg_cron` arxivlash vazifasi qo'shilgan | ✅ `archive-expired-daily` | Supabase cron jadvali |
 | 2.3 | Birinchi admin `admin_roles` da | ✅ | `/uz/admin` ochiladi |
-| 2.4 | Netlify'da sayt ishlaydi | ✅ `topimkon.netlify.app` | `/api/health` → `db: ok` |
-| 2.5 | Domen + SSL (Cloudflare, Full strict) | ⛔ | `https://topimkon.uz` |
+| 2.4 | Netlify'da sayt ishlaydi | ✅ `topimkon.uz` | `/api/health` → `db: ok` |
+| 2.5 | Domen + SSL (Cloudflare, Full strict) | ✅ | `https://topimkon.uz` |
 | 2.6 | Env o'zgaruvchilar Netlify'da (5 ta) | ✅ | deploy log'ida xato yo'q |
 | 2.7 | Brevo SMTP: tasdiqlash xati keladi | ⛔ | parolni tiklash |
 | 2.8 | Google bilan kirish ishlaydi | ⛔ | bir marta sinab ko'rish |

@@ -51,7 +51,7 @@
 ## 3. Hosting decision (tested in Stage 1)
 
 - **Vercel Hobby** is free but **personal, non-commercial only** (ToS section 4; a commercial project can be removed), so it is **not** the production host.
-- **Production host: Netlify Free** (commercial use allowed, 300 credits/month — limits and upgrade triggers in `docs/DEPLOY_NETLIFY.md`). Decided in Stage 12 and live at `https://topimkon.netlify.app`.
+- **Production host: Netlify Free** (commercial use allowed, 300 credits/month — limits and upgrade triggers in `docs/DEPLOY_NETLIFY.md`). Decided in Stage 12 and live at `https://topimkon.uz` (Netlify subdomain `topimkon.netlify.app` still works).
 - Scale-out option: **Cloudflare Workers via `@opennextjs/cloudflare`**. Re-checked 2026-12-04: the bundle limit is **64 MiB uncompressed** (no compressed limit), 100 000 requests/day, but Free allows only **10 ms CPU per request**, which is the real blocker for SSR. Revisit only if Netlify credits run out.
 - **Stage 1 includes a hosting spike:** deploy the empty app (with next-intl, shadcn, TanStack Query) to the intended production host and record the bundle size and any problems in the Decisions log. If the Worker limit is already close, choose Netlify now. Do not postpone this to the end.
 - Keep the move easy: standard Next.js only (App Router, server components, server actions, route handlers, ISR/`revalidateTag`); **no Node-only middleware**, keep `middleware.ts` tiny (locale routing + session refresh); no Vercel-only products (KV, Blob, Analytics, Cron).

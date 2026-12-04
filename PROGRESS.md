@@ -3,7 +3,7 @@
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
 **Last updated:** 2026-12-04
-**Current stage:** Stage 12 — **live on Netlify**, Supabase production linked and migrated. Left before launch: domain + DNS, Brevo SMTP, Google OAuth, UptimeRobot, the content gate
+**Current stage:** Stage 12 — **live at `https://topimkon.uz`**, Supabase production linked and migrated. Left before launch: Brevo SMTP, Google OAuth, UptimeRobot, the content gate
 **Release target:** MVP v1.0 (Stages 1-12)
 
 ## Stage status
@@ -21,7 +21,7 @@
 | 9 | Admin panel (core) | done | 0012 `staff_role()`; guarded `/{locale}/admin`; dashboard; listing CRUD; reports + suggestions queues; audit log |
 | 10 | CSV import and Telegram post generator | done | `/admin/import` (template, 100-row sample, preview, duplicates, valid-only commit); `/admin/telegram` |
 | 11 | Hardening | done | sitemap/robots/OG image; security headers + CSP; `staff_role` + RLS probe (0013) and RLS tests for every table; Sentry env switch; Playwright e2e (2 flows) in CI; performance and a11y pass (Home cards server-rendered, Query only on Explore, `/dev/design` staff-only) |
-| 12 | Deployment and launch | deployed | `netlify.toml`, `docs/DEPLOY.md` (beginner Uzbek), `docs/DEPLOY_NETLIFY.md`, `docs/BACKUPS.md` + opt-in backup Action, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql`; free tiers re-checked (Netlify is now 300 credits/month). **Live:** `https://topimkon.netlify.app` on Supabase `grqowerwtulrsgyrvpxa` (13 migrations, `pg_cron`, 40 demo listings, first admin). **Left:** domain, Brevo SMTP, Google OAuth, UptimeRobot, content gate |
+| 12 | Deployment and launch | deployed | `netlify.toml`, `docs/DEPLOY.md` (beginner Uzbek), `docs/DEPLOY_NETLIFY.md`, `docs/BACKUPS.md` + opt-in backup Action, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql`; free tiers re-checked (Netlify is now 300 credits/month). **Live:** `https://topimkon.uz` on Supabase `grqowerwtulrsgyrvpxa` (13 migrations, `pg_cron`, 49 real listings, first admin). **Left:** Brevo SMTP, Google OAuth, UptimeRobot, content gate |
 | 13-17 | Plus (tracker, notifications, saved searches, For You, abuse protection/analytics) | blocked until MVP launch | |
 | L1 | TopImkon Assistant (voice + text, platform actions, web research) | Later: blocked until Plus done | |
 
@@ -60,8 +60,6 @@
 > The long list of everything we deliberately postponed (with reasons and where to
 > start again) lives in `DEFERRED.md`. These are the short, current ones.
 
-- **No custom domain yet**: the live site is `https://topimkon.netlify.app`;
-  `topimkon.uz` needs the Cloudflare nameservers at the registrar (owner action).
 - **Email delivery is not configured**: "Confirm email" is switched off in Supabase
   so signup and login work; Brevo SMTP is still to be added, then confirmation and
   password-reset emails must be re-enabled and tested.
@@ -77,11 +75,11 @@
 | Item | Value |
 |---|---|
 | Docs | `docs/DEPLOY.md` (Uzbek guide), `docs/DEPLOY_NETLIFY.md` (limits), `docs/BACKUPS.md`, `docs/LAUNCH_CHECKLIST.md`, `scripts/delete-demo-data.sql` |
-| URL | `https://topimkon.netlify.app` (custom domain pending) |
+| URL | `https://topimkon.uz` (live; `www` redirects to the apex, `topimkon.netlify.app` still works) |
 | Host | Netlify Free, site `topimkon`, builds from `origin main` |
 | Database | Supabase `grqowerwtulrsgyrvpxa` (`eu-central-1`), 13 migrations, `pg_cron` job `archive-expired-daily` at `15 3 * * *` |
 | Admin | owner account in `admin_roles` (role `admin`) |
-| Netlify env vars | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SENTRY_DSN` (empty), `SENTRY_TRACES_SAMPLE_RATE=0`, `NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM=false` |
+| Netlify env vars | `NEXT_PUBLIC_SITE_URL=https://topimkon.uz`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SENTRY_DSN` (empty), `SENTRY_TRACES_SAMPLE_RATE=0`, `NEXT_PUBLIC_ENABLE_DESIGN_SYSTEM=false` |
 
 `npm run build` runs on Netlify from `netlify.toml`; `git push origin main` deploys.
 `NEXT_PUBLIC_*` values are inlined at build time, so any change needs
@@ -113,6 +111,20 @@ Low-RAM Windows: `$env:NODE_OPTIONS='--max-old-space-size=3072'; npm run build`.
 First admin: README, section "First admin". E2E editor: `node --env-file=.env.local scripts/e2e-admin.mjs`.
 
 ## Verification log (latest first)
+
+**Stage 12 (domain), 2026-12-04.** Attached `topimkon.uz`: Cloudflare DNS (apex
+`CNAME` → `apex-loadbalancer.netlify.com`, `www` CNAME → `topimkon.netlify.app`,
+both DNS-only), Netlify SSL, Supabase Site URL + redirect URLs. Netlify's
+`NEXT_PUBLIC_SITE_URL` was still `https://topimkon.netlify.app`, so it was set to
+`https://topimkon.uz` and a cache-cleared deploy was run. Verified on the live host:
+
+| Check | Result |
+|---|---|
+| `https://topimkon.uz/api/health` | `{"status":"ok","db":"ok"}` |
+| `https://www.topimkon.uz/uz` | 301 → `https://topimkon.uz/uz` |
+| `sitemap.xml` | 165 `<loc>`, all `https://topimkon.uz` (0 `netlify.app`) |
+| Detail `canonical` / `og:url` | `https://topimkon.uz/...` |
+| `robots.txt` | `Host` and `Sitemap` on `https://topimkon.uz` |
 
 **Stage 12, 2026-12-04.** Deployed to Netlify (`https://topimkon.netlify.app`) against
 the production Supabase project `grqowerwtulrsgyrvpxa`: 13 migrations applied and the
@@ -173,7 +185,7 @@ limit, `reported_hold`; 193 tests.
 
 ## Next stage
 
-Stage 12 completion — attach `topimkon.uz` (Cloudflare nameservers, Netlify domain,
-`NEXT_PUBLIC_SITE_URL`), then Brevo SMTP (and re-enable "Confirm email"), Google
-OAuth, UptimeRobot and Search Console. Content: 125 more real listings and monthly
-re-verification; the demo-data script has already been run on production.
+Stage 12 completion — the custom domain is attached, so now Brevo SMTP (and
+re-enable "Confirm email"), then Google OAuth, UptimeRobot and Search Console.
+Content: 101 more real listings and monthly re-verification; the demo-data script
+has already been run on production.

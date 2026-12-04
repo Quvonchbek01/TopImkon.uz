@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 1.1 | **Deploy to Netlify Free** (production host decided in Stage 1) | Needs the owner's Netlify account and API token | Stage 12: `netlify.toml`, `npm run build`, env vars from `.env.example` |
 | 1.2 | **Real Supabase project** (production DB) | Needs the owner's Supabase account; only the local Docker stack exists | Stage 12: `supabase link`, `supabase db push`, copy URL + keys to Netlify |
-| 1.3 | **Domain `topimkon.uz`** and DNS | Owner purchase; nothing to code | Stage 12: set `NEXT_PUBLIC_SITE_URL=https://topimkon.uz` |
+| 1.3 | **Domain `topimkon.uz`** and DNS | Done 2026-12-04 | Live at `https://topimkon.uz` (Cloudflare DNS, Netlify SSL) |
 | 1.4 | **Content launch gate**: 150 published real listings, 10 of 14 types, 70% verified in 30 days, demo data deleted | Content work, not code; only 40 demo listings exist | Stage 12 checklist; CSV import at `/admin/import` is the fast path |
 | 1.5 | **Sentry account + DSN** (`NEXT_PUBLIC_SENTRY_DSN`) | Free tier, but needs a signup; the app runs fine without it | Netlify env vars; verify one test error appears in Sentry |
 | 1.6 | **Google OAuth** in Supabase | Needs Google Cloud + Supabase dashboard credentials | README "Authentication"; test sign-in once with a real Google account |
