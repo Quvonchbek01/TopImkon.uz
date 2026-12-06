@@ -1,9 +1,10 @@
 'use client';
 
-import { Bookmark, ChevronDown, LogIn, LogOut, User } from 'lucide-react';
+import { Bookmark, ChevronDown, LogIn, LogOut, Monitor, Moon, Sun, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { useTheme } from '@/components/theme/theme-provider';
 import { signOutAction } from '@/lib/auth/actions';
 import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -11,6 +12,14 @@ import { cn } from '@/lib/utils';
 const items = [
   { href: '/saved', labelKey: 'saved', icon: Bookmark },
   { href: '/profile', labelKey: 'profile', icon: User },
+] as const;
+
+/** Theme choices shown inside the menu on small screens (the header button is
+ *  hidden below `sm`, so this is the only way to switch theme on a phone). */
+const themeOptions = [
+  { value: 'light', icon: Sun },
+  { value: 'dark', icon: Moon },
+  { value: 'system', icon: Monitor },
 ] as const;
 
 type AccountUser = {
@@ -26,6 +35,8 @@ type AccountUser = {
 export function AccountMenu({ locale, user }: { locale: string; user: AccountUser | null }) {
   const t = useTranslations('nav');
   const tAuth = useTranslations('auth');
+  const tTheme = useTranslations('theme');
+  const { theme, setTheme } = useTheme();
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -125,6 +136,32 @@ export function AccountMenu({ locale, user }: { locale: string; user: AccountUse
               </li>
             ))}
           </ul>
+
+          {/* Theme switch for phones: the header button is hidden below `sm`. */}
+          <div className="sm:hidden">
+            <div className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {tTheme('label')}
+            </div>
+            <div className="flex gap-1 px-1.5 pb-1.5">
+              {themeOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setTheme(option.value)}
+                  aria-pressed={theme === option.value}
+                  className={cn(
+                    'flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-sm px-1 text-xs font-semibold',
+                    theme === option.value
+                      ? 'bg-tag-blue-bg text-tag-blue-fg'
+                      : 'text-muted-foreground hover:bg-accent',
+                  )}
+                >
+                  <option.icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  {tTheme(option.value)}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="my-1.5 border-t border-border" />
 

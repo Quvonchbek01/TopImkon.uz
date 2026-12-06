@@ -48,6 +48,14 @@ Owner found several UX bugs on the live redesign; fixed one by one in `src/`:
 - **Login/signup now return home and save preferences:** `signInAction` falls back to
   `/{locale}`; `saveOnboardingAction` redirects to `/{locale}` after saving. No more
   forced manual navigation back. Logged in §18.
+- **Mobile: theme switch was unreachable.** The header toggle is `hidden sm:flex`, so
+  phones had no way to leave the dark default. Added a Light/Dark/System switch inside
+  the account menu (`sm:hidden`, so desktop keeps the header icon).
+- **Mobile: the sky backdrop jumped while scrolling.** `sky-background` rebuilt the whole
+  star/snow field on every `resize`, and mobile fires `resize` whenever the address bar
+  shows/hides. It now rebuilds only on the first run or a real width change (rotation);
+  theme toggles just redraw. Also tightened the scroll reveal range (`entry 5% entry 60%`)
+  so a section can never stay stuck half-faded.
 - **Still to do from this batch:** push migrations `0014`+`0015` to production; the 7 DB
   integration suites need a live local Supabase (`fetch failed` is environmental).
 

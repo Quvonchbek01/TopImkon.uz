@@ -106,7 +106,7 @@
     .reveal {
       animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 6% cover 32%;
+      animation-range: entry 5% entry 60%;
     }
   }
 }

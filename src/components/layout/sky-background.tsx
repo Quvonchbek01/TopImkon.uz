@@ -318,11 +318,19 @@ export function SkyBackground() {
         w = Math.round(w * k);
         h = Math.round(h * k);
       }
+      // Mobile browsers fire `resize` when the address bar or the on-screen
+      // keyboard changes the viewport height. Rebuilding the field on every such
+      // change re-randomises every star and snowflake, so the whole sky visibly
+      // jumps while scrolling. Positions are normalised (0..1), so a height-only
+      // change needs no rebuild; rebuild only on the first run or a real width
+      // change (for example device rotation).
+      const rebuild = field.length === 0 || Math.abs(w - W) > W * 0.12;
+
       W = w;
       H = h;
       canvas.width = W;
       canvas.height = H;
-      buildField();
+      if (rebuild) buildField();
     }
 
     function drawBackdrop(): void {
@@ -511,7 +519,13 @@ export function SkyBackground() {
         const py = b.y * 0.9 + Math.cos(b.ph * 0.6) * 0.05;
         const size = b.r * W * 1.35;
         ctx.globalAlpha = b.a * 0.28;
-        ctx.drawImage(ORB[b.c % LIGHT_ORBS.length]!, px * W - size / 2, py * H - size / 2, size, size);
+        ctx.drawImage(
+          ORB[b.c % LIGHT_ORBS.length]!,
+          px * W - size / 2,
+          py * H - size / 2,
+          size,
+          size,
+        );
       }
       ctx.globalAlpha = 1;
     }
@@ -607,7 +621,8 @@ export function SkyBackground() {
     };
     const themeObserver = new MutationObserver(() => {
       dark = document.documentElement.dataset.theme !== 'light';
-      resize();
+      // Redraw in the new palette; do NOT rebuild the field, or the sky would
+      // re-randomise every time the theme is toggled.
       sync();
     });
 
