@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TONE_SURFACE, typeSurfaceClass, typeTone } from '@/lib/opportunity/type-color';
+import { TONE_SURFACE, typeChipClass, typeSurfaceClass, typeTone } from '@/lib/opportunity/type-color';
 import { isOpportunityType, OPPORTUNITY_TYPES } from '@/lib/opportunity/types';
 
 describe('OPPORTUNITY_TYPES', () => {
@@ -49,18 +49,25 @@ describe('type colours', () => {
     }
   });
 
-  it('keeps the type groups from DESIGN.md v2 section 2.5', () => {
-    expect(typeTone('internship')).toBe('orange');
-    expect(typeTone('job_entry')).toBe('orange');
-    expect(typeTone('scholarship_master')).toBe('teal');
-    expect(typeTone('grant')).toBe('teal');
-    expect(typeTone('summer_school')).toBe('sunflower');
-    expect(typeTone('course')).toBe('sunflower');
-    expect(typeTone('exchange')).toBe('plum');
-    expect(typeTone('volunteering')).toBe('plum');
-    expect(typeTone('research_program')).toBe('espresso');
-    expect(typeTone('fellowship')).toBe('espresso');
-    expect(typeTone('competition')).toBe('berry');
-    expect(typeTone('conference')).toBe('berry');
+  it('gives every type a pale chip class for filters and shortcuts', () => {
+    for (const type of OPPORTUNITY_TYPES) {
+      expect(typeChipClass(type)).toMatch(/^chip-tone text-tag-[a-z]+-fg$/);
+    }
+  });
+
+  it('spreads the type families across the accent hues', () => {
+    expect(typeTone('internship')).toBe('indigo');
+    expect(typeTone('job_entry')).toBe('cyan');
+    expect(typeTone('scholarship_master')).toBe('violet');
+    expect(typeTone('scholarship_phd')).toBe('indigo');
+    expect(typeTone('grant')).toBe('amber');
+    expect(typeTone('summer_school')).toBe('cyan');
+    expect(typeTone('course')).toBe('green');
+    expect(typeTone('exchange')).toBe('teal');
+    expect(typeTone('volunteering')).toBe('green');
+    expect(typeTone('research_program')).toBe('violet');
+    expect(typeTone('fellowship')).toBe('amber');
+    expect(typeTone('competition')).toBe('rose');
+    expect(typeTone('conference')).toBe('neutral');
   });
 });

@@ -1,0 +1,537 @@
+<!doctype html>
+<!--
+  TopImkon.uz — "Aurora" design concept (PROTOTYPE, not production).
+  Single self-contained file: open in a browser to preview, no build step.
+  Motion: aurora background, scroll reveal, rotating search text, counters,
+  pointer parallax, cursor glow. Respects prefers-reduced-motion.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>TopImkon — Aurora konsept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ─────────────────────────  TOKENS  ───────────────────────── */
+  :root{
+    --bg:#06070f;
+    --bg-2:#0a0c18;
+    --glass:rgba(255,255,255,.055);
+    --glass-2:rgba(255,255,255,.08);
+    --brd:rgba(255,255,255,.12);
+    --brd-2:rgba(255,255,255,.2);
+    --text:#eef0fa;
+    --muted:#9aa1bd;
+    --faint:#6b7192;
+    --violet:#7c5cff;
+    --indigo:#4f7cff;
+    --cyan:#22d3ee;
+    --pink:#ff5cae;
+    --amber:#ffb86b;
+    --teal:#2ee6c6;
+    --grad:linear-gradient(115deg,#7c5cff 0%,#4f7cff 45%,#22d3ee 100%);
+    --grad-soft:linear-gradient(115deg,rgba(124,92,255,.22),rgba(34,211,238,.18));
+    --radius:22px;
+    --radius-sm:14px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;
+  }
+  h1,h2,h3,.display{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(124,92,255,.4)}
+
+  /* ─────────────────────────  AURORA BACKDROP  ───────────────────────── */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+    radial-gradient(1200px 700px at 80% -10%,rgba(79,124,255,.18),transparent 60%),
+    radial-gradient(900px 600px at 10% 20%,rgba(124,92,255,.16),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2) 60%,var(--bg))}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;mix-blend-mode:screen;will-change:transform}
+  .blob.b1{width:44vw;height:44vw;background:radial-gradient(circle,#7c5cff,transparent 62%);top:-8vw;left:-6vw;animation:drift1 22s var(--ease) infinite alternate}
+  .blob.b2{width:38vw;height:38vw;background:radial-gradient(circle,#22d3ee,transparent 62%);top:12vh;right:-8vw;animation:drift2 26s var(--ease) infinite alternate}
+  .blob.b3{width:34vw;height:34vw;background:radial-gradient(circle,#ff5cae,transparent 62%);top:48vh;left:34vw;animation:drift3 30s var(--ease) infinite alternate}
+  @keyframes drift1{to{transform:translate(12vw,8vh) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-10vw,10vh) scale(1.1)}}
+  @keyframes drift3{to{transform:translate(6vw,-12vh) scale(1.2)}}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ─────────────────────────  LAYOUT  ───────────────────────── */
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  section{position:relative;padding:clamp(56px,9vw,120px) 0}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--grad)}
+  .lead{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:56ch}
+
+  /* ─────────────────────────  NAV  ───────────────────────── */
+  .nav{position:sticky;top:0;z-index:50;padding:14px 0}
+  .nav .wrap{display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Sora;font-weight:800;font-size:19px}
+  .mark{width:28px;height:28px;border-radius:9px;background:var(--grad);position:relative;box-shadow:0 0 24px rgba(124,92,255,.5)}
+  .mark::after{content:"";position:absolute;left:7px;top:14px;width:14px;height:3px;border-radius:3px;background:#07080f;transform:rotate(-38deg);box-shadow:0 -7px 0 -1px #07080f}
+  .navlinks{display:none;gap:6px;margin-left:8px}
+  .navlinks a{padding:9px 14px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:500;transition:color .2s,background .2s}
+  .navlinks a:hover{color:var(--text);background:var(--glass)}
+  .navspacer{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--brd);background:var(--glass);font-weight:600;font-size:14px;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s}
+  .pill:hover{background:var(--glass-2);border-color:var(--brd-2);transform:translateY(-1px)}
+  .cta{background:var(--grad);color:#07080f;border:none;box-shadow:0 10px 30px rgba(79,124,255,.35)}
+  .cta:hover{transform:translateY(-2px) scale(1.02)}
+
+  /* ─────────────────────────  MARQUEE  ───────────────────────── */
+  .ticker{margin-top:10px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .ticker .row{display:flex;gap:12px;width:max-content;animation:scroll 34s linear infinite}
+  .ticker:hover .row{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .chip{white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid var(--brd);background:var(--glass);color:var(--muted);font-size:13px}
+  .chip b{color:var(--text);font-weight:600}
+
+  /* ─────────────────────────  HERO  ───────────────────────── */
+  .hero{padding-top:clamp(30px,6vw,70px)}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  .badge-live{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--brd);background:var(--glass);font-size:13px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,230,198,.15);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(46,230,198,0)}}
+  h1.title{font-size:clamp(38px,8vw,72px);font-weight:800;margin:20px 0 0}
+  .gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* search */
+  .search{margin-top:28px;position:relative;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;max-width:600px}
+  .search .ico{width:20px;height:20px;flex:none;color:var(--faint)}
+  .search .field{position:relative;flex:1;height:44px;min-width:0}
+  .search input{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;outline:none;color:var(--text);font-size:16px;font-family:Inter}
+  .rot{position:absolute;inset:0;display:flex;align-items:center;color:var(--faint);font-size:16px;pointer-events:none;white-space:nowrap;overflow:hidden}
+  .rot span{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .rot.out span{opacity:0;transform:translateY(-8px)}
+  .rot b{color:var(--text);font-weight:600}
+  .go{flex:none;border:none;border-radius:999px;padding:13px 22px;font-weight:700;cursor:pointer;background:var(--grad);color:#07080f;transition:transform .2s var(--ease),filter .2s}
+  .go:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+  .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+  .stat b{display:block;font-family:Sora;font-size:clamp(26px,4vw,34px);font-weight:800}
+  .stat span{color:var(--muted);font-size:13px}
+
+  /* floating cards */
+  .stage{position:relative;height:min(460px,72vw);perspective:1000px}
+  .fcard{position:absolute;width:min(280px,72%);padding:16px;border-radius:var(--radius);transform-style:preserve-3d;will-change:transform}
+  .fcard .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--grad-soft);border:1px solid var(--brd);display:grid;place-items:center;font-weight:800;font-family:Sora;font-size:15px}
+  .fcard .org{font-size:12px;color:var(--muted)}
+  .fcard h4{font-family:Sora;font-size:16px;margin:2px 0 0;font-weight:700}
+  .metarow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--brd);background:rgba(124,92,255,.14);color:#c9c2ff;font-weight:600}
+  .tag.teal{background:rgba(46,230,198,.12);color:#8ff0dd;border-color:rgba(46,230,198,.25)}
+  .tag.pink{background:rgba(255,92,174,.12);color:#ffb8d8;border-color:rgba(255,92,174,.25)}
+  .deadline{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+  .urg{color:#ff8fb3;font-weight:600}
+  .fcard.a{top:6%;left:2%;animation:float1 7s var(--ease) infinite alternate}
+  .fcard.b{top:30%;right:0;animation:float2 8.5s var(--ease) infinite alternate}
+  .fcard.c{bottom:0;left:14%;animation:float3 9.5s var(--ease) infinite alternate}
+  @keyframes float1{to{transform:translateY(-14px)}}
+  @keyframes float2{to{transform:translateY(16px)}}
+  @keyframes float3{to{transform:translateY(-10px)}}
+
+  /* ─────────────────────────  TILES  ───────────────────────── */
+  .gridtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+  .tile{padding:18px;border-radius:var(--radius);cursor:pointer;transition:transform .25s var(--ease),border-color .25s,background .25s}
+  .tile:hover{transform:translateY(-4px);border-color:var(--brd-2);background:var(--glass-2)}
+  .tile .ic{font-size:22px}
+  .tile b{display:block;margin-top:12px;font-family:Sora;font-weight:700}
+  .tile span{color:var(--faint);font-size:13px}
+
+  /* ─────────────────────────  GLASS CARD  ───────────────────────── */
+  .glass{background:var(--glass);border:1px solid var(--brd);border-radius:var(--radius);
+    backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.4)}
+  .glass-strong{background:var(--glass-2)}
+
+  /* section head */
+  .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  h2.big{font-size:clamp(26px,5vw,40px);font-weight:800;margin-top:14px}
+
+  /* design system tiles */
+  .sys{display:grid;gap:14px;margin-top:30px}
+  .panel{padding:22px;border-radius:var(--radius)}
+  .panel h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:14px}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+  .sw{border-radius:12px;height:64px;border:1px solid var(--brd);position:relative;overflow:hidden}
+  .sw code{position:absolute;left:8px;bottom:6px;font-size:10px;color:#fff;mix-blend-mode:difference}
+  .type-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .type-row:last-child{border-bottom:none}
+  .type-row span{color:var(--faint);font-size:12px;width:70px;flex:none}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .motion-list{display:grid;gap:10px}
+  .motion-list li{list-style:none;display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px}
+  .motion-list .k{width:34px;height:34px;flex:none;border-radius:10px;background:var(--grad-soft);border:1px solid var(--brd);display:grid;place-items:center;font-size:15px}
+
+  /* CTA band */
+  .band{border-radius:32px;padding:clamp(34px,6vw,64px);text-align:center;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;inset:-40% 20% auto;height:80%;background:radial-gradient(closest-side,rgba(124,92,255,.35),transparent);filter:blur(40px)}
+  .band h2{font-size:clamp(28px,5.4vw,44px);font-weight:800;position:relative}
+  .band p{color:var(--muted);position:relative;margin:14px auto 26px;max-width:44ch}
+
+  /* footer */
+  footer{padding:50px 0 70px;color:var(--faint);font-size:13px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+  /* cursor glow */
+  .cursorglow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:40;
+    background:radial-gradient(circle,rgba(124,92,255,.16),transparent 62%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* concept flag */
+  .flag{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;font-size:12px;color:var(--muted);
+    padding:7px 14px;border-radius:999px;border:1px solid var(--brd);background:rgba(6,7,15,.7);backdrop-filter:blur(10px)}
+
+  @media(min-width:720px){
+    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .gridtiles{grid-template-columns:repeat(3,1fr)}
+    .navlinks{display:flex}
+    .sys{grid-template-columns:1.2fr 1fr}
+    .sys .span2{grid-column:1/-1}
+  }
+  @media(min-width:1000px){
+    .gridtiles{grid-template-columns:repeat(6,1fr)}
+  }
+
+  /* ─── accessibility: honour reduced motion ─── */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .rot span{opacity:1;transform:none}
+    .cursorglow{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Aurora backdrop -->
+<div class="aurora" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursorglow" id="cursorglow" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"></span>
+      TopImkon
+    </a>
+    <nav class="navlinks" aria-label="Asosiy">
+      <a href="#turlar">Imkoniyatlar</a>
+      <a href="#tizim">Dizayn</a>
+      <a href="#harakat">Harakat</a>
+    </nav>
+    <span class="navspacer"></span>
+    <button class="pill" type="button">UZ</button>
+    <button class="pill cta" type="button">Boshlash</button>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="row">
+      <span class="chip">🇩🇪 <b>DAAD</b> stipendiyasi</span>
+      <span class="chip">🇰🇷 <b>KAIST</b> almashinuv</span>
+      <span class="chip">🇯🇵 <b>MEXT</b> magistratura</span>
+      <span class="chip">🇺🇸 <b>Google</b> amaliyot</span>
+      <span class="chip">🇹🇷 <b>Türkiye Bursları</b></span>
+      <span class="chip">🇰🇷 <b>KAIST</b> almashinuv</span>
+      <span class="chip">🇩🇪 <b>DAAD</b> stipendiyasi</span>
+      <span class="chip">🇯🇵 <b>MEXT</b> magistratura</span>
+      <span class="chip">🇺🇸 <b>Google</b> amaliyot</span>
+      <span class="chip">🇹🇷 <b>Türkiye Bursları</b></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge-live reveal"><span class="dot" aria-hidden="true"></span> 150+ imkoniyat · har kuni yangilanadi</span>
+        <h1 class="title reveal">
+          Kelajagingiz <span class="gradtext">bir qidiruv</span> narida.
+        </h1>
+        <p class="lead reveal" style="margin-top:18px">
+          Dunyo böylab stipendiya, amaliyot va almashinuv dasturlari — bitta joyda,
+          töliq va ishonchli manba bilan.
+        </p>
+
+        <div class="search glass reveal" role="search">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <div class="field">
+            <input id="q" type="search" aria-label="Imkoniyat qidirish" autocomplete="off" />
+            <span class="rot" id="rot" aria-hidden="true"><span><b>Germaniyada</b> töliq grant</span></span>
+          </div>
+          <button class="go" type="button">Qidirish</button>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><b data-count="150" data-suffix="+">0</b><span>imkoniyat</span></div>
+          <div class="stat"><b data-count="42" data-suffix="">0</b><span>davlat</span></div>
+          <div class="stat"><b data-count="3" data-suffix="">0</b><span>tilda</span></div>
+        </div>
+      </div>
+
+      <!-- floating glass cards -->
+      <div class="stage" id="stage" aria-hidden="true">
+        <article class="fcard glass a">
+          <div class="top"><span class="logo">DA</span><div><div class="org">DAAD · Germaniya</div><h4>DAAD töliq stipendiya</h4></div></div>
+          <div class="metarow"><span class="tag">Stipendiya</span><span class="tag teal">Töliq moliyalash</span></div>
+          <div class="deadline"><span>Magistratura</span><span class="urg">3 kun qoldi</span></div>
+        </article>
+        <article class="fcard glass b">
+          <div class="top"><span class="logo">G</span><div><div class="org">Google · Online</div><h4>Software amaliyot</h4></div></div>
+          <div class="metarow"><span class="tag pink">Amaliyot</span><span class="tag">Masofadan</span></div>
+          <div class="deadline"><span>3 oy</span><span>12 kun qoldi</span></div>
+        </article>
+        <article class="fcard glass c">
+          <div class="top"><span class="logo">KA</span><div><div class="org">KAIST · Koreya</div><h4>Almashinuv dasturi</h4></div></div>
+          <div class="metarow"><span class="tag teal">Almashinuv</span><span class="tag">Bakalavr</span></div>
+          <div class="deadline"><span>1 semestr</span><span>28 kun qoldi</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TILES -->
+  <section id="turlar">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <span class="eyebrow">Turlar</span>
+          <h2 class="big reveal">Nima izlayapsiz?</h2>
+        </div>
+        <p class="lead reveal" style="max-width:36ch">Tayyor bo‘lgan yo‘nalishlardan birini tanlang — natijalar bir zumda filtrlanadi.</p>
+      </div>
+      <div class="gridtiles" data-stagger>
+        <div class="tile glass reveal"><div class="ic">🎓</div><b>Stipendiya</b><span>48 ta</span></div>
+        <div class="tile glass reveal"><div class="ic">💼</div><b>Amaliyot</b><span>31 ta</span></div>
+        <div class="tile glass reveal"><div class="ic">🌍</div><b>Almashinuv</b><span>22 ta</span></div>
+        <div class="tile glass reveal"><div class="ic">💰</div><b>Grant</b><span>19 ta</span></div>
+        <div class="tile glass reveal"><div class="ic">☀️</div><b>Yozgi maktab</b><span>14 ta</span></div>
+        <div class="tile glass reveal"><div class="ic">🤝</div><b>Volontyorlik</b><span>9 ta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN SYSTEM -->
+  <section id="tizim">
+    <div class="wrap">
+      <span class="eyebrow">Dizayn tizimi (konsept)</span>
+      <h2 class="big reveal">Aurora — rang, tipografiya, shakl</h2>
+      <p class="lead reveal" style="margin-top:12px">Barcha qiymatlar tokenlarga asoslanadi; komponentlar hech qachon xom rang ishlatmaydi.</p>
+
+      <div class="sys">
+        <div class="panel glass span2">
+          <h3>Palitra</h3>
+          <div class="swatches">
+            <div class="sw" style="background:#06070f"><code>bg</code></div>
+            <div class="sw" style="background:#7c5cff"><code>violet</code></div>
+            <div class="sw" style="background:#4f7cff"><code>indigo</code></div>
+            <div class="sw" style="background:#22d3ee"><code>cyan</code></div>
+            <div class="sw" style="background:#ff5cae"><code>pink</code></div>
+            <div class="sw" style="background:#2ee6c6"><code>teal</code></div>
+            <div class="sw" style="background:#ffb86b"><code>amber</code></div>
+            <div class="sw" style="background:linear-gradient(115deg,#7c5cff,#22d3ee)"><code>grad</code></div>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <h3>Tipografiya</h3>
+          <div class="type-row"><span>Display</span><div class="display" style="font-size:30px;font-weight:800">Imkoniyat</div></div>
+          <div class="type-row"><span>H1</span><div class="display" style="font-size:22px;font-weight:700">Sönggi yangiliklar</div></div>
+          <div class="type-row"><span>Body</span><div style="color:var(--muted)">Manrope/Sora özbek gliflarini töliq qöllaydi: ö ğ ş ç ’</div></div>
+          <div class="type-row"><span>Caption</span><div style="font-size:12px;color:var(--faint)">12px · 600</div></div>
+        </div>
+
+        <div class="panel glass">
+          <h3>Komponentlar</h3>
+          <div class="btns">
+            <button class="go" type="button">Boshlash</button>
+            <button class="pill" type="button">Batafsil</button>
+            <button class="pill" type="button">Saqlash</button>
+            <span class="tag">Stipendiya</span>
+            <span class="tag teal">Verified</span>
+            <span class="tag pink">3 kun</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="harakat">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <span class="eyebrow">Harakat</span>
+          <h2 class="big reveal">Jonli, lekin me’yorida</h2>
+        </div>
+        <p class="lead reveal" style="max-width:38ch">Faâqat transform va opacity. O‘qishga xalaqit bermaydi; reduced-motion’da o‘chadi.</p>
+      </div>
+      <ul class="motion-list" style="margin-top:26px" data-stagger>
+        <li class="reveal"><span class="k">✨</span> Scroll’da reveal + pog‘onali kirish</li>
+        <li class="reveal"><span class="k">🌌</span> Jonli aurora fon + suzuvchi glass kartalar</li>
+        <li class="reveal"><span class="k">🖱️</span> Kursor nuri, magnet tugmalar, 3D tilt</li>
+        <li class="reveal"><span class="k">🔢</span> Raqamlar scroll’da sanalishi</li>
+        <li class="reveal"><span class="k">🔎</span> Qidiruvda aylanuvchi matn</li>
+        <li class="reveal"><span class="k">🎚️</span> 150–400ms, ease-out · GPU-only</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="band glass reveal">
+        <h2>Imkoniyatingizni bügün toping.</h2>
+        <p>Bepul, tilsiz va töliq ishonchli manba bilan. Birinchi qadam — bitta qidiruv.</p>
+        <button class="go" type="button" style="padding:15px 30px;font-size:16px">Bepul boshlash</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 TopImkon.uz — barcha imkoniyatlar bir joyda.</span>
+      <span>Aurora konsept · PROTOTYPE</span>
+    </div>
+  </footer>
+</main>
+
+<div class="flag">Konsept prototip — haqiqiy sayt emas</div>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── reveal on scroll ── */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── counters ── */
+  function countUp(el) {
+    var target = parseInt(el.dataset.count || "0", 10);
+    var suffix = el.dataset.suffix || "";
+    if (reduce) { el.textContent = target + suffix; return; }
+    var start = performance.now(), dur = 1400;
+    function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if (!("IntersectionObserver" in window)) { counters.forEach(countUp); }
+  else {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ── rotating search text ── */
+  var phrases = [
+    "<b>Germaniyada</b> töliq grant",
+    "<b>Google’da</b> amaliyot",
+    "<b>Koreyada</b> almashinuv",
+    "<b>Yaponiyada</b> magistratura",
+    "<b>Kanadada</b> yozgi maktab",
+    "<b>Turkiyada</b> volontyorlik"
+  ];
+  var rot = document.getElementById("rot");
+  var q = document.getElementById("q");
+  if (rot && q) {
+    var i = 0, paused = false, timer = null;
+    function setText(html) { rot.innerHTML = "<span>" + html + "</span>"; }
+    function cycle() {
+      if (paused || reduce) return;
+      rot.classList.add("out");
+      setTimeout(function () {
+        i = (i + 1) % phrases.length;
+        setText(phrases[i]);
+        rot.classList.remove("out");
+      }, 460);
+    }
+    if (reduce) { setText(phrases[0]); }
+    else { timer = setInterval(cycle, 2600); }
+    function sync() { paused = document.activeElement === q || q.value.length > 0; rot.style.opacity = paused ? "0" : "1"; }
+    q.addEventListener("focus", sync);
+    q.addEventListener("blur", sync);
+    q.addEventListener("input", sync);
+    sync();
+  }
+
+  /* ── pointer parallax on floating cards ── */
+  var stage = document.getElementById("stage");
+  if (stage && !reduce) {
+    var cards = stage.querySelectorAll(".fcard");
+    var raf = null, tx = 0, ty = 0;
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        cards.forEach(function (c, idx) {
+          var depth = 10 + idx * 8;
+          c.style.setProperty("transform", "translate(" + (-tx * depth) + "px," + (-ty * depth) + "px) rotateY(" + (tx * 6) + "deg) rotateX(" + (-ty * 6) + "deg)");
+        });
+        raf = null;
+      });
+    });
+    stage.addEventListener("pointerleave", function () {
+      cards.forEach(function (c) { c.style.removeProperty("transform"); });
+    });
+  }
+
+  /* ── cursor glow (desktop, fine pointer only) ── */
+  var glow = document.getElementById("cursorglow");
+  if (glow && !reduce && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      glow.style.opacity = "1";
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+    window.addEventListener("pointerleave", function () { glow.style.opacity = "0"; });
+  }
+
+  /* ── stagger delays ── */
+  document.querySelectorAll("[data-stagger]").forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (child, i) {
+      child.style.transitionDelay = (i * 70) + "ms";
+    });
+  });
+})();
+</script>
+</body>
+</html>

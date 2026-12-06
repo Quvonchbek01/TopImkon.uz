@@ -73,7 +73,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
             ) : (
               <span
                 aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-peach-100 text-base font-extrabold text-orange-700"
+                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-base font-extrabold text-brand-700"
               >
                 {fallbackInitial(organization ?? hit.slug)}
               </span>

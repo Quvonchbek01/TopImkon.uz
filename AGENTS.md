@@ -61,7 +61,7 @@ At the end of every stage, update `PROGRESS.md`: stage status table, decisions m
 - **Uzbek alphabet (law No. O‘RQ-1184, signed 21 Oct 2026, in force about April 2027):** all Uzbek UI text, emails and generated posts use the NEW Latin alphabet: `ö`, `ğ`, `ş`, `ç` (replacing oʻ, gʻ, sh, ch), plus the apostrophe `’` (as in ma’lumot). Never write the old forms in new text. Search must still understand both spellings (ARCHITECTURE.md section 6). Do not blindly convert existing text: names like "Washington" or "Cambridge" must not change.
 - **Free-first:** use only services tagged [MVP] (or [PLUS] in Plus stages) in ARCHITECTURE.md section 2. Never add a paid or trial-only service. If one seems needed, propose a free alternative and log it.
 - **Portable:** only standard Next.js features; no Vercel-only products; keep `middleware.ts` tiny.
-- Follow DESIGN.md tokens. Never use raw hex in components. **No green anywhere in the UI.**
+- Follow DESIGN.md tokens. Never use raw hex in components. Green is allowed through the green accent tokens (owner, 2026-12-06).
 - Mobile-first: every screen must work at 360px width. Every list needs loading, empty and error states.
 - Accessibility: keyboard usable, visible focus, labels, AA contrast.
 - Performance: respect the budgets in ARCHITECTURE.md section 11. Lazy-load heavy components.

@@ -41,7 +41,7 @@ export default async function AdminReportsPage({
             aria-current={status === value ? 'true' : undefined}
             className={
               status === value
-                ? 'inline-flex h-9 items-center rounded-full bg-teal-100 px-3 text-sm font-semibold text-teal-700'
+                ? 'inline-flex h-9 items-center rounded-full bg-tag-blue-bg px-3 text-sm font-semibold text-tag-blue-fg'
                 : 'inline-flex h-9 items-center rounded-full px-3 text-sm font-semibold text-muted-foreground hover:bg-accent'
             }
           >
@@ -60,7 +60,7 @@ export default async function AdminReportsPage({
           {rows.map((report) => (
             <li key={report.id} className="rounded-lg border border-border bg-card p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant={report.reason === 'scam' ? 'berry' : 'sunflower'}>
+                <Badge variant={report.reason === 'scam' ? 'berry' : 'warning'}>
                   {t(`reasons.${report.reason}`)}
                 </Badge>
                 {report.opportunities ? (

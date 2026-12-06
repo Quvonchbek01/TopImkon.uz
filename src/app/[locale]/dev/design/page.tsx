@@ -209,11 +209,8 @@ export default async function DesignPage({ params }: { params: LocaleParams }) {
         <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-card p-5">
           <Badge>Neutral</Badge>
           <Badge variant="outline">Outline</Badge>
-          <Badge variant="orange">Orange</Badge>
+          <Badge variant="blue">Blue</Badge>
           <Badge variant="teal">Teal</Badge>
-          <Badge variant="sunflower">Sunflower</Badge>
-          <Badge variant="plum">Plum</Badge>
-          <Badge variant="espresso">Espresso</Badge>
           <Badge variant="berry">Berry</Badge>
           <Badge variant="urgent">Urgent</Badge>
           <Badge variant="soon">Soon</Badge>

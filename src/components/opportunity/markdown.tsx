@@ -39,7 +39,7 @@ function renderInline(nodes: InlineNode[], keyPrefix: string) {
             href={href}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="font-semibold text-teal-700 underline underline-offset-2 hover:text-orange-700"
+            className="font-semibold text-brand-500 underline underline-offset-2 hover:text-brand-700"
           >
             {node.value}
           </a>

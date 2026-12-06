@@ -57,7 +57,7 @@ export function ResetForm({ locale }: { locale: string }) {
 
       <Link
         href="/auth/login"
-        className="block text-center text-sm font-semibold text-teal-700 hover:underline"
+        className="block text-center text-sm font-semibold text-brand-500 hover:underline"
       >
         {t('backToLogin')}
       </Link>

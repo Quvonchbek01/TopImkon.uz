@@ -54,7 +54,7 @@ export function ReportButton({ opportunityId, signedIn, nextPath, slug }: Report
         {t('loginHint')}{' '}
         <Link
           href={`/auth/login?next=${encodeURIComponent(nextPath)}`}
-          className="font-semibold text-teal-700 underline underline-offset-4"
+          className="font-semibold text-brand-500 underline underline-offset-4"
         >
           {tCommon('login')}
         </Link>
@@ -77,7 +77,7 @@ export function ReportButton({ opportunityId, signedIn, nextPath, slug }: Report
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-espresso-900/40 p-0 sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink-900/40 p-0 sm:items-center sm:p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) close();
           }}
@@ -140,7 +140,7 @@ export function ReportButton({ opportunityId, signedIn, nextPath, slug }: Report
                         className={cn(
                           'flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 text-sm',
                           reason === item
-                            ? 'border-teal-500 bg-teal-100 font-semibold text-teal-700'
+                            ? 'border-brand-500 bg-tag-blue-bg font-semibold text-tag-blue-fg'
                             : 'border-border bg-card text-foreground',
                         )}
                       >
@@ -150,7 +150,7 @@ export function ReportButton({ opportunityId, signedIn, nextPath, slug }: Report
                           value={item}
                           checked={reason === item}
                           onChange={() => setReason(item)}
-                          className="size-4 accent-orange-500"
+                          className="size-4 accent-brand-500"
                         />
                         {t(`reasons.${item}`)}
                       </label>

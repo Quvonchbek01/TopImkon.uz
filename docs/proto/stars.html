@@ -1,0 +1,419 @@
+<!doctype html>
+<!--
+  TopImkon.uz — MAIN-SCREEN BACKGROUND (prototype, not production)
+  ------------------------------------------------------------------
+  Owner's brief: "qop-qorong'i tun. juda uzoqdagi mitti yulduzlar va bazida
+  uchib uchib turishini. real."
+
+  So the page background is a REAL night sky that feels ALIVE:
+   - pitch-dark base (not the muddy aurora wash),
+   - hundreds of very distant, tiny stars with a true brightness spread
+     (a few bright, most barely-there) and real star colours by temperature,
+   - real twinkle that breathes (stars visibly pulse),
+   - the whole star field drifts slowly so the sky is never frozen,
+   - frequent, varied meteors that fly by and fade (head + train).
+   - bright "hero" stars occasionally sparkle.
+
+  One canvas, 0 KB libraries, ~40 fps cap, paused when the tab is hidden,
+  frozen to a single still frame under prefers-reduced-motion.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>TopImkon — Yulduzli tun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Space+Grotesk:wght@400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --text:#eef1ff; --muted:#9aa0bf; --faint:#676c8c;
+  --line:rgba(255,255,255,.12); --panel:rgba(255,255,255,.045);
+  --iris:#7c6bff; --azure:#4d8dff; --aqua:#3be6cd;
+  --grad:linear-gradient(110deg,#7c6bff,#4d8dff 50%,#3be6cd);
+  --chrome:linear-gradient(100deg,#d9cfff,#9fd8ff 34%,#a9fff0 62%,#ffcfe9);
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#000004;color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;line-height:1.03;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:8px}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 8%,transparent 40%,rgba(0,0,6,.55) 100%)}
+
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+
+/* nav */
+.nav{position:relative;z-index:3;padding:18px 0}
+.nav .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:18px}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--grad);
+  box-shadow:0 0 22px rgba(124,107,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.spacer{flex:1}
+.navlink{color:var(--muted);font-size:14px;font-weight:500}
+.navlink:hover{color:var(--text)}
+.cta{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  font-size:14px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .22s var(--ease),background .22s}
+.cta:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+
+/* hero */
+.hero{position:relative;z-index:3;padding:clamp(40px,11vh,120px) 0 40px;min-height:70vh}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(59,230,205,.14);animation:pulse 2.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(59,230,205,0)}}
+h1.title{font-size:clamp(36px,8vw,76px);font-weight:600;letter-spacing:-.03em;margin:20px 0 0;max-width:15ch}
+h1.title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.sub{color:var(--muted);font-size:clamp(15px,2.2vw,18px);max-width:50ch;margin-top:18px}
+
+/* search */
+.search{margin-top:30px;max-width:640px;display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 18px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px;font-family:Inter;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.search .go{border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-family:Space Grotesk;
+  color:#05060e;background:var(--grad);cursor:pointer;transition:transform .2s var(--ease)}
+.search .go:hover{transform:translateY(-1px)}
+.hint{margin-top:14px;color:var(--faint);font-size:13px}
+.hint b{color:var(--muted);font-weight:600}
+
+/* controls */
+.controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw;
+  padding:8px;border-radius:999px;border:1px solid var(--line);background:rgba(4,5,12,.7);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .3s}
+.mini{padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;
+  color:var(--muted);cursor:pointer;font-size:13px;font-family:Inter;transition:color .2s,background .2s}
+.mini:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.mini[aria-pressed="true"]{color:#02110e;background:var(--aqua);font-weight:700}
+.hidden-ui .controls,.hidden-ui .nav,.hidden-ui .hero{opacity:0;pointer-events:none}
+.nav,.hero{transition:opacity .35s}
+.escape{position:fixed;right:16px;bottom:16px;z-index:6;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(4,5,12,.7);color:var(--muted);cursor:pointer;font-size:15px}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>TopImkon</a>
+    <span class="spacer"></span>
+    <a class="navlink" href="#">İmkoniyatlar</a>
+    <a class="cta" href="#">Kirish</a>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="wrap">
+    <span class="kicker"><span class="dot" aria-hidden="true"></span> Fondagi osmon — real yulduzlar prototipi</span>
+    <h1 class="title" id="heroTitle">Kelajagingiz <em>yulduzlar</em> ostida.</h1>
+    <p class="sub" id="heroSub">Uzoq olamlardagi mitti yulduzlar; orada bir uchar yulduz o‘tib qoladi.</p>
+    <form class="search" onsubmit="return false" aria-label="İmkoniyat qidirish">
+      <input type="search" id="q" placeholder="Masalan: Germaniyada to‘liq grant…" aria-label="Qidiruv so‘zi" />
+      <button class="go" type="submit">Qidirish</button>
+    </form>
+    <p class="hint">Bu <b>fon</b> prototipi — bosh ekran bu ko‘rinishda bo‘ladi. Pastdagi tugmalar bilan sinab ko‘ring.</p>
+  </div>
+</main>
+
+<div class="controls" id="controls"></div>
+<button class="escape" id="escape" title="UI’ni yashirish (H)" aria-label="UI’ni yashirish">◒</button>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function rgba(c,a){return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+  function gauss(r){return (r()+r()+r()-1.5)*0.6;}
+
+  var cv=document.getElementById("sky"), ctx=cv.getContext("2d");
+  var W=0,H=0,DPR=1;
+
+  /* real star colours by temperature (O/B -> M) */
+  var COLORS=[
+    [170,191,255], // blue-white
+    [202,215,255], // white-blue
+    [248,247,255], // white
+    [255,244,232], // white-yellow
+    [255,210,161], // orange
+    [255,181,107]  // red-orange
+  ];
+  var CWEIGHT=[0.06,0.16,0.22,0.28,0.20,0.08];
+
+  function pickColor(r){
+    var x=r(), acc=0;
+    for(var i=0;i<CWEIGHT.length;i++){ acc+=CWEIGHT[i]; if(x<acc) return i; }
+    return 2;
+  }
+
+  /* pre-rendered sprites (cheap glow instead of per-frame gradients) */
+  function makeGlow(col){
+    var s=64, c=document.createElement("canvas"); c.width=c.height=s;
+    var x=c.getContext("2d"), g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+    g.addColorStop(0,"rgba(255,255,255,0.98)");
+    g.addColorStop(0.22,rgba(col,0.72));
+    g.addColorStop(0.55,rgba(col,0.18));
+    g.addColorStop(1,rgba(col,0));
+    x.fillStyle=g; x.beginPath(); x.arc(s/2,s/2,s/2,0,6.2832); x.fill();
+    return c;
+  }
+  /* anti-aliased round point of light — small stars never look like squares */
+  function makePoint(col){
+    var s=32, c=document.createElement("canvas"); c.width=c.height=s;
+    var x=c.getContext("2d"), h=s/2;
+    var g=x.createRadialGradient(h,h,0,h,h,h);
+    g.addColorStop(0,"rgba(255,255,255,1)");
+    g.addColorStop(0.30,rgba(col,0.96));
+    g.addColorStop(0.58,rgba(col,0.34));
+    g.addColorStop(1,rgba(col,0));
+    x.fillStyle=g; x.beginPath(); x.arc(h,h,h,0,6.2832); x.fill();
+    return c;
+  }
+  function makeBright(col){
+    var s=128, c=document.createElement("canvas"); c.width=c.height=s;
+    var x=c.getContext("2d"), h=s/2;
+    // soft coloured halo (gentle, wide)
+    var g=x.createRadialGradient(h,h,0,h,h,h);
+    g.addColorStop(0,"rgba(255,255,255,1)");
+    g.addColorStop(0.05,rgba(col,0.9));
+    g.addColorStop(0.16,rgba(col,0.32));
+    g.addColorStop(0.42,rgba(col,0.09));
+    g.addColorStop(1,rgba(col,0));
+    x.fillStyle=g; x.beginPath(); x.arc(h,h,h,0,6.2832); x.fill();
+    // thin, tapered 4-point flare (drawn as two slim diamonds)
+    x.globalCompositeOperation="lighter";
+    function spike(len, wid){
+      x.beginPath();
+      x.moveTo(h,h-len); x.lineTo(h+wid,h); x.lineTo(h,h+len); x.lineTo(h-wid,h);
+      x.closePath(); x.fill();
+      x.beginPath();
+      x.moveTo(h-len,h); x.lineTo(h,h-wid); x.lineTo(h+len,h); x.lineTo(h,h+wid);
+      x.closePath(); x.fill();
+    }
+    var fg=x.createLinearGradient(h,h-h,h,h);
+    fg.addColorStop(0,rgba(col,0)); fg.addColorStop(0.5,rgba(col,0.55)); fg.addColorStop(1,rgba(col,0));
+    x.fillStyle=fg; spike(h*0.92, 1.1);
+    x.fillStyle=rgba(col,0.5); spike(h*0.55, 0.8);
+    return c;
+  }
+  var GLOW=[], BRIGHT=[], POINT=[];
+  for(var ci=0;ci<COLORS.length;ci++){ GLOW.push(makeGlow(COLORS[ci])); BRIGHT.push(makeBright(COLORS[ci])); POINT.push(makePoint(COLORS[ci])); }
+
+  var field=[], meteors=[], nextMeteor=0, meteorOn=true;
+
+  var gen=0, driftAcc=0;
+
+  function buildField(){
+    gen++;
+    var r=mulberry32(20261205 + gen*2654435761);
+    field=[];
+    var n=Math.max(340,Math.min(1500,Math.round(1000*(W*H)/(1440*900))));
+    var i;
+    for(i=0;i<n;i++){
+      // clear tiers so the eye sees real variety
+      var t=r();
+      var tier = t<0.62 ? 0 : (t<0.90 ? 1 : 2);   // 0 tiny, 1 mid, 2 bright
+      var b;
+      if(tier===0) b=0.10+r()*0.35;
+      else if(tier===1) b=0.45+r()*0.35;
+      else b=0.80+r()*0.20;
+      var cc = tier===2 ? pickColor(r) : (r()<0.7 ? 2 : pickColor(r));
+      field.push({
+        x: r(),
+        y: r(),
+        b: b,
+        tier: tier,
+        c: cc,
+        ph: r()*6.283,
+        // twinkle: slow, visible breathing
+        ts: 0.50+r()*1.30,
+        ta: tier===0 ? (0.34+r()*0.30) : (tier===1 ? 0.44+r()*0.30 : 0.52+r()*0.30),
+        // size in CSS px (small & crisp, like a real sky)
+        s: tier===0 ? (0.6+r()*0.5) : (tier===1 ? (1.1+r()*0.7) : (1.8+r()*1.4)),
+        dx: (0.0008+r()*0.0022),
+        dy: (r()-0.5)*0.0010,
+        spNext: 10+r()*40, spark:0
+      });
+    }
+    nextMeteor=0.6+r()*3;
+  }
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,1.6);
+    var w=Math.round(window.innerWidth*DPR), h=Math.round(window.innerHeight*DPR);
+    var maxPx=3.2e6; if(w*h>maxPx){var k=Math.sqrt(maxPx/(w*h)); w=Math.round(w*k); h=Math.round(h*k);}
+    W=w; H=h; cv.width=W; cv.height=H;
+    buildField();
+  }
+
+  function draw(t, dt){
+    ctx.setTransform(1,0,0,1,0,0);
+    // pitch-dark sky + faint airglow
+    ctx.fillStyle="#000003"; ctx.fillRect(0,0,W,H);
+    var sg=ctx.createLinearGradient(0,0,0,H);
+    sg.addColorStop(0,"rgba(9,12,30,.34)");
+    sg.addColorStop(0.5,"rgba(3,4,12,.10)");
+    sg.addColorStop(1,"rgba(12,16,34,.16)");
+    ctx.fillStyle=sg; ctx.fillRect(0,0,W,H);
+
+    // whole-sky motion is handled by each star's own drift (no global jump)
+
+    // stars — drawn by tier so there is real size/brightness variety
+    ctx.globalCompositeOperation="lighter";
+    var i, s, tw, al, x, glow, core, d;
+    for(i=0;i<field.length;i++){
+      s=field[i];
+
+      if(!reduce){
+        s.x += s.dx*dt;
+        s.y += s.dy*dt;
+        if(s.x>1.02) s.x-=1.04;
+        if(s.y>1.02) s.y-=1.04;
+        if(s.y<-0.02) s.y+=1.04;
+        if(s.tier===2){
+          s.spNext-=dt;
+          if(s.spNext<=0){ s.spNext=16+r()*44; s.spark=1; }
+          if(s.spark>0){ s.spark-=dt*1.1; if(s.spark<0) s.spark=0; }
+        }
+      }
+
+      x = s.x; if(x>1.02) x-=1.04;
+      tw = reduce ? 1 : (0.70 + 0.30*Math.sin(t*s.ts+s.ph));
+      if(tw<0) tw=0;
+      al = (0.30 + 0.70*s.b) * (reduce?1:(1 - s.ta + s.ta*tw));
+
+      if(s.tier===2){
+        // bright star: soft coloured halo + crisp core + rare sparkle
+        al += s.spark*0.7;
+        if(al<=0.02) continue;
+        glow = s.s*DPR*(2.4 + s.spark*1.4);
+        ctx.globalAlpha = al>1?1:al;
+        ctx.drawImage(BRIGHT[s.c], x*W-glow/2, s.y*H-glow/2, glow, glow);
+        core = s.s*DPR*2.0;
+        ctx.globalAlpha = al>1?1:Math.min(1,al+0.15);
+        ctx.drawImage(POINT[s.c], x*W-core/2, s.y*H-core/2, core, core);
+      } else {
+        // tiny / mid: soft round point of light (anti-aliased, never square)
+        if(al<=0.04) continue;
+        d = Math.max(1.8, s.s*DPR*2.7);
+        ctx.globalAlpha = al>1?1:al;
+        ctx.drawImage(POINT[s.c], x*W-d/2, s.y*H-d/2, d, d);
+      }
+    }
+    ctx.globalAlpha=1;
+
+    // meteors (varied, realistic head + fading train)
+    if(meteorOn && !reduce){
+      nextMeteor-=dt;
+      if(nextMeteor<=0){
+        nextMeteor=1.8+r()*4.5;
+        var fromLeft=r()<0.5;
+        var dir=fromLeft?1:-1;
+        var theta=0.30+r()*0.35;                   // 17°..37° below horizontal
+        var big=r()<0.4;
+        var spd=(0.95+r()*0.6);                    // screen-widths per second
+        meteors.push({
+          x:(fromLeft?-0.10:1.10)*W,
+          y:(0.04+r()*0.42)*H,
+          vx:dir*Math.cos(theta)*spd*W,
+          vy:Math.sin(theta)*spd*W*0.85,
+          life:0, ttl:1.2+r()*1.1,
+          len:(big?0.22:0.14)+r()*0.10,
+          mag:(big?1.2:0.85)+r()*0.4,
+          w:(big?3.0:2.0)
+        });
+      }
+      for(i=meteors.length-1;i>=0;i--){
+        var m=meteors[i];
+        m.life+=dt; m.x+=m.vx*dt; m.y+=m.vy*dt;
+        if(m.life>m.ttl){ meteors.splice(i,1); continue; }
+        var p=m.life/m.ttl, fade=Math.sin(Math.min(1,p*1.05)*Math.PI);
+        if(fade<0) fade=0;
+        var hyp=Math.hypot(m.vx,m.vy)||1;
+        var tx=m.x-m.vx/hyp*m.len*W, ty=m.y-m.vy/hyp*m.len*H;
+        var grd=ctx.createLinearGradient(tx,ty,m.x,m.y);
+        grd.addColorStop(0,"rgba(170,200,255,0)");
+        grd.addColorStop(0.5,"rgba(200,225,255,"+(0.35*m.mag*fade).toFixed(3)+")");
+        grd.addColorStop(1,"rgba(255,255,255,"+(0.99*fade).toFixed(3)+")");
+        ctx.strokeStyle=grd; ctx.lineWidth=m.w*DPR; ctx.lineCap="round";
+        ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(m.x,m.y); ctx.stroke();
+        var hs=20*DPR*m.mag;
+        ctx.globalAlpha=Math.min(1,0.99*fade);
+        ctx.drawImage(GLOW[2], m.x-hs/2, m.y-hs/2, hs, hs);
+        ctx.globalAlpha=1;
+      }
+    }
+    ctx.globalCompositeOperation="source-over";
+  }
+
+  var r=mulberry32(777), t0=0, last=0, run=true, acc=0;
+
+  function frame(now){
+    if(!run) return;
+    if(!t0) t0=now;
+    var dt=Math.min(0.06,(now-(last||now))/1000); last=now;
+    acc+=dt;
+    if(acc>=1/40){ draw((now-t0)/1000, acc); acc=0; }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden) run=false; else if(!run){run=true;last=0;requestAnimationFrame(frame);}
+  });
+  window.addEventListener("resize",function(){ clearTimeout(resize._t); resize._t=setTimeout(function(){ resize(); if(reduce) draw(9.3,0.016); },180); });
+
+  /* controls */
+  var ctrls=document.getElementById("controls");
+  function mkBtn(label,init,onClick){
+    var b=document.createElement("button"); b.type="button"; b.className="mini";
+    b.textContent=label; b.setAttribute("aria-pressed", init?"true":"false");
+    b.addEventListener("click",function(){ var v=b.getAttribute("aria-pressed")!=="true";
+      b.setAttribute("aria-pressed", v?"true":"false"); onClick(v); });
+    ctrls.appendChild(b); return b;
+  }
+  mkBtn("Uchar yulduzlar", true, function(v){ meteorOn=v; });
+  ctrls.appendChild((function(){var s=document.createElement("span");s.style.cssText="width:1px;height:22px;background:rgba(255,255,255,.12);margin:0 2px";return s;})());
+  var regen=document.createElement("button"); regen.type="button"; regen.className="mini";
+  regen.textContent="↻ Yangi osmon";
+  regen.addEventListener("click",function(){ resize(); if(reduce) draw(9.3,0.016); });
+  ctrls.appendChild(regen);
+
+  var esc=document.getElementById("escape");
+  esc.addEventListener("click",function(){ document.body.classList.toggle("hidden-ui"); });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="h"||e.key==="H"||e.key==="р"||e.key==="Р"){ document.body.classList.toggle("hidden-ui"); }
+    if(e.key==="Escape"){ document.body.classList.remove("hidden-ui"); }
+  });
+
+  resize();
+  if(reduce){ draw(9.3,0.016); }
+  else { requestAnimationFrame(frame); }
+
+  // debug hook (prototype only): force the next meteor immediately
+  window.__sky={ meteor:function(){ nextMeteor=0; }, spark:function(){ for(var i=0;i<field.length;i++) if(field[i].tier===2) field[i].spark=1; } };
+})();
+</script>
+</body>
+</html>

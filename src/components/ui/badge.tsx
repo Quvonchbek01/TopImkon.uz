@@ -4,8 +4,10 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Pills from DESIGN.md v2 sections 2.4, 2.5 and 6.5: 28px tall, caption size.
- * Colours come from themed tokens so light and dark mode both pass AA.
+ * Pills from DESIGN.md sections 2.4, 2.5 and 6.5: 28px tall, caption size.
+ * Colours come from themed tokens so light and dark mode both pass AA. Type
+ * tags use one hue per family (blue, indigo, violet, cyan, amber, rose, green,
+ * teal, berry); teal is also used for success/verified and berry for errors.
  */
 const badgeVariants = cva(
   'inline-flex items-center gap-1 rounded-full px-3 text-xs font-semibold whitespace-nowrap',
@@ -14,11 +16,14 @@ const badgeVariants = cva(
       variant: {
         neutral: 'bg-muted text-foreground',
         outline: 'border border-border bg-card text-muted-foreground',
-        orange: 'bg-tag-orange-bg text-tag-orange-fg',
+        blue: 'bg-tag-blue-bg text-tag-blue-fg',
+        indigo: 'bg-tag-indigo-bg text-tag-indigo-fg',
+        violet: 'bg-tag-violet-bg text-tag-violet-fg',
+        cyan: 'bg-tag-cyan-bg text-tag-cyan-fg',
+        amber: 'bg-tag-amber-bg text-tag-amber-fg',
+        rose: 'bg-tag-rose-bg text-tag-rose-fg',
+        green: 'bg-tag-green-bg text-tag-green-fg',
         teal: 'bg-tag-teal-bg text-tag-teal-fg',
-        sunflower: 'bg-tag-sunflower-bg text-tag-sunflower-fg',
-        plum: 'bg-tag-plum-bg text-tag-plum-fg',
-        espresso: 'bg-tag-espresso-bg text-tag-espresso-fg',
         berry: 'bg-tag-berry-bg text-tag-berry-fg',
         urgent: 'bg-deadline-urgent-bg text-deadline-urgent-fg',
         soon: 'bg-deadline-soon-bg text-deadline-soon-fg',

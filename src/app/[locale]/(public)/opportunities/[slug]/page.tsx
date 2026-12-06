@@ -150,7 +150,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
 
       <Link
         href="/explore"
-        className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-teal-700 hover:text-orange-700"
+        className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-brand-500 hover:text-brand-700"
       >
         {t('backToExplore')}
       </Link>
@@ -178,7 +178,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-peach-100 text-lg font-extrabold text-orange-700"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-lg font-extrabold text-brand-700"
           >
             {(detail.organization.name.trim().charAt(0) || '?').toUpperCase()}
           </span>
@@ -346,7 +346,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
           href={detail.source_url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-teal-700 underline underline-offset-4 hover:text-orange-700"
+          className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-brand-500 underline underline-offset-4 hover:text-brand-700"
         >
           <Link2 aria-hidden="true" className="size-4" />
           {t('sourceLink')}

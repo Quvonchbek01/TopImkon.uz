@@ -71,20 +71,26 @@ describe.each(['light', 'dark'] as const)('%s theme tokens', (theme) => {
 });
 
 describe('palette', () => {
-  it('uses the DESIGN.md v2 values that were darkened for AA', () => {
-    expect(TOKENS.light['--orange-500']).toBe('#ff8a33');
-    expect(TOKENS.light['--orange-600']).toBe('#b84e06');
-    expect(TOKENS.light['--orange-700']).toBe('#a34400');
-    expect(TOKENS.light['--berry-600']).toBe('#b81d3e');
+  it('keeps the AA-safe indigo values', () => {
+    expect(TOKENS.light['--brand-900']).toBe('#4338ca');
+    expect(TOKENS.light['--brand-500']).toBe('#6366f1');
+    expect(TOKENS.light['--berry-600']).toBe('#b01545');
   });
 
-  it('has no green-named brand token', () => {
-    const names = Object.keys({ ...TOKENS.light, ...TOKENS.dark });
-    expect(names.filter((name) => /green|emerald|lime/i.test(name))).toEqual([]);
+  it('uses the midnight dark (default) theme', () => {
+    expect(TOKENS.dark['--background']).toBe('#060810');
+    expect(TOKENS.dark['--primary']).toBe('#a5b4fc');
+    expect(TOKENS.dark['--ring']).toBe('#a5b4fc');
+    expect(TOKENS.dark['--destructive']).toBe('#ffa6b8');
+  });
+
+  it('includes the re-allowed green accent tag', () => {
+    expect(TOKENS.light['--tag-green-fg']).toBe('#166534');
+    expect(TOKENS.dark['--tag-green-fg']).toBe('#86efac');
   });
 
   it('keeps the theme-color meta values in sync', () => {
-    expect(TOKENS.light['--cream-25']).toBe(THEME_COLORS.light.toLowerCase());
+    expect(TOKENS.light['--page']).toBe(THEME_COLORS.light.toLowerCase());
     expect(TOKENS.dark['--background']).toBe(THEME_COLORS.dark.toLowerCase());
   });
 

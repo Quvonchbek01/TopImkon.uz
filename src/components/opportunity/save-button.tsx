@@ -81,7 +81,7 @@ export function SaveButton({
       <Link
         href={`/auth/login?next=${encodeURIComponent(nextPath)}`}
         onClick={(event) => event.stopPropagation()}
-        className="text-sm font-semibold text-teal-700 underline underline-offset-4"
+        className="text-sm font-semibold text-brand-500 underline underline-offset-4"
       >
         {t('loginToSave')}
       </Link>
@@ -107,8 +107,8 @@ export function SaveButton({
         title={label}
         disabled={pending}
         className={cn(
-          'size-9 shrink-0 text-muted-foreground hover:text-teal-700',
-          saved && 'text-teal-700',
+          'size-9 shrink-0 text-muted-foreground hover:text-brand-500',
+          saved && 'text-brand-500',
           className,
         )}
       >

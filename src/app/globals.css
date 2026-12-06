@@ -15,8 +15,18 @@
     min-height: 100dvh;
   }
 
+  /* Display type (animationdsgn.md §11.4): headings use Space Grotesk, body/UI
+     stays on Inter. Applied globally so component ports do not have to repeat it. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
   /* Visible focus everywhere (DESIGN.md 6.1 and 9). The 2px gap is painted with
-     the page colour so the ring stays visible on the orange hero band too. */
+     the page colour so the ring stays visible on the accent band too. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 2px;
@@ -36,4 +46,161 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* --- Liquid glass shell (DESIGN.md 5, animationdsgn.md 11.3) --------------
+   The cheap 90% version: blur + saturation, a 1px light rim and an inset top
+   highlight. No SVG displacement (too costly per frame). Used by the top bar
+   and the bottom tab bar only. */
+.glass {
+  background-color: color-mix(in oklab, var(--background) 74%, transparent);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-color: var(--glass-rim);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background-color: var(--background);
+  }
+}
+
+/* --- Motion (DESIGN.md 8): native-first, 0 KB libraries -------------------
+   Hero entrance: each direct child rises and fades in, staggered with
+   `--rise` so the eye reads the page in order. Applies on mount, no JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: rise-in 0.6s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+  }
+  .intro > *:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .intro > *:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .intro > *:nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .intro > *:nth-child(5) {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveals: held back until an element enters the viewport, driven by the
+   scroll timeline (no JS). Browsers without `animation-timeline` simply show the
+   element, so content is never hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 32%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page changes cross-fade (DESIGN.md 8). Guarded so reduced-motion users get
+   an instant swap; unsupported browsers ignore it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.21, 1);
+}
+
+/* --- Spotlight cards (animationdsgn.md 11.6) ------------------------------
+   A soft light follows the pointer across a card. Painted as a background
+   image (behind the text) so contrast never changes, and placed off-card by
+   default so an idle card shows no glow. Fine pointers only. */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight {
+    --mx: -200px;
+    --my: -200px;
+    background-image: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      color-mix(in oklab, var(--brand-500) 16%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
+  }
+}
+
+/* --- Themed backdrop layers (animationdsgn.md §11.2 / §15.b) -------------
+   Decorative layers drawn behind the page by <SkyBackground>. The component
+   renders two skies: a deep blue night for the dark theme (the default) and
+   gently falling snow for the light theme, so both feel alive. Content
+   wrappers sit above it (`relative z-10`). */
+
+/* Film grain reads as night air near the stars; on the pale snow it would only
+   look like dirt, so it is dark-theme only. */
+.sky-grain {
+  display: none;
+}
+
+[data-theme='dark'] .sky-grain {
+  display: block;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Night: a deep, almost-black fall-off at the edges (less blue flood). */
+.sky-vignette {
+  background: radial-gradient(130% 100% at 50% -6%, transparent 46%, rgba(2, 5, 14, 0.58) 100%);
+}
+
+/* Snow: a faint cool haze gathers at the bottom, like settled snow light. */
+[data-theme='light'] .sky-vignette {
+  background: radial-gradient(140% 110% at 50% 118%, rgba(196, 214, 250, 0.75) 0%, transparent 58%);
+}
+
+/* --- Chip tints (owner, 2026-12-06) ---------------------------------------
+   Filters and shortcuts need pale, clearly different colours instead of one
+   flat fill. Each chip sets `text-tag-*-fg`; the background and border are
+   derived from that hue, so light mode gets a soft pastel and dark mode a
+   luminous tint. */
+.chip-tone {
+  background-color: color-mix(in oklab, currentColor 13%, transparent);
+  border-color: color-mix(in oklab, currentColor 34%, transparent);
+}
+
+[data-theme='dark'] .chip-tone {
+  background-color: color-mix(in oklab, currentColor 17%, transparent);
+  border-color: color-mix(in oklab, currentColor 38%, transparent);
+}
+
+/* Cards catch a soft top light in the dark theme so they lift off the night
+   instead of reading as flat rectangles. Background image only, so text
+   contrast and existing shadows are untouched. */
+[data-theme='dark'] .bg-card,
+[data-theme='dark'] .bg-popover {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 46%);
 }

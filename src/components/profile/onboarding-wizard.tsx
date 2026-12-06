@@ -68,9 +68,9 @@ export function OnboardingWizard({
             {t('step', { current: step + 1, total: 3 })}
           </p>
         </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand-100">
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-50">
           <div
-            className="h-full rounded-full bg-apricot-400 transition-[width] duration-200"
+            className="h-full rounded-full bg-brand-500 transition-[width] duration-200"
             style={{ width: `${((step + 1) / 3) * 100}%` }}
           />
         </div>

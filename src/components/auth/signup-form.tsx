@@ -24,7 +24,7 @@ export function SignupForm({ locale }: { locale: string }) {
         >
           {t('checkEmail')}
         </p>
-        <Link href="/auth/login" className="text-sm font-semibold text-teal-700 hover:underline">
+        <Link href="/auth/login" className="text-sm font-semibold text-brand-500 hover:underline">
           {t('backToLogin')}
         </Link>
       </div>

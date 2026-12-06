@@ -2,9 +2,25 @@
 
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-06
 **Current stage:** Stage 12 — **live at `https://topimkon.uz`**, Supabase production linked and migrated. Left before launch: Brevo SMTP, Google OAuth, UptimeRobot, the content gate
+**Now, on top of Stage 12:** a full **design/brand rebuild** (owner: “avval dizayn, keyin kontent”). MVP features are unchanged; only the look and motion are being replaced. Palette is now **“Midnight & Aurora”** (owner: pick freely), documented in `DESIGN.md` + `animationdsgn.md` (research); prototypes in **`docs/proto/`**. The rebuild is applied **directly in `src/`** in small slices.
 **Release target:** MVP v1.0 (Stages 1-12)
+
+## Design rebuild (v3 — applied directly in `src/`, 2026-12-06)
+
+- **Palette = “Midnight & Aurora”** (owner: “o'zing rang tanlab qil”; the blue-only brief is retired). **Near-black night** background (`--page #060810`, `--line #33497E`) with cards/buttons a clear navy step above it (`--surface #1B2E60`, raised `#1F3568`), plus **violet, cyan, amber, rose and green** accents. Light theme is a dedicated **snow sky** (`--page #F6F7FB`). Dark stays the **default**. `DESIGN.md` §1, §11, §12 and `PROJECT_SPEC.md` §18 updated.
+- **Green is allowed again** (owner, 2026-12-06): the “no green anywhere” rule is removed from `AGENTS.md`, `DESIGN.md` and `tests/contrast.test.ts`. New `--green-600`/`--green-100` + `--tag-green-*` tokens; success still teal, errors berry.
+- **Colourful type tags + filters:** `type-color.ts` now maps the 14 types across 9 hues; `badge.tsx` gained `indigo/violet/cyan/amber/rose/green`; Explore quick chips are tinted by type and active chips get a `ring-current` ring; removable filter chips are tinted per group.
+- **Main background = star sky:** `docs/proto/stars.html` → `src/components/layout/sky-background.tsx` (three star tiers, real temperature colours, slow twinkle, drifting field, meteors; 0 KB libraries; paused when the tab is hidden; frozen under reduced-motion; hidden in the light theme). Owner verdict on the prototype: **“boladi”**.
+- **Signature “Unlock” moment** built in `docs/proto/unlock.html`; to be reworked simpler (owner: the magnifier is “ugly and large, auto-opens, animation sluggish”).
+- **Integration rule REVERSED (owner, 2026-12-05):** the rebuild now goes **directly into the real site** in small slices (palette → type → home → cards → pages → motion). `animationdsgn.md` §16 (“fan-made, no `src/` edits”) is **superseded**. Logged in `PROJECT_SPEC.md` §18.
+- **Done so far:** blue tokens in CSS + TS mirror (`brand-*`, `ink-*`, `line`, `page`; `sunflower`/`plum` removed), Inter/Space Grotesk/Instrument Serif, `DEFAULT_THEME='dark'`, star-sky component, hero restyled, **all old token names renamed across `src/`** (`orange-500` → `brand-900`, `peach-*` → `brand-*`, `espresso-900` → `ink-900`, `sand-*` → `brand-50`, `brown-500` → `ink-600`, …), links now use `brand-*` and `teal` is reserved for success/verified, type tags are **blue/neutral**, logo + `icon.svg` + the OG image recoloured. `typecheck`, `lint`, design tests and `build` all pass.
+- **Shell + motion foundation done:** the top bar and mobile tab bar now use a **liquid-glass** class (blur + saturation + light rim + inset highlight, no SVG), the hero has a staggered **entrance**, Home sections **reveal on scroll** via native `animation-timeline: view()`, and page changes cross-fade with `@view-transition` — all **0 KB libraries**, all frozen under reduced-motion. `typecheck`, `lint`, design tests and `build` pass.
+- **Bento Home + spotlight done:** "How it works" and the trust numbers are now a **bento grid** (first tile spans 2×2), and every step/trust tile uses a **spotlight card** that catches a soft light under the pointer (fine pointers only; painted as a background image so contrast never changes).
+- **Sky fixed (owner: “only dark navy, ugly”):** the star-sky backdrop was near-black `rgb(0,0,3)`, which made the whole site read as a flat dark blue. It now sits on the **brand navy `rgb(7,14,34)`** with a broad **blue airglow** high in the sky and a faint horizon glow, brighter/larger stars and a softer vignette. The dark theme now looks like a real blue night sky, not a black void.
+- **Next:** restyle the remaining pages (Explore, detail, admin, auth) in the same spirit and re-check at 360px in light + dark. Also still open: Google OAuth, Search Console, 3 listings.
+- **Uncommitted on purpose:** `animationdsgn.md`, `docs/proto/*`, and the `src/` design edits.
 
 ## Stage status
 

@@ -70,9 +70,9 @@ export default async function ProfilePage({
           <p className="text-sm font-bold text-foreground">{t('completeness')}</p>
           <p className="tabular-nums text-sm font-bold text-foreground">{completeness}%</p>
         </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand-100">
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-50">
           <div
-            className="h-full rounded-full bg-apricot-400"
+            className="h-full rounded-full bg-brand-500"
             style={{ width: `${completeness}%` }}
           />
         </div>

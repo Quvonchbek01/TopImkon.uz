@@ -1,0 +1,637 @@
+<!doctype html>
+<!--
+  TopImkon.uz — BACKGROUND LAB (prototype, not production)
+  ------------------------------------------------------------------
+  The aurora canvas read as "muddy". This file offers three cleaner, prettier
+  full-screen backgrounds, each shown on a live page so you can feel it:
+
+   A) "Yulduzlar va turkumlar" — deep night sky, twinkling stars, the real
+      constellations Katta Ayiq (Ursa Major / Big Dipper), Kichik Ayiq
+      (Ursa Minor / Little Dipper) and Cassiopeia drawn with join lines, plus
+      occasional shooting stars and a soft Milky Way band.
+
+   B) "Shabada va daraxtlar" — a dusk grove: layered hills, realistic
+      silhouette trees (recursive branching deciduous + tapered conifers)
+      swaying in a wind breeze, plus gust streaks, drifting leaves, a pale
+      moon and fireflies.
+
+   C) "Nafis shafaq" — a refined, crisp aurora *ribbon* high in the sky
+      (not a muddy full-screen wash): thin smooth curtains with a bright core
+      edge, stars behind.
+
+  All: one canvas, one rAF loop, ~0 KB libraries, devicePixelRatio capped,
+  paused when the tab is hidden, and frozen to one still frame under
+  prefers-reduced-motion.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>TopImkon — Fon laboratoriyasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Space+Grotesk:wght@400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --panel:rgba(255,255,255,.05); --line:rgba(255,255,255,.13);
+  --text:#f3f4ff; --muted:#a6aac6; --faint:#6e7191;
+  --iris:#7c6bff; --azure:#4d8dff; --aqua:#3be6cd; --rose:#ff6fb5;
+  --grad:linear-gradient(110deg,#7c6bff,#4d8dff 46%,#3be6cd);
+  --chrome:linear-gradient(100deg,#d9cfff,#9fd8ff 34%,#a9fff0 62%,#ffcfe9);
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#05060c;color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;line-height:1.04;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:8px}
+
+#sc{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lowscrim{position:fixed;inset:auto 0 0 0;height:38vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(5,6,12,.55));}
+
+.wrap{width:min(1150px,92vw);margin-inline:auto}
+
+/* top bar */
+.nav{position:relative;z-index:3;padding:16px 0}
+.nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:18px}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--grad);box-shadow:0 0 24px rgba(124,107,255,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.spacer{flex:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;
+  transition:transform .22s var(--ease),color .22s,background .22s,border-color .22s;font-family:Inter}
+.tab:hover{color:var(--text);transform:translateY(-2px)}
+.tab[aria-selected="true"]{color:#07070f;border-color:transparent;background:linear-gradient(110deg,#7c6bff,#4d8dff 50%,#3be6cd)}
+
+/* hero */
+.hero{position:relative;z-index:3;padding:clamp(30px,6vw,70px) 0 0;min-height:clamp(380px,62vh,600px)}
+h1.title{font-size:clamp(38px,8.2vw,78px);font-weight:600;letter-spacing:-.03em;margin:18px 0 0;max-width:14ch}
+h1.title em{font-style:normal;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--muted);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(59,230,205,.16);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(59,230,205,0)}}
+.lead{color:var(--muted);font-size:clamp(15px,2.2vw,17px);max-width:52ch;margin-top:18px;
+  text-shadow:0 1px 20px rgba(5,6,12,.8)}
+
+/* controls */
+.controls{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin-top:26px}
+.mini{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);cursor:pointer;font-size:13px;font-family:Inter;transition:color .2s,background .2s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mini:hover{color:var(--text);background:rgba(255,255,255,.09)}
+.mini[aria-pressed="true"]{color:#02110e;background:var(--aqua);border-color:transparent;font-weight:700}
+.caption{position:relative;z-index:3;color:var(--faint);font-size:13px;margin-top:18px;max-width:60ch}
+
+footer{position:relative;z-index:3;padding:40px 0 80px;color:var(--faint);font-size:13px;
+  border-top:1px solid var(--line);margin-top:60px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flag{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;font-size:12px;color:var(--muted);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(5,6,12,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<canvas id="sc" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="lowscrim" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>TopImkon</a>
+    <span class="spacer"></span>
+    <div class="tabs" role="tablist" aria-label="Fon variantlari" id="tabs"></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot" aria-hidden="true"></span> Fon laboratoriyasi — 3 variant</span>
+      <h1 class="title" id="heroTitle">Kelajagingiz <em>yulduzlar</em> ostida.</h1>
+      <p class="lead" id="heroLead">
+        Har bir variantni ko‘rib chiqing. Yuqoridagi tugmalar bilan fonni almashtirasiz —
+        keyin qaysinisini yoqtirganingizni aytasiz.
+      </p>
+      <div class="controls" id="controls"></div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TopImkon.uz — Fon laboratoriyasi (prototip)</span>
+    <span>Canvas · 0 KB kutubxona · reduced-motion-safe</span>
+  </div>
+</footer>
+
+<div class="flag">Konsept prototip — haqiqiy sayt emas</div>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── utils ── */
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function rgba(c,a){return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+  function lerp(a,b,t){return a+(b-a)*t;}
+
+  var cv=document.getElementById("sc"), ctx=cv.getContext("2d");
+  var W=0,H=0,DPR=1,seed=101;
+
+  /* ════════════════════════════════════════════════════════════
+     SCENE A — Stars + constellations (Katta Ayiq, Kichik Ayiq…)
+     ════════════════════════════════════════════════════════════ */
+  var CONSTELL = {
+    /* normalized coords inside 0..1 sky box (y from top) */
+    uma: { name:"Katta Ayiq", stars:[[.30,.22],[.38,.20],[.45,.24],[.52,.30],[.54,.40],[.62,.44],[.70,.42]],
+           links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]] },
+    umi: { name:"Kichik Ayiq", stars:[[.14,.55],[.18,.50],[.23,.50],[.28,.54],[.30,.62],[.26,.68],[.20,.66]],
+           links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]] },
+    cas: { name:"Kassiopeya", stars:[[.68,.14],[.74,.20],[.80,.12],[.86,.19],[.92,.13]],
+           links:[[0,1],[1,2],[2,3],[3,4]] }
+  };
+
+  function buildStars(seed){
+    var r=mulberry32(seed^0x51ed);
+    var field=[], i, n=Math.round(240*(W*H)/(1280*720));
+    n=Math.max(120,Math.min(520,n));
+    for(i=0;i<n;i++) field.push({x:r(),y:r()*0.86,r:0.3+r()*1.35,a:0.18+r()*0.72,ph:r()*6.283,sp:0.3+r()*1.4});
+    var cons=[];
+    ["uma","umi","cas"].forEach(function(k){
+      var c=CONSTELL[k], pts=c.stars.map(function(p){return {x:p[0],y:p[1]};}),
+          ss=c.stars.map(function(){return {tw:r()*6.283,sp:0.5+r()*1.2,b:0.7+r()*0.5};});
+      cons.push({name:c.name,links:c.links,pts:pts,ss:ss});
+    });
+    var milky=[]; for(i=0;i<60;i++) milky.push({x:r(),y:r(),rad:0.05+r()*0.14});
+    var shoot=[]; // handled at runtime
+    return {field:field,cons:cons,milky:milky,nextShoot:2+r()*4,r:r};
+  }
+
+  function drawStars(t, S, dt){
+    ctx.setTransform(1,0,0,1,0,0);
+    // sky
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#04040c"); g.addColorStop(.55,"#070a1a"); g.addColorStop(1,"#0b1024");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // milky way band
+    ctx.globalCompositeOperation="lighter";
+    for(var m=0;m<S.milky.length;m++){var mb=S.milky[m];
+      var mx=lerp(W*0.08,W*0.78,mb.y)+Math.sin(mb.y*6)*W*0.08, my=mb.y*H;
+      var rg=ctx.createRadialGradient(mx,my,0,mx,my,mb.rad*Math.max(W,H));
+      rg.addColorStop(0,"rgba(150,170,255,.05)"); rg.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    }
+    // stars
+    for(var i=0;i<S.field.length;i++){var s=S.field[i];
+      var tw=reduce?1:(0.45+0.55*(0.5+0.5*Math.sin(t*s.sp+s.ph)));
+      ctx.fillStyle="rgba(226,235,255,"+(s.a*tw).toFixed(3)+")";
+      ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,6.2832); ctx.fill();
+    }
+    // constellations
+    ctx.globalCompositeOperation="source-over";
+    S.cons.forEach(function(c){
+      ctx.strokeStyle="rgba(150,180,255,.28)"; ctx.lineWidth=1;
+      c.links.forEach(function(l){
+        ctx.beginPath(); ctx.moveTo(c.pts[l[0]].x*W,c.pts[l[0]].y*H);
+        ctx.lineTo(c.pts[l[1]].x*W,c.pts[l[1]].y*H); ctx.stroke();
+      });
+      c.pts.forEach(function(p,k){
+        var ss=c.ss[k], tw=reduce?1:(0.6+0.4*Math.sin(t*ss.sp+ss.tw));
+        var R=2.2+ss.b*0.6;
+        ctx.globalCompositeOperation="lighter";
+        var hg=ctx.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,R*6);
+        hg.addColorStop(0,"rgba(190,210,255,"+(0.22*tw).toFixed(3)+")"); hg.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(p.x*W,p.y*H,R*6,0,6.2832); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,"+(0.9*tw).toFixed(3)+")";
+        ctx.beginPath(); ctx.arc(p.x*W,p.y*H,R,0,6.2832); ctx.fill();
+        ctx.globalCompositeOperation="source-over";
+      });
+    });
+    // shooting stars (occasional)
+    S.shooters = S.shooters||[];
+    if(!reduce){
+      S.nextShoot -= dt;
+      if(S.nextShoot<=0){ S.nextShoot=2.5+S.r()*5;
+        var side=S.r()<0.5;
+        S.shooters.push({x:side?-0.05:1.05,y:S.r()*0.35, vx:(side?1:-1)*(0.9+S.r()*0.7), vy:0.35+S.r()*0.35,
+          life:0, ttl:1.1, len:0.14+S.r()*0.12});
+      }
+    }
+    for(var q=S.shooters.length-1;q>=0;q--){var sh=S.shooters[q];
+      sh.life+=dt; if(sh.life>sh.ttl){S.shooters.splice(q,1);continue;}
+      var p=sh.life/sh.ttl; var al=Math.sin(p*Math.PI);
+      var x1=sh.x*W, y1=sh.y*H, x2=(sh.x-sh.vx*sh.len*(1-p*0.3))*W, y2=(sh.y-sh.vy*sh.len)*H;
+      ctx.globalCompositeOperation="lighter";
+      var sg=ctx.createLinearGradient(x2,y2,x1,y1);
+      sg.addColorStop(0,"rgba(255,255,255,0)"); sg.addColorStop(1,"rgba(255,255,255,"+(0.9*al).toFixed(3)+")");
+      ctx.strokeStyle=sg; ctx.lineWidth=2; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x1,y1); ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,"+(0.95*al).toFixed(3)+")";
+      ctx.beginPath(); ctx.arc(x1,y1,1.8,0,6.2832); ctx.fill();
+      ctx.globalCompositeOperation="source-over";
+      sh.x+=sh.vx*dt*0.9; sh.y+=sh.vy*dt*0.9;
+    }
+    ctx.globalCompositeOperation="source-over";
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     SCENE B — Wind breeze + realistic swaying trees (dusk grove)
+     Trees are built by real recursive branching, once, then drawn
+     every frame with a whole-tree cantilever sway (displacement is a
+     function of height only, so limbs never break apart).
+     ════════════════════════════════════════════════════════════ */
+
+  // Recursive branch growth. Local space: base at (0,0), +y is UP,
+  // angle measured from vertical (0 = straight up).
+  function growBranch(x, y, ang, len, wid, depth, rng, segs, leafs){
+    var x2 = x + Math.sin(ang) * len;
+    var y2 = y + Math.cos(ang) * len;
+    segs.push({ x1:x, y1:y, x2:x2, y2:y2, w:wid });
+    if (depth <= 0){ leafs.push({ x:x2, y:y2, r:Math.max(len * 2.0, wid * 7) }); return; }
+    if (depth === 1) leafs.push({ x:x2, y:y2, r:Math.max(len * 1.3, wid * 5) });
+    var n = 2 + (rng() < 0.3 ? 1 : 0);
+    var spread = 0.46 + rng() * 0.30;
+    var lenR = 0.70 + rng() * 0.08, widR = 0.66;
+    for (var i = 0; i < n; i++){
+      var f = (n === 1) ? 0 : (i / (n - 1)) * 2 - 1;
+      growBranch(x2, y2, ang + f * spread + (rng() - 0.5) * 0.24,
+        len * lenR, wid * widR, depth - 1, rng, segs, leafs);
+    }
+  }
+
+  // A conifer: tapered trunk plus layered drooping whorls.
+  function buildFir(rng){
+    var segs = [], leafs = [];
+    var levels = 7, px = 0, py = 0, pts = [{ x:0, y:0 }], i, k, s;
+    for (i = 1; i <= levels; i++){
+      var u = i / levels, nx = (rng() - 0.5) * 0.05 * u * u, ny = u;
+      segs.push({ x1:px, y1:py, x2:nx, y2:ny, w:0.05 * (1 - u * 0.8) + 0.005 });
+      pts.push({ x:nx, y:ny }); px = nx; py = ny;
+    }
+    for (i = 1; i <= levels; i++){
+      var p = pts[i], uu = i / levels;
+      var count = (uu > 0.85) ? 2 : (rng() < 0.5 ? 2 : 3);
+      var dirs = count === 2 ? [-1, 1] : [-1, 0, 1];
+      for (k = 0; k < count; k++){
+        var dir = dirs[k], scale = dir === 0 ? 0.55 : 1;
+        var len = (0.34 * (1 - uu) + 0.06) * (0.75 + rng() * 0.5) * scale;
+        var ex = p.x + dir * len;
+        var ey = p.y + (uu - 0.62) * len * 0.5;   // lower whorls droop down
+        segs.push({ x1:p.x, y1:p.y, x2:ex, y2:ey, w:0.016 * (1 - uu) + 0.004 });
+        for (s = 1; s <= 3; s++){
+          var tt = s / 3;
+          leafs.push({ x:p.x + (ex - p.x) * tt, y:p.y + (ey - p.y) * tt, r:0.03 * (1 - uu * 0.65) + 0.008 });
+        }
+      }
+    }
+    leafs.push({ x:pts[levels].x, y:pts[levels].y, r:0.022 });
+    return { segs:segs, leafs:leafs };
+  }
+
+  function buildOneTree(seed, kind){
+    var rng = mulberry32(seed), t;
+    if (kind === "fir"){ t = buildFir(rng); }
+    else {
+      var segs = [], leafs = [];
+      growBranch(-1, 0, (rng() - 0.5) * 0.05, 0.36, 0.030, 5, rng, segs, leafs);
+      t = { segs:segs, leafs:leafs };
+    }
+    var maxY = 0.0001, i;
+    for (i = 0; i < t.segs.length; i++) maxY = Math.max(maxY, t.segs[i].y1, t.segs[i].y2);
+    var sc = 1 / maxY;
+    for (i = 0; i < t.segs.length; i++){ t.segs[i].x1*=sc; t.segs[i].y1*=sc; t.segs[i].x2*=sc; t.segs[i].y2*=sc; t.segs[i].w*=sc; }
+    for (i = 0; i < t.leafs.length; i++){ t.leafs[i].x*=sc; t.leafs[i].y*=sc; t.leafs[i].r*=sc; }
+    return t;
+  }
+
+  function buildTrees(seed){
+    var r = mulberry32(seed ^ 0x77aa);
+    var hills = [], i, h;
+    for (h = 0; h < 3; h++){
+      hills.push({ base:0.68 + h * 0.10, amp:0.015 + r() * 0.025, wl:1.1 + r() * 1.6, ph:r() * 6.28,
+        col:[9 + (h * 7 | 0), 12 + (h * 8 | 0), 28 + (h * 15 | 0)] });
+    }
+    var trees = [];
+    var n = 6 + Math.round(r() * 3);
+    for (i = 0; i < n; i++){
+      var depth = i % 3;
+      var kind = r() < 0.5 ? "fir" : "round";
+      trees.push({
+        x: 0.05 + 0.90 * (i + 0.4 + r() * 0.5) / n,
+        base: 0.635 + depth * 0.105 + (r() - 0.5) * 0.015,
+        h: (0.30 + r() * 0.10) + depth * 0.055,
+        ar: 0.75 + r() * 0.35,
+        lean: (r() - 0.5) * 0.06,
+        sway: 0.5 + r() * 0.8,
+        ph: r() * 6.28,
+        depth: depth, kind: kind,
+        tree: buildOneTree(((seed ^ 0x9e37) + i * 7919) | 0, kind),
+        col: depth === 0 ? "#182238" : depth === 1 ? "#0f1729" : "#080d1a",
+        rim: depth === 0 ? 0 : (depth === 1 ? 0.07 : 0.11)
+      });
+    }
+    trees.sort(function(a, b){ return a.depth - b.depth; });
+    var grass = [];
+    for (i = 0; i < 130; i++) grass.push({ x:r(), y:0.84 + r() * 0.16, h:0.006 + r() * 0.02, ph:r() * 6.28, s:0.6 + r() * 1.2, l:r() < 0.5 ? -0.012 : 0.012 });
+    var leaves = [], fl = [];
+    for (i = 0; i < 20; i++) leaves.push({ x:r(), y:r(), vy:0.015 + r() * 0.035, vx:0.01 + r() * 0.03, ph:r() * 6.28, sz:1.6 + r() * 2.4, rot:r() * 6.28 });
+    for (i = 0; i < 14; i++) fl.push({ x:r(), y:0.6 + r() * 0.34, ph:r() * 6.28, sp:0.6 + r() * 1.6 });
+    var gusts = []; for (i = 0; i < 3; i++) gusts.push({ y:0.6 + r() * 0.3, ph:r() * 6.28, sp:0.25 + r() * 0.3 });
+    var mist = []; for (i = 0; i < 3; i++) mist.push({ y:0.63 + i * 0.10, a:0.04 + r() * 0.05 });
+    return { hills:hills, trees:trees, grass:grass, leaves:leaves, fl:fl, gusts:gusts, mist:mist, r:r };
+  }
+
+  function drawTrees(t, S, dt){
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#080b1c"); g.addColorStop(.42, "#111331");
+    g.addColorStop(.62, "#271b3a"); g.addColorStop(.78, "#4c2b46"); g.addColorStop(1, "#150e20");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // warm afterglow + pale moon
+    ctx.globalCompositeOperation = "lighter";
+    var ag = ctx.createRadialGradient(W * 0.76, H * 0.70, 0, W * 0.76, H * 0.70, Math.max(W, H) * 0.52);
+    ag.addColorStop(0, "rgba(255,150,120,.22)"); ag.addColorStop(.5, "rgba(180,110,190,.09)"); ag.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = ag; ctx.fillRect(0, 0, W, H);
+    var mx = W * 0.17, my = H * 0.19, mr = Math.min(W, H) * 0.045;
+    var mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 5);
+    mg.addColorStop(0, "rgba(238,242,255,.5)"); mg.addColorStop(.2, "rgba(210,220,255,.26)"); mg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 5, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = "rgba(246,248,255,.94)"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = "rgba(8,11,28,.20)"; ctx.beginPath(); ctx.arc(mx - mr * .3, my - mr * .28, mr * .85, 0, 6.2832); ctx.fill();
+    for (var i = 0; i < 44; i++){ var sx = ((i * 97) % 1000) / 1000, sy = (i % 7) / 30;
+      ctx.fillStyle = "rgba(220,230,255," + (0.07 + 0.18 * ((i * 37 % 100) / 100)).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(sx * W, sy * H, 0.7, 0, 6.2832); ctx.fill(); }
+    ctx.globalCompositeOperation = "source-over";
+
+    // hills
+    S.hills.forEach(function(hh){
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (var xx = 0; xx <= W; xx += 10) ctx.lineTo(xx, hh.base * H + Math.sin(xx / W * hh.wl * 6.28 + hh.ph) * hh.amp * H);
+      ctx.lineTo(W, H); ctx.closePath();
+      ctx.fillStyle = "rgb(" + hh.col[0] + "," + hh.col[1] + "," + hh.col[2] + ")"; ctx.fill();
+    });
+
+    // gust streaks
+    ctx.globalCompositeOperation = "lighter";
+    S.gusts.forEach(function(gu){
+      var xx = ((t * gu.sp * 0.12 + gu.ph / 6.28) % 1.4 - 0.2);
+      ctx.strokeStyle = "rgba(200,220,255,.05)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xx * W, gu.y * H);
+      ctx.bezierCurveTo((xx + .08) * W, (gu.y - .02) * H, (xx + .16) * W, (gu.y + .02) * H, (xx + .26) * W, gu.y * H);
+      ctx.stroke();
+    });
+    ctx.globalCompositeOperation = "source-over";
+
+    // trees
+    ctx.lineCap = "round";
+    S.trees.forEach(function(tr){
+      var baseY = tr.base * H, hgt = tr.h * H, wid = tr.h * tr.ar * W;
+      var bend = reduce ? 0 : (tr.lean * hgt + Math.sin(t * tr.sway + tr.ph) * hgt * 0.055);
+      function dispX(u){ u = Math.max(0, u);
+        return bend * u * u + (reduce ? 0 : Math.sin(t * tr.sway * 1.7 + tr.ph + u * 2.2) * u * u * 0.02 * hgt); }
+      var SEG = tr.tree.segs, LEA = tr.tree.leafs, k, s2, lf;
+      ctx.fillStyle = tr.col;
+      for (k = 0; k < LEA.length; k++){
+        lf = LEA[k];
+        ctx.beginPath();
+        ctx.ellipse(tr.x * W + lf.x * wid + dispX(lf.y), baseY - lf.y * hgt, lf.r * hgt * 1.05, lf.r * hgt * 0.92, 0, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.strokeStyle = tr.col;
+      for (k = 0; k < SEG.length; k++){
+        s2 = SEG[k];
+        ctx.lineWidth = Math.max(0.6, s2.w * hgt);
+        ctx.beginPath();
+        ctx.moveTo(tr.x * W + s2.x1 * wid + dispX(s2.y1), baseY - s2.y1 * hgt);
+        ctx.lineTo(tr.x * W + s2.x2 * wid + dispX(s2.y2), baseY - s2.y2 * hgt);
+        ctx.stroke();
+      }
+      if (tr.rim > 0){
+        ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = "rgba(255,182,150," + tr.rim + ")"; ctx.lineWidth = 1;
+        for (k = 0; k < LEA.length; k++){
+          lf = LEA[k];
+          if (lf.x < 0.02) continue;
+          ctx.beginPath();
+          ctx.arc(tr.x * W + lf.x * wid + dispX(lf.y), baseY - lf.y * hgt, lf.r * hgt * 1.05, -1.5, 0.2);
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+    });
+
+    // grass tufts
+    ctx.strokeStyle = "rgba(22,30,52,.9)"; ctx.lineWidth = 1.2;
+    S.grass.forEach(function(gr){
+      var sw = reduce ? 0 : Math.sin(t * gr.s + gr.ph) * 0.006;
+      var gx = gr.x * W, gy = gr.y * H;
+      ctx.beginPath(); ctx.moveTo(gx, gy);
+      ctx.quadraticCurveTo(gx + sw * W, gy - gr.h * H * 0.6, gx + sw * W + gr.l * W, gy - gr.h * H);
+      ctx.stroke();
+    });
+
+    // mist between layers
+    ctx.globalCompositeOperation = "lighter";
+    S.mist.forEach(function(m){
+      var mg2 = ctx.createLinearGradient(0, m.y * H - 30, 0, m.y * H + 40);
+      mg2.addColorStop(0, "rgba(150,160,210,0)"); mg2.addColorStop(.5, "rgba(150,160,210," + m.a + ")"); mg2.addColorStop(1, "rgba(150,160,210,0)");
+      ctx.fillStyle = mg2; ctx.fillRect(0, m.y * H - 30, W, 70);
+    });
+
+    // drifting leaves + fireflies
+    if (!reduce){
+      S.leaves.forEach(function(lf2){
+        lf2.x += lf2.vx * dt * 0.16; lf2.y += lf2.vy * dt * 0.5; lf2.rot += dt * 2.2;
+        if (lf2.y > 1.02 || lf2.x > 1.05){ lf2.x = -0.03; lf2.y = -0.02; }
+        var wob = Math.sin(t * 1.4 + lf2.ph) * 0.006;
+        ctx.fillStyle = "rgba(200,160,120,.28)";
+        ctx.beginPath(); ctx.ellipse(lf2.x * W + wob * W, lf2.y * H, lf2.sz, lf2.sz * 0.5, lf2.rot, 0, 6.2832); ctx.fill();
+      });
+      S.fl.forEach(function(f){
+        var a = 0.4 + 0.6 * Math.sin(t * f.sp + f.ph);
+        ctx.fillStyle = "rgba(200,255,180," + (0.16 + 0.3 * a).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(f.x * W + Math.sin(t * 0.5 + f.ph) * 10, f.y * H + Math.cos(t * 0.4 + f.ph) * 8, 1.5, 0, 6.2832); ctx.fill();
+      });
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     SCENE C — Refined aurora ribbon (crisp, not muddy)
+     ════════════════════════════════════════════════════════════ */
+  function buildRibbon(seed){
+    var r=mulberry32(seed^0x3c1f);
+    var band={y:0.24+ (r()-0.5)*0.06, amp:0.05+r()*0.03, wl:0.9+r()*0.8, ph:r()*6.28, th:0.10+r()*0.05};
+    var bands=[band];
+    bands.push({y:0.16+r()*0.06, amp:0.04+r()*0.03, wl:1.2+r(), ph:r()*6.28, th:0.06+r()*0.03});
+    var stars=[]; for(var i=0;i<160;i++) stars.push({x:r(),y:r()*0.8,r:0.3+r()*1,a:0.2+r()*0.6,ph:r()*6.28,sp:0.4+r()*1.3});
+    var folds=[]; for(i=0;i<26;i++) folds.push({x:r(),ph:r()*6.28,sp:0.6+r()*1.4});
+    return {bands:bands,stars:stars,folds:folds,r:r};
+  }
+
+  function drawRibbon(t, S, dt){
+    ctx.setTransform(1,0,0,1,0,0);
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#04060f"); g.addColorStop(.5,"#070b18"); g.addColorStop(1,"#0a0f22");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // stars behind
+    ctx.globalCompositeOperation="lighter";
+    for(var i=0;i<S.stars.length;i++){var s=S.stars[i];
+      var tw=reduce?1:(0.4+0.6*(0.5+0.5*Math.sin(t*s.sp+s.ph)));
+      ctx.fillStyle="rgba(225,235,255,"+(s.a*tw).toFixed(3)+")";
+      ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,6.2832); ctx.fill();
+    }
+    // ribbons: draw as vertical gradient columns with a bright core edge
+    S.bands.forEach(function(b,bi){
+      var cx=W*0.5, thick=b.th*H;
+      var layers=bi===0?3:2;
+      for(var L=layers-1;L>=0;L--){
+        var spread=1+L*0.9;
+        var body=ctx.createLinearGradient(0,b.y*H-thick*spread,0,b.y*H+thick*spread);
+        var c1=bi===0?[120,230,205]:[150,160,255];
+        var c2=bi===0?[140,120,255]:[90,140,255];
+        body.addColorStop(0.0,rgba(c2,0));
+        body.addColorStop(0.35,rgba(c2,0.10/(L+1)));
+        body.addColorStop(0.5,rgba(c1,0.30/(L+1)));
+        body.addColorStop(0.68,rgba(c1,0.42/(L+1)));
+        body.addColorStop(1.0,rgba(c1,0));
+        ctx.fillStyle=body;
+        // wavy path
+        ctx.beginPath();
+        var steps=40;
+        for(var k=0;k<=steps;k++){
+          var u=k/steps, x=u*W*1.1-W*0.05;
+          var wave=Math.sin(u*b.wl*6.28 + t*0.25 + b.ph)*b.amp*H;
+          var wave2=Math.sin(u*b.wl*6.28*2.3 - t*0.18 + b.ph)*b.amp*H*0.4;
+          var y=b.y*H+wave+wave2 - L*thick*0.5;
+          if(k===0) ctx.moveTo(x, y-thick*spread); else ctx.lineTo(x, y-thick*spread);
+        }
+        for(k=steps;k>=0;k--){
+          var u2=k/steps, x2=u2*W*1.1-W*0.05;
+          var wv=Math.sin(u2*b.wl*6.28 + t*0.25 + b.ph)*b.amp*H;
+          var wv2=Math.sin(u2*b.wl*6.28*2.3 - t*0.18 + b.ph)*b.amp*H*0.4;
+          ctx.lineTo(x2, b.y*H+wv+wv2 - L*thick*0.5 + thick*spread*0.7);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+      // bright core edge
+      ctx.strokeStyle=bi===0?"rgba(160,255,230,.55)":"rgba(180,200,255,.3)";
+      ctx.lineWidth=bi===0?2:1.2;
+      ctx.beginPath();
+      var coreSteps=60;
+      for(var k2=0;k2<=coreSteps;k2++){var u3=k2/coreSteps, x3=u3*W*1.1-W*0.05;
+        var y3=b.y*H + Math.sin(u3*b.wl*6.28 + t*0.25 + b.ph)*b.amp*H*1.15
+          + Math.sin(u3*b.wl*6.28*2.3 - t*0.18 + b.ph)*b.amp*H*0.4;
+        if(k2===0) ctx.moveTo(x3,y3); else ctx.lineTo(x3,y3);}
+      ctx.stroke();
+    });
+    // vertical striations folds
+    ctx.globalCompositeOperation="lighter";
+    S.folds.forEach(function(f){
+      var x=f.x*W, sh=Math.sin(t*f.sp+f.ph);
+      var lg=ctx.createLinearGradient(0,S.bands[0].y*H-S.bands[0].th*H*1.5,0,S.bands[0].y*H+S.bands[0].th*H);
+      lg.addColorStop(0,"rgba(160,255,230,0)");
+      lg.addColorStop(0.5,"rgba(160,255,230,"+(0.06+0.06*sh).toFixed(3)+")");
+      lg.addColorStop(1,"rgba(160,255,230,0)");
+      ctx.fillStyle=lg; ctx.fillRect(x-1, S.bands[0].y*H-S.bands[0].th*H*1.5, 2, S.bands[0].th*H*2.5);
+    });
+    ctx.globalCompositeOperation="source-over";
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     MAIN — scene switching, controls, loop
+     ════════════════════════════════════════════════════════════ */
+  var SCENES={
+    stars:{ title:"Kelajagingiz <em>yulduzlar</em> ostida.",
+            lead:"Tunda turkumlar bilan yo‘l topasiz — Katta Ayiq, Kichik Ayiq, Kassiopeya. Ora-orada uchar yulduz.",
+            cap:"Yulduzli osmon · turkumlar · uchar yulduzlar · Somon yo‘li",
+            build:buildStars, draw:drawStars },
+    trees:{ title:"Imkoniyat — <em>shabada</em> kabi keladi.",
+            lead:"Tong çog‘ida daraxtlar şabadada tebranadi; yaproqlar uchadi, şirak otlar miltillaydi.",
+            cap:"Şabada · tebranayotgan daraxtlar · uchayotgan yaproqlar · şirak otlar",
+            build:buildTrees, draw:drawTrees },
+    ribbon:{ title:"Şafaq — nozik va <em>tınıq</em>.",
+            lead:"Butun ekranni yuvadigan loyqa şafaq emas: tepada nozik, tınıq şafaq lentasi, orqasida yulduzlar.",
+            cap:"Nafis şafaq lentasi · nozik qirra · yulduzlar orqada",
+            build:buildRibbon, draw:drawRibbon }
+  };
+
+  var cur="stars", state=null, started=false;
+  var t0=0, last=0, run=true, acc=0;
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    W=Math.round(window.innerWidth*DPR); H=Math.round(window.innerHeight*DPR);
+    var maxPx=3.6e6; if(W*H>maxPx){var k=Math.sqrt(maxPx/(W*H)); W=Math.round(W*k); H=Math.round(H*k);}
+    cv.width=W; cv.height=H;
+    state=SCENES[cur].build(seed);
+  }
+  window.addEventListener("resize", function(){ clearTimeout(resize._t); resize._t=setTimeout(resize,180); });
+
+  function frame(now){
+    if(!run) return;
+    if(!t0) t0=now;
+    var dt=Math.min(0.05,(now-(last||now))/1000); last=now;
+    acc+=dt;
+    if(acc>=1/40){ SCENES[cur].draw((now-t0)/1000, state, dt); acc=0; }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden) run=false; else if(!run){run=true;last=0;requestAnimationFrame(frame);}
+  });
+
+  function applyScene(id){
+    cur=id; var S=SCENES[id];
+    document.getElementById("heroTitle").innerHTML=S.title;
+    document.getElementById("heroLead").textContent=S.lead;
+    document.getElementById("caption").textContent=S.cap;
+    [].forEach.call(document.getElementById("tabs").children,function(b){
+      b.setAttribute("aria-selected", b.dataset.id===id?"true":"false"); });
+    resize();
+    if(reduce || !started){ reduce? SCENES[cur].draw(9.3,state,0.016) : null; }
+  }
+
+  // tabs
+  var tabs=document.getElementById("tabs");
+  [["stars","Yulduzlar va turkumlar"],["trees","Şabada va daraxtlar"],["ribbon","Nafis şafaq"]].forEach(function(t){
+    var b=document.createElement("button"); b.type="button"; b.className="tab";
+    b.dataset.id=t[0]; b.textContent=t[1]; b.setAttribute("role","tab");
+    b.addEventListener("click",function(){applyScene(t[0]);});
+    tabs.appendChild(b);
+  });
+
+  // controls
+  var controls=document.getElementById("controls");
+  var regen=document.createElement("button"); regen.type="button"; regen.className="mini";
+  regen.textContent="↻ Yangi osmon";
+  regen.addEventListener("click",function(){ seed=(Math.random()*1e9|0); state=SCENES[cur].build(seed); if(reduce)SCENES[cur].draw(9.3,state,0.016); });
+  controls.appendChild(regen);
+
+  resize();
+  applyScene("stars");
+  if(reduce){ SCENES[cur].draw(9.3,state,0.016); }
+  else { started=true; requestAnimationFrame(frame); }
+
+})();
+</script>
+</body>
+</html>

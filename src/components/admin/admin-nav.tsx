@@ -16,7 +16,7 @@ const LINKS = [
 ] as const;
 
 /**
- * Admin tabs (DESIGN.md 6.6: underline tabs with a 3px orange indicator).
+ * Admin tabs (DESIGN.md v3 6.6: underline tabs with a 3px blue indicator).
  * The active tab matches on a segment boundary so `/admin` does not also light
  * up for `/admin/listings`.
  */
@@ -38,7 +38,7 @@ export function AdminNav() {
                 className={cn(
                   'inline-flex h-11 items-center border-b-[3px] px-3 text-sm font-semibold transition-colors',
                   active
-                    ? 'border-orange-500 text-foreground'
+                    ? 'border-brand-500 text-foreground'
                     : 'border-transparent text-muted-foreground hover:text-foreground',
                 )}
               >

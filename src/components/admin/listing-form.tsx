@@ -429,7 +429,7 @@ export function ListingForm({
               className={cn(
                 'h-11 border-b-[3px] px-4 text-sm font-semibold uppercase',
                 tab === code
-                  ? 'border-orange-500 text-foreground'
+                  ? 'border-brand-500 text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground',
               )}
             >
@@ -527,7 +527,7 @@ export function ListingForm({
               {hints.length > 0 ? (
                 <div
                   role="status"
-                  className="rounded-md bg-sunflower-100 p-3 text-sm text-sunflower-800"
+                  className="rounded-md bg-brand-50 p-3 text-sm text-brand-700"
                 >
                   <p className="font-semibold">{t('alphabetHintTitle')}</p>
                   <p className="mt-1">{t('alphabetHintBody')}</p>

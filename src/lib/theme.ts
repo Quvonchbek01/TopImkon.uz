@@ -11,17 +11,17 @@ export const THEMES = ['light', 'dark', 'system'] as const;
 export type ThemePreference = (typeof THEMES)[number];
 export type ResolvedTheme = 'light' | 'dark';
 
-export const DEFAULT_THEME: ThemePreference = 'system';
+export const DEFAULT_THEME: ThemePreference = 'dark';
 
 /** localStorage key, also used by the pre-paint script in `theme-script.ts`. */
 export const THEME_STORAGE_KEY = 'topimkon-theme';
 
 /**
  * Browser UI colours for the `theme-color` meta tag. They mirror `tokens.css`
- * (--cream-25 and the dark --background) because a meta tag cannot read a CSS
- * variable. `tests/contrast.test.ts` keeps them in sync.
+ * (light `--page` and dark `--background`) because a meta tag cannot read a
+ * CSS variable. `tests/contrast.test.ts` keeps them in sync.
  */
-export const THEME_COLORS = { light: '#FFFAF4', dark: '#1A100A' } as const;
+export const THEME_COLORS = { light: '#F6F7FB', dark: '#060810' } as const;
 
 export function isThemePreference(value: unknown): value is ThemePreference {
   return typeof value === 'string' && (THEMES as readonly string[]).includes(value);

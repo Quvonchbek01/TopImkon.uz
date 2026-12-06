@@ -40,7 +40,7 @@ export function SavedToolbar({
               aria-current={active ? 'true' : undefined}
               className={
                 active
-                  ? 'rounded-full bg-teal-100 px-3 py-1.5 text-sm font-semibold text-teal-700'
+                  ? 'rounded-full bg-tag-blue-bg px-3 py-1.5 text-sm font-semibold text-tag-blue-fg'
                   : 'rounded-full px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-accent'
               }
             >

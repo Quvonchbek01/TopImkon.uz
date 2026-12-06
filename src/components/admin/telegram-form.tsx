@@ -82,7 +82,7 @@ export function TelegramForm({ candidates }: { candidates: Candidate[] }) {
               return (
                 <li key={candidate.id}>
                   <label
-                    className={`flex min-h-11 cursor-pointer items-start gap-3 p-3 text-sm ${disabled ? 'opacity-50' : 'hover:bg-peach-50'}`}
+                    className={`flex min-h-11 cursor-pointer items-start gap-3 p-3 text-sm ${disabled ? 'opacity-50' : 'hover:bg-brand-50'}`}
                   >
                     <input
                       type="checkbox"

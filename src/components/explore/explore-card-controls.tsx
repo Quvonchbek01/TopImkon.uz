@@ -153,7 +153,7 @@ export function ExploreCardControls({ hit }: { hit: SearchHit }) {
           variant="ghost"
           size="sm"
           onClick={toggle}
-          className="text-xs font-semibold text-teal-700 underline underline-offset-2"
+          className="text-xs font-semibold text-brand-500 underline underline-offset-2"
         >
           {t('saved.loginToSave')}
         </Button>
@@ -168,8 +168,8 @@ export function ExploreCardControls({ hit }: { hit: SearchHit }) {
           title={saved ? t('saved.savedLabel') : t('saved.saveLabel')}
           disabled={pending}
           className={cn(
-            'size-9 shrink-0 text-muted-foreground hover:text-teal-700',
-            saved && 'text-teal-700',
+            'size-9 shrink-0 text-muted-foreground hover:text-brand-500',
+            saved && 'text-brand-500',
           )}
         >
           {saved ? (
@@ -187,7 +187,7 @@ export function ExploreCardControls({ hit }: { hit: SearchHit }) {
             eligibility === 'eligible'
               ? 'bg-tag-teal-bg text-tag-teal-fg'
               : eligibility === 'likely'
-                ? 'bg-tag-sunflower-bg text-tag-sunflower-fg'
+                ? 'bg-tag-blue-bg text-tag-blue-fg'
                 : 'bg-tag-berry-bg text-tag-berry-fg',
           )}
         >

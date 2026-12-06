@@ -77,7 +77,7 @@ export function AccountMenu({ locale, user }: { locale: string; user: AccountUse
             className="size-9 rounded-full object-cover"
           />
         ) : (
-          <span className="flex size-9 items-center justify-center rounded-full bg-peach-100 text-sm font-extrabold text-tag-orange-fg">
+          <span className="flex size-9 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-700">
             {initial || <User aria-hidden="true" className="size-5" strokeWidth={1.75} />}
           </span>
         )}

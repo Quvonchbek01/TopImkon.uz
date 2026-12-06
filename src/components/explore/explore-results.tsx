@@ -46,7 +46,7 @@ export function ExploreResults({
   if (hasLoaded && rows.length === 0) {
     return (
       <div className="rounded-lg border border-border bg-card p-8 text-center">
-        <div aria-hidden="true" className="mx-auto size-12 rounded-full bg-peach-100" />
+        <div aria-hidden="true" className="mx-auto size-12 rounded-full bg-brand-100" />
         <h2 className="mt-4 text-lg font-bold text-foreground">{t('pages.explore.emptyTitle')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t('pages.explore.emptyBody')}</p>
       </div>

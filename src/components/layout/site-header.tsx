@@ -13,7 +13,7 @@ import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
 
 /**
- * Sticky top bar (DESIGN.md v2 section 5).
+ * Sticky top bar (DESIGN.md v3 section 5: semi-transparent glass over the page).
  * Mobile: logo, search icon, language, avatar.
  * Desktop: logo, nav links, centred search field, language, theme, avatar menu.
  */
@@ -35,7 +35,7 @@ export async function SiteHeader() {
   const account = user ? { email: user.email ?? null, name, avatarUrl } : null;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header className="glass sticky top-0 z-40 w-full border-b">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center gap-2 px-4 sm:px-6 lg:px-8">
         <Logo />
         <DesktopNav className="ml-2 hidden lg:block" />

@@ -45,7 +45,7 @@ export async function DeadlineDisplay({
   );
 
   if (info.kind === 'rolling') {
-    return <p className="text-xl font-extrabold text-brown-500">{t('rolling')}</p>;
+    return <p className="text-xl font-extrabold text-ink-600">{t('rolling')}</p>;
   }
 
   if (info.kind === 'yearly') {
@@ -56,14 +56,14 @@ export async function DeadlineDisplay({
       : null;
 
     return (
-      <p className="text-xl font-extrabold text-brown-500">
+      <p className="text-xl font-extrabold text-ink-600">
         {month ? t('yearly', { month }) : t('yearlyUnknown')}
       </p>
     );
   }
 
   if (info.kind === 'none') {
-    return <p className="text-xl font-extrabold text-brown-500">{t('noDeadline')}</p>;
+    return <p className="text-xl font-extrabold text-ink-600">{t('noDeadline')}</p>;
   }
 
   const exact = info.date ? formatDate(info.date) : '';
@@ -71,7 +71,7 @@ export async function DeadlineDisplay({
   if (info.kind === 'closed') {
     return (
       <div>
-        <p className="text-2xl font-extrabold text-brown-500">{t('closed')}</p>
+        <p className="text-2xl font-extrabold text-ink-600">{t('closed')}</p>
         <p className="mt-1 text-sm text-muted-foreground">{t('closedOn', { date: exact })}</p>
       </div>
     );

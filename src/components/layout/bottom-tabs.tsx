@@ -16,8 +16,8 @@ const tabs = [
 ] as const;
 
 /**
- * Mobile bottom tab bar: 4 items, 64px tall, active item shows an orange icon on
- * a peach pill. Respects the phone safe area.
+ * Mobile bottom tab bar: 4 items, 64px tall, active item shows a blue icon on
+ * a tinted pill. Respects the phone safe area.
  */
 export function BottomTabs() {
   const t = useTranslations('nav');
@@ -26,7 +26,7 @@ export function BottomTabs() {
   return (
     <nav
       aria-label={t('primary')}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto flex h-16 w-full max-w-[1200px] items-stretch">
         {tabs.map((tab) => {
@@ -44,12 +44,12 @@ export function BottomTabs() {
                 <span
                   className={cn(
                     'flex h-7 w-12 items-center justify-center rounded-full transition-colors',
-                    active ? 'bg-tag-orange-bg text-tag-orange-fg' : 'text-muted-foreground',
+                    active ? 'bg-tag-blue-bg text-tag-blue-fg' : 'text-muted-foreground',
                   )}
                 >
                   <tab.icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                 </span>
-                <span className={active ? 'text-tag-orange-fg' : 'text-muted-foreground'}>
+                <span className={active ? 'text-tag-blue-fg' : 'text-muted-foreground'}>
                   {t(tab.labelKey)}
                 </span>
               </Link>

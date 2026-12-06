@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Manrope } from 'next/font/google';
+import { Instrument_Serif, Inter, Space_Grotesk } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { BottomTabs } from '@/components/layout/bottom-tabs';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { SkyBackground } from '@/components/layout/sky-background';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { routing, type Locale } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
@@ -17,13 +18,29 @@ import { themeInitScript } from '@/lib/theme-script';
 import '../globals.css';
 
 /**
- * Manrope (DESIGN.md v2 section 3). Next.js self-hosts the files, so no request
- * goes to Google at runtime. The `latin` subset includes U+02BB (ʻ) and U+02BC
+ * Type system of the design rebuild (animationdsgn.md §11.4). Next.js self-hosts
+ * the files, so no request goes to Google at runtime. Inter carries the body/UI;
+ * Space Grotesk carries the display headings; Instrument Serif is the italic
+ * accent word in the hero. The `latin` subset includes U+02BB (ʻ) and U+02BC
  * (ʼ) used by Uzbek; `/dev/design` renders the glyph test.
  */
-const manrope = Manrope({
+const inter = Inter({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-manrope',
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
@@ -99,13 +116,21 @@ export default async function LocaleLayout({
   const t = await getTranslations('common');
 
   return (
-    <html lang={locale} dir="ltr" className={manrope.variable} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir="ltr"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         {/* Applies the saved theme before first paint to avoid a colour flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
+            {/* Star-sky backdrop; sits below the content wrapper (`relative z-10`). */}
+            <SkyBackground />
+
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground"
@@ -113,8 +138,9 @@ export default async function LocaleLayout({
               {t('skipToContent')}
             </a>
 
-            {/* The mobile tab bar adds the safe-area inset, so the page reserves both. */}
-            <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+            {/* The mobile tab bar adds the safe-area inset, so the page reserves both.
+                `relative z-10` keeps the whole page above the fixed sky canvas. */}
+            <div className="relative z-10 flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
               <SiteHeader />
               <main id="main-content" className="flex-1">
                 {children}

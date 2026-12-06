@@ -1,8 +1,9 @@
 import { cn } from '@/lib/utils';
 
 /**
- * TopImkon wordmark (DESIGN.md v2 section 7): a rising-arrow mark in orange-500
- * plus the name in Manrope 800. `tone="inverse"` is used in the footer.
+ * TopImkon wordmark (DESIGN.md v3 section 7): a rising-arrow mark plus the name
+ * in Space Grotesk 800. The mark uses the brand token (`tone="inverse"` is used
+ * in the footer, where the softer inverse accent reads better).
  */
 export function Logo({ tone = 'default' }: { tone?: 'default' | 'inverse' }) {
   return (
@@ -17,7 +18,7 @@ export function Logo({ tone = 'default' }: { tone?: 'default' | 'inverse' }) {
         viewBox="0 0 24 24"
         className="size-7 shrink-0"
         fill="none"
-        stroke="var(--orange-500)"
+        stroke={tone === 'inverse' ? 'var(--inverse-accent)' : 'var(--brand-900)'}
         strokeWidth={2.4}
         strokeLinecap="round"
         strokeLinejoin="round"

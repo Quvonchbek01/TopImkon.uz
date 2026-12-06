@@ -33,7 +33,7 @@ export default async function AdminSuggestionsPage({ params }: { params: LocaleP
                 <Badge
                   variant={
                     row.status === 'new'
-                      ? 'sunflower'
+                      ? 'warning'
                       : row.status === 'converted'
                         ? 'teal'
                         : row.status === 'rejected'
@@ -47,7 +47,7 @@ export default async function AdminSuggestionsPage({ params }: { params: LocaleP
                   href={row.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="min-w-0 flex-1 truncate font-semibold text-teal-700 underline underline-offset-4"
+                  className="min-w-0 flex-1 truncate font-semibold text-brand-500 underline underline-offset-4"
                 >
                   {row.url}
                 </a>

@@ -59,7 +59,7 @@ export default async function AdminDashboardPage({ params }: { params: LocalePar
           <h2 id="admin-closing" className="text-lg font-bold text-foreground">
             {t('closingSoonTitle')}
           </h2>
-          <Link href="/admin/listings" className="text-sm font-semibold text-teal-700">
+          <Link href="/admin/listings" className="text-sm font-semibold text-brand-500">
             {t('allListings')}
           </Link>
         </div>
@@ -128,7 +128,7 @@ export default async function AdminDashboardPage({ params }: { params: LocalePar
           <h2 id="admin-open-reports" className="text-lg font-bold text-foreground">
             {t('openReportsTitle')}
           </h2>
-          <Link href="/admin/reports" className="text-sm font-semibold text-teal-700">
+          <Link href="/admin/reports" className="text-sm font-semibold text-brand-500">
             {t('viewAll')}
           </Link>
         </div>
@@ -138,7 +138,7 @@ export default async function AdminDashboardPage({ params }: { params: LocalePar
           <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
             {data.openReports.map((report) => (
               <li key={report.id} className="flex flex-wrap items-center gap-2 p-3">
-                <Badge variant={report.reason === 'scam' ? 'berry' : 'sunflower'}>
+                <Badge variant={report.reason === 'scam' ? 'berry' : 'warning'}>
                   {t(`reasons.${report.reason}`)}
                 </Badge>
                 <span className="min-w-0 flex-1 truncate font-semibold text-foreground">
@@ -158,7 +158,7 @@ export default async function AdminDashboardPage({ params }: { params: LocalePar
           <h2 id="admin-suggestions" className="text-lg font-bold text-foreground">
             {t('suggestionsTitle')}
           </h2>
-          <Link href="/admin/suggestions" className="text-sm font-semibold text-teal-700">
+          <Link href="/admin/suggestions" className="text-sm font-semibold text-brand-500">
             {t('viewAll')}
           </Link>
         </div>
@@ -172,7 +172,7 @@ export default async function AdminDashboardPage({ params }: { params: LocalePar
                   href={suggestion.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="min-w-0 flex-1 truncate font-semibold text-teal-700 underline underline-offset-4"
+                  className="min-w-0 flex-1 truncate font-semibold text-brand-500 underline underline-offset-4"
                 >
                   {suggestion.url}
                 </a>

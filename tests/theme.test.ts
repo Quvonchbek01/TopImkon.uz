@@ -12,7 +12,7 @@ import {
 describe('theme preference', () => {
   it('keeps the documented storage key and default', () => {
     expect(THEME_STORAGE_KEY).toBe('topimkon-theme');
-    expect(DEFAULT_THEME).toBe('system');
+    expect(DEFAULT_THEME).toBe('dark');
     expect(THEMES).toEqual(['light', 'dark', 'system']);
   });
 

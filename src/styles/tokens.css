@@ -1,4 +1,11 @@
-/* TopImkon.uz design tokens. Source of truth: DESIGN.md v2 sections 2 and 10.
+/* TopImkon.uz design tokens.
+   Source of truth: `DESIGN.md` v3 and `animationdsgn.md`.
+   The dark theme is the default; the light theme is the alternate.
+
+   Palette chosen 2026-12-06 (owner: "o'zing rang tanla"): "Midnight & Aurora" —
+   a deep indigo base with violet, cyan, amber, rose and green accents. Green is
+   allowed again (owner, 2026-12-06: "yashil ham mumkin").
+
    Components must never use raw hex values; use the mapped Tailwind utilities.
    `src/lib/design/tokens.ts` mirrors this file for the computed contrast table
    and `tests/contrast.test.ts` fails if the two drift apart. */
@@ -6,199 +13,230 @@
 :root {
   color-scheme: light;
 
-  /* 2.1 Core palette (light mode) */
-  --orange-500: #ff8a33;
-  --orange-600: #b84e06;
-  --orange-700: #a34400;
-  --apricot-400: #ffb982;
-  --peach-100: #ffe6d0;
-  --peach-50: #fff3e8;
-  --cream-25: #fffaf4;
+  /* 2.1 Core palette (light) */
+  --brand-900: #4338ca;
+  --brand-800: #3730a3;
+  --brand-700: #4338ca;
+  --brand-500: #6366f1;
+  --brand-300: #a5b4fc;
+  --brand-100: #e0e7ff;
+  --brand-50: #eef0ff;
+  --ink-900: #14162b;
+  --ink-600: #59607a;
+  --line: #e3e6f0;
+  --page: #f6f7fb;
   --surface: #ffffff;
-  --espresso-900: #2b1608;
-  --cocoa-700: #5a2e12;
-  --brown-500: #6b5545;
-  --sand-200: #ebdccb;
-  --sand-100: #f5ebdd;
 
-  /* 2.2 Harmonizing colours */
-  --teal-700: #0e5a6b;
-  --teal-500: #1b8a9c;
-  --teal-100: #ddf0f3;
-  --sunflower-400: #ffc53d;
-  --sunflower-100: #fff3cc;
-  --sunflower-800: #7a5300;
-  --plum-600: #7a3e7a;
-  --plum-100: #f3e4f3;
-  --berry-600: #b81d3e;
-  --berry-100: #fde3e9;
+  /* 2.2 Accent hues — colourful tags. Green is part of the family. */
+  --violet-600: #6b21a8;
+  --violet-100: #f3e8ff;
+  --cyan-700: #0c6a8f;
+  --cyan-100: #dcf4ff;
+  --amber-700: #8a5300;
+  --amber-100: #fff1d6;
+  --rose-600: #b01545;
+  --rose-100: #ffe3e9;
+  --green-600: #166534;
+  --green-100: #dcfce7;
+  --teal-700: #0b5a52;
+  --teal-100: #d6f5ef;
+  --berry-600: #b01545;
+  --berry-100: #ffe3e9;
 
   /* 2.4 Semantic mapping */
-  --background: var(--cream-25);
-  --foreground: var(--espresso-900);
+  --background: var(--page);
+  --foreground: var(--ink-900);
   --card: var(--surface);
-  --card-foreground: var(--espresso-900);
+  --card-foreground: var(--ink-900);
   --surface-raised: var(--surface);
   --popover: var(--surface);
-  --popover-foreground: var(--espresso-900);
-  --muted: var(--sand-100);
-  --muted-foreground: var(--brown-500);
-  --border: var(--sand-200);
-  --input: var(--sand-200);
-  --ring: var(--teal-500);
+  --popover-foreground: var(--ink-900);
+  --muted: var(--brand-50);
+  --muted-foreground: var(--ink-600);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand-500);
 
-  --primary: var(--orange-500);
-  --primary-foreground: var(--espresso-900);
-  --on-orange: #2b1608;
-  --primary-hover: var(--orange-600);
+  --primary: var(--brand-900);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--brand-800);
   --primary-hover-foreground: #ffffff;
-  --secondary: var(--teal-100);
-  --secondary-foreground: var(--teal-700);
-  --accent: var(--peach-50);
-  --accent-foreground: var(--espresso-900);
+  --secondary: var(--brand-50);
+  --secondary-foreground: var(--brand-700);
+  --accent: var(--brand-50);
+  --accent-foreground: var(--ink-900);
   --destructive: var(--berry-600);
   --destructive-foreground: #ffffff;
 
   --success: var(--teal-700);
   --success-bg: var(--teal-100);
-  --warning-fg: var(--sunflower-800);
-  --warning-bg: var(--sunflower-100);
-  --info-fg: var(--teal-700);
-  --info-bg: var(--teal-100);
+  --warning-fg: var(--amber-700);
+  --warning-bg: var(--amber-100);
+  --info-fg: var(--cyan-700);
+  --info-bg: var(--cyan-100);
 
-  /* Inverted surface (footer, toasts). Fixed colours so text stays readable in
-     both themes, where `--espresso-900` and `--cream-25` are flipped. */
-  --inverse: var(--espresso-900);
-  --inverse-foreground: var(--cream-25);
-  --inverse-muted: #c9b3a0;
-  --inverse-accent: var(--orange-500);
+  /* Inverted surface (footer, hero, toasts). Fixed colours so text stays
+     readable in both themes, where `--ink-900` and `--page` are flipped. */
+  --inverse: #14162b;
+  --inverse-foreground: #eef0fa;
+  --inverse-muted: #a2a9c6;
+  --inverse-accent: #a5b4fc;
 
-  /* Opportunity type tag colours (DESIGN.md 2.5). */
-  --tag-orange-bg: var(--peach-100);
-  --tag-orange-fg: var(--orange-700);
+  /* Opportunity type tags (DESIGN.md 2.5): one hue per type family. */
+  --tag-blue-bg: var(--brand-100);
+  --tag-blue-fg: var(--brand-700);
+  --tag-neutral-bg: var(--brand-50);
+  --tag-neutral-fg: var(--ink-900);
+  --tag-indigo-bg: var(--brand-100);
+  --tag-indigo-fg: var(--brand-800);
+  --tag-violet-bg: var(--violet-100);
+  --tag-violet-fg: var(--violet-600);
+  --tag-cyan-bg: var(--cyan-100);
+  --tag-cyan-fg: var(--cyan-700);
+  --tag-amber-bg: var(--amber-100);
+  --tag-amber-fg: var(--amber-700);
+  --tag-rose-bg: var(--rose-100);
+  --tag-rose-fg: var(--rose-600);
+  --tag-green-bg: var(--green-100);
+  --tag-green-fg: var(--green-600);
   --tag-teal-bg: var(--teal-100);
   --tag-teal-fg: var(--teal-700);
-  --tag-sunflower-bg: var(--sunflower-100);
-  --tag-sunflower-fg: var(--sunflower-800);
-  --tag-plum-bg: var(--plum-100);
-  --tag-plum-fg: var(--plum-600);
-  --tag-espresso-bg: var(--sand-100);
-  --tag-espresso-fg: var(--espresso-900);
   --tag-berry-bg: var(--berry-100);
   --tag-berry-fg: var(--berry-600);
 
   /* Deadline urgency (DESIGN.md 2.4). */
-  --deadline-urgent-bg: var(--berry-100);
-  --deadline-urgent-fg: var(--berry-600);
-  --deadline-soon-bg: var(--peach-100);
-  --deadline-soon-fg: var(--orange-700);
-  --deadline-warning-bg: var(--sunflower-100);
-  --deadline-warning-fg: var(--sunflower-800);
-  --deadline-far-bg: var(--sand-100);
-  --deadline-far-fg: var(--brown-500);
+  --deadline-urgent-bg: var(--rose-100);
+  --deadline-urgent-fg: var(--rose-600);
+  --deadline-soon-bg: var(--amber-100);
+  --deadline-soon-fg: var(--amber-700);
+  --deadline-warning-bg: var(--brand-50);
+  --deadline-warning-fg: var(--brand-700);
+  --deadline-far-bg: var(--brand-50);
+  --deadline-far-fg: var(--ink-600);
 
-  /* 4. Elevation (soft and warm-tinted). */
-  --elev-card: 0 2px 8px rgba(43, 22, 8, 0.06);
-  --elev-raised: 0 8px 24px rgba(43, 22, 8, 0.1);
+  /* 4. Elevation (soft and blue-grey). */
+  --elev-card: 0 2px 8px rgba(20, 22, 43, 0.06);
+  --elev-raised: 0 8px 24px rgba(20, 22, 43, 0.1);
+
+  /* Glass shell (DESIGN.md 5, animationdsgn.md 11.3): the light rim and the
+     inset top highlight that make a blurred bar read as glass. Decorative,
+     CSS-only; not part of the contrast table. */
+  --glass-rim: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
 }
 
-/* 2.6 Dark mode. Applied by the theme toggle (`data-theme="dark"` on <html>). */
+/* 2.6 Dark mode — the default theme. Applied by the theme toggle
+   (`data-theme="dark"` on <html>) and by default for new visitors. */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --background: #1a100a;
-  --surface: #251912;
-  --surface-raised: #30221a;
-  --border: #4a382c;
-  --input: #4a382c;
-  --foreground: #fbefe3;
-  --muted: #30221a;
-  --muted-foreground: #c9b3a0;
+  --brand-900: #a5b4fc;
+  --brand-800: #818cf8;
+  --brand-700: #a5b4fc;
+  --brand-500: #a5b4fc;
+  --brand-300: #4c5f9e;
+  --brand-100: #22345f;
+  --brand-50: #121c38;
+  --ink-900: #eef0fa;
+  --ink-600: #a2a9c6;
+  --line: #33497e;
+  --page: #060810;
+  --surface: #1b2e60;
 
-  --orange-500: #ffa05a;
-  --orange-600: #ffb982;
-  --orange-700: #ffc49b;
-  --apricot-400: #d98d58;
-  --peach-100: #4a2d1c;
-  --peach-50: #38251a;
-  --cream-25: #1a100a;
-  --espresso-900: #fbefe3;
-  --cocoa-700: #e5cbb6;
-  --brown-500: #c9b3a0;
-  --sand-100: #30221a;
-  --sand-200: #4a382c;
-  --teal-700: #5cc0d0;
-  --teal-500: #5cc0d0;
-  --teal-100: #173943;
-  --sunflower-400: #ffd36b;
-  --sunflower-100: #453817;
-  --sunflower-800: #ffd36b;
-  --plum-600: #d6a0d6;
-  --plum-100: #38253a;
-  --berry-600: #ff6b88;
-  --berry-100: #431f2a;
+  --violet-600: #d9c2ff;
+  --violet-100: #3b2a66;
+  --cyan-700: #a6e4ff;
+  --cyan-100: #0e3a4f;
+  --amber-700: #ffd48a;
+  --amber-100: #46320f;
+  --rose-600: #ffa6b8;
+  --rose-100: #471e2a;
+  --green-600: #86efac;
+  --green-100: #103526;
+  --teal-700: #5eead4;
+  --teal-100: #0b2e29;
+  --berry-600: #ffa6b8;
+  --berry-100: #471e2a;
 
+  --background: var(--page);
+  --foreground: var(--ink-900);
   --card: var(--surface);
   --card-foreground: var(--foreground);
-  --popover: var(--surface-raised);
+  --surface-raised: #1f3568;
+  --popover: #1f3568;
   --popover-foreground: var(--foreground);
+  --muted: var(--brand-50);
+  --muted-foreground: var(--ink-600);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand-500);
 
-  --primary: var(--orange-500);
-  --primary-foreground: #2b1608;
-  --on-orange: #2b1608;
-  --primary-hover: var(--orange-600);
-  --primary-hover-foreground: #2b1608;
-  --secondary: var(--teal-100);
-  --secondary-foreground: var(--teal-700);
-  --accent: var(--peach-50);
+  --primary: #a5b4fc;
+  --primary-foreground: #14162b;
+  --primary-hover: #818cf8;
+  --primary-hover-foreground: #14162b;
+  --secondary: var(--brand-100);
+  --secondary-foreground: #a5b4fc;
+  --accent: var(--brand-100);
   --accent-foreground: var(--foreground);
   --destructive: var(--berry-600);
-  --destructive-foreground: #2b1608;
+  --destructive-foreground: #14162b;
 
   --success: var(--teal-700);
   --success-bg: var(--teal-100);
-  --warning-fg: var(--sunflower-800);
-  --warning-bg: var(--sunflower-100);
-  --info-fg: var(--teal-700);
-  --info-bg: var(--teal-100);
+  --warning-fg: #ffd48a;
+  --warning-bg: #46320f;
+  --info-fg: #a6e4ff;
+  --info-bg: #0e3a4f;
 
-  --ring: var(--teal-500);
+  --inverse: #1b2e60;
+  --inverse-foreground: #eef0fa;
+  --inverse-muted: #a2a9c6;
+  --inverse-accent: #a5b4fc;
 
-  --inverse: #140b06;
-  --inverse-foreground: #fbefe3;
-  --inverse-muted: #c9b3a0;
-  --inverse-accent: var(--orange-500);
+  --tag-blue-bg: #22345f;
+  --tag-blue-fg: #c7cdff;
+  --tag-neutral-bg: #1b2b50;
+  --tag-neutral-fg: #eef0fa;
+  --tag-indigo-bg: #22345f;
+  --tag-indigo-fg: #c7cdff;
+  --tag-violet-bg: #3b2a66;
+  --tag-violet-fg: #d9c2ff;
+  --tag-cyan-bg: #0e3a4f;
+  --tag-cyan-fg: #a6e4ff;
+  --tag-amber-bg: #46320f;
+  --tag-amber-fg: #ffd48a;
+  --tag-rose-bg: #471e2a;
+  --tag-rose-fg: #ffa6b8;
+  --tag-green-bg: #103526;
+  --tag-green-fg: #86efac;
+  --tag-teal-bg: #0b2e29;
+  --tag-teal-fg: #5eead4;
+  --tag-berry-bg: #471e2a;
+  --tag-berry-fg: #ffa6b8;
 
-  --tag-orange-bg: var(--peach-100);
-  --tag-orange-fg: var(--orange-600);
-  --tag-teal-bg: var(--teal-100);
-  --tag-teal-fg: var(--teal-700);
-  --tag-sunflower-bg: var(--sunflower-100);
-  --tag-sunflower-fg: var(--sunflower-400);
-  --tag-plum-bg: var(--plum-100);
-  --tag-plum-fg: var(--plum-600);
-  --tag-espresso-bg: var(--sand-100);
-  --tag-espresso-fg: var(--foreground);
-  --tag-berry-bg: var(--berry-100);
-  --tag-berry-fg: var(--berry-600);
+  --deadline-urgent-bg: #471e2a;
+  --deadline-urgent-fg: #ffa6b8;
+  --deadline-soon-bg: #46320f;
+  --deadline-soon-fg: #ffd48a;
+  --deadline-warning-bg: #22345f;
+  --deadline-warning-fg: #c7cdff;
+  --deadline-far-bg: #1b2b50;
+  --deadline-far-fg: #a2a9c6;
 
-  --deadline-urgent-bg: var(--berry-100);
-  --deadline-urgent-fg: var(--berry-600);
-  --deadline-soon-bg: var(--peach-100);
-  --deadline-soon-fg: var(--orange-600);
-  --deadline-warning-bg: var(--sunflower-100);
-  --deadline-warning-fg: var(--sunflower-400);
-  --deadline-far-bg: var(--sand-100);
-  --deadline-far-fg: var(--muted-foreground);
+  --elev-card: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --elev-raised: 0 14px 34px rgba(0, 0, 0, 0.5);
 
-  --elev-card: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --elev-raised: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --glass-rim: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
 }
 
 /* Tailwind mapping. `inline` keeps each generated utility pointing at the
    variables above, so the dark-mode override on <html> keeps working. */
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -216,7 +254,6 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-on-orange: var(--on-orange);
   --color-primary-hover: var(--primary-hover);
   --color-primary-hover-foreground: var(--primary-hover-foreground);
   --color-secondary: var(--secondary);
@@ -237,16 +274,51 @@
   --color-inverse-muted: var(--inverse-muted);
   --color-inverse-accent: var(--inverse-accent);
 
-  --color-tag-orange-bg: var(--tag-orange-bg);
-  --color-tag-orange-fg: var(--tag-orange-fg);
+  --color-brand-900: var(--brand-900);
+  --color-brand-800: var(--brand-800);
+  --color-brand-700: var(--brand-700);
+  --color-brand-500: var(--brand-500);
+  --color-brand-300: var(--brand-300);
+  --color-brand-100: var(--brand-100);
+  --color-brand-50: var(--brand-50);
+  --color-ink-900: var(--ink-900);
+  --color-ink-600: var(--ink-600);
+  --color-line: var(--line);
+  --color-page: var(--page);
+
+  --color-violet-600: var(--violet-600);
+  --color-violet-100: var(--violet-100);
+  --color-cyan-700: var(--cyan-700);
+  --color-cyan-100: var(--cyan-100);
+  --color-amber-700: var(--amber-700);
+  --color-amber-100: var(--amber-100);
+  --color-rose-600: var(--rose-600);
+  --color-rose-100: var(--rose-100);
+  --color-green-600: var(--green-600);
+  --color-green-100: var(--green-100);
+  --color-teal-700: var(--teal-700);
+  --color-teal-100: var(--teal-100);
+  --color-berry-600: var(--berry-600);
+  --color-berry-100: var(--berry-100);
+
+  --color-tag-blue-bg: var(--tag-blue-bg);
+  --color-tag-blue-fg: var(--tag-blue-fg);
+  --color-tag-neutral-bg: var(--tag-neutral-bg);
+  --color-tag-neutral-fg: var(--tag-neutral-fg);
+  --color-tag-indigo-bg: var(--tag-indigo-bg);
+  --color-tag-indigo-fg: var(--tag-indigo-fg);
+  --color-tag-violet-bg: var(--tag-violet-bg);
+  --color-tag-violet-fg: var(--tag-violet-fg);
+  --color-tag-cyan-bg: var(--tag-cyan-bg);
+  --color-tag-cyan-fg: var(--tag-cyan-fg);
+  --color-tag-amber-bg: var(--tag-amber-bg);
+  --color-tag-amber-fg: var(--tag-amber-fg);
+  --color-tag-rose-bg: var(--tag-rose-bg);
+  --color-tag-rose-fg: var(--tag-rose-fg);
+  --color-tag-green-bg: var(--tag-green-bg);
+  --color-tag-green-fg: var(--tag-green-fg);
   --color-tag-teal-bg: var(--tag-teal-bg);
   --color-tag-teal-fg: var(--tag-teal-fg);
-  --color-tag-sunflower-bg: var(--tag-sunflower-bg);
-  --color-tag-sunflower-fg: var(--tag-sunflower-fg);
-  --color-tag-plum-bg: var(--tag-plum-bg);
-  --color-tag-plum-fg: var(--tag-plum-fg);
-  --color-tag-espresso-bg: var(--tag-espresso-bg);
-  --color-tag-espresso-fg: var(--tag-espresso-fg);
   --color-tag-berry-bg: var(--tag-berry-bg);
   --color-tag-berry-fg: var(--tag-berry-fg);
 
@@ -258,29 +330,6 @@
   --color-deadline-warning-fg: var(--deadline-warning-fg);
   --color-deadline-far-bg: var(--deadline-far-bg);
   --color-deadline-far-fg: var(--deadline-far-fg);
-
-  --color-orange-500: var(--orange-500);
-  --color-orange-600: var(--orange-600);
-  --color-orange-700: var(--orange-700);
-  --color-apricot-400: var(--apricot-400);
-  --color-peach-100: var(--peach-100);
-  --color-peach-50: var(--peach-50);
-  --color-cream-25: var(--cream-25);
-  --color-espresso-900: var(--espresso-900);
-  --color-cocoa-700: var(--cocoa-700);
-  --color-brown-500: var(--brown-500);
-  --color-sand-100: var(--sand-100);
-  --color-sand-200: var(--sand-200);
-  --color-teal-700: var(--teal-700);
-  --color-teal-500: var(--teal-500);
-  --color-teal-100: var(--teal-100);
-  --color-sunflower-400: var(--sunflower-400);
-  --color-sunflower-100: var(--sunflower-100);
-  --color-sunflower-800: var(--sunflower-800);
-  --color-plum-600: var(--plum-600);
-  --color-plum-100: var(--plum-100);
-  --color-berry-600: var(--berry-600);
-  --color-berry-100: var(--berry-100);
 
   /* 4. Shape */
   --radius-sm: 8px;
@@ -294,3 +343,6 @@
 
   --breakpoint-xs: 22.5rem; /* 360px — mobile-first base */
 }
+
+
+

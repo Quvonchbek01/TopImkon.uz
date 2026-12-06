@@ -1,0 +1,847 @@
+<!doctype html>
+<!--
+  TopImkon.uz — "Aurora / Liquid" concept v2  (PROTOTYPE, not production)
+  ---------------------------------------------------------------------
+  One self-contained file. Open in a browser (phone too). No build step.
+
+  What changed vs v1 (why it should feel more "xashamdor"):
+   • LIVE canvas aurora      — the background breathes instead of 3 static blobs
+   • LIQUID GLASS            — layered specular + conic sheen border + inset light
+   • FILM GRAIN + vignette   — depth; kills the flat "digital gradient" look
+   • MASK-REVEAL typography  — headline slides up from behind a line mask
+   • SPACE GROTESK + INTER + INSTRUMENT SERIF ITALIC accent (editorial luxury)
+   • MAGNETIC buttons        — CTA pulls toward the pointer (fine pointers only)
+   • SPOTLIGHT cards         — light follows your finger across each card
+   • BENTO grid              — 2026 layout language
+   • Native scroll progress bar (scroll-driven animation) + view-transition-ready
+
+  Motion rules kept from animationdsgn.md: transform/opacity only, 150–400ms,
+  ease-out, everything dies under prefers-reduced-motion, mobile-first at 360px.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>TopImkon — Aurora (Liquid) konsept v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=Space+Grotesk:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════ TOKENS ═══════════════════════════ */
+:root{
+  --ink:#06060c;
+  --ink-2:#0b0b16;
+  --text:#f3f4ff;
+  --muted:#a6aac6;
+  --faint:#6e7191;
+
+  --iris:#7c6bff;
+  --azure:#4d8dff;
+  --aqua:#3be6cd;
+  --rose:#ff6fb5;
+  --gold:#ffc978;
+
+  --grad:linear-gradient(110deg,#7c6bff,#4d8dff 45%,#3be6cd);
+  --chrome:linear-gradient(100deg,#d3c8ff,#93d6ff 32%,#a9fff0 58%,#ffd9ac 82%,#ffb4e1);
+
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.18);
+
+  --r:24px; --r-sm:16px; --r-xs:12px;
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --pop:cubic-bezier(.34,1.4,.5,1);
+  --shadow:0 30px 70px -28px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  line-height:1.55;font-optical-sizing:auto;
+}
+h1,h2,h3,h4,.display{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;line-height:1.02;margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.01em;font-weight:400}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:rgba(124,107,255,.42)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+
+/* ═══════════════════════════ BACKDROP ═══════════════════════════ */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block}
+.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 12%,transparent 38%,rgba(6,6,12,.55) 78%,rgba(6,6,12,.92) 100%)}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(124,107,255,.20),transparent 62%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .35s var(--ease)}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:90;transform-origin:0 50%;
+  background:var(--chrome);animation:prog linear both;animation-timeline:scroll(root)}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports not (animation-timeline: scroll(root)){.progress{display:none}}
+
+/* ═══════════════════════════ LIQUID GLASS ═══════════════════════════ */
+.glass{
+  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.05),var(--shadow);
+}
+.glass::before{ /* top specular sheet */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 34%);
+  mix-blend-mode:screen;
+}
+.glass::after{ /* conic sheen rim */
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 210deg at 50% 0%,transparent,rgba(255,255,255,.55),transparent 32%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;opacity:.7;
+}
+.glass-2{background:var(--panel-2)}
+
+/* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{position:relative;padding:clamp(58px,9vw,132px) 0}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--grad)}
+.lead{color:var(--muted);font-size:clamp(15px,2.3vw,18px);max-width:58ch;line-height:1.6}
+h2.big{font-size:clamp(28px,5.4vw,46px);font-weight:600;margin-top:16px}
+.gradtext{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ═══════════════════════════ NAV ═══════════════════════════ */
+.nav{position:sticky;top:0;z-index:60;padding:14px 0;transition:padding .3s var(--ease)}
+.nav .bar{display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border-radius:999px}
+.nav.scrolled .bar{background:rgba(10,10,20,.55);border-color:var(--line);backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:700;font-size:19px}
+.mark{width:30px;height:30px;border-radius:10px;background:var(--grad);position:relative;
+  box-shadow:0 0 26px rgba(124,107,255,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.mark::after{content:"";position:absolute;left:8px;top:15px;width:14px;height:3px;border-radius:3px;background:#07070f;
+  transform:rotate(-40deg);box-shadow:0 -7px 0 -1px #07070f}
+.navlinks{display:none;gap:2px;margin-left:14px}
+.navlinks a{padding:9px 14px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:500;
+  transition:color .25s,background .25s}
+.navlinks a:hover{color:var(--text);background:var(--panel)}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600;font-size:14px;
+  cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.pill:hover{background:var(--panel-2);border-color:var(--line-2)}
+.cta{background:var(--grad);color:#07070f;border:none;box-shadow:0 12px 34px -8px rgba(77,141,255,.6)}
+.cta:hover{filter:brightness(1.06)}
+
+/* ═══════════════════════════ MARQUEE ═══════════════════════════ */
+.ticker{margin-top:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker .row{display:flex;gap:10px;width:max-content;animation:scroll 40s linear infinite;padding:4px 0}
+.ticker:hover .row{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--muted);font-size:13px}
+.chip b{color:var(--text);font-weight:600}
+
+/* ═══════════════════════════ HERO ═══════════════════════════ */
+.hero{padding-top:clamp(26px,5vw,64px)}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.badge-live{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(59,230,205,.16);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(59,230,205,0)}}
+
+h1.title{font-size:clamp(40px,8.6vw,80px);font-weight:600;margin:22px 0 0;letter-spacing:-.03em}
+.title .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.title .ln > span{display:block;transform:translateY(118%);transition:transform 1s var(--ease)}
+h1.title.in .ln > span{transform:none}
+h1.title.in .ln:nth-child(2) > span{transition-delay:.10s}
+.title em{font-style:normal;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;padding-right:.06em}
+
+/* search */
+.search{margin-top:30px;position:relative;display:flex;align-items:center;gap:10px;
+  padding:9px 9px 9px 18px;border-radius:999px;max-width:620px}
+.search .ico{width:20px;height:20px;flex:none;color:var(--faint)}
+.search .field{position:relative;flex:1;height:46px;min-width:0}
+.search input{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;outline:none;
+  color:var(--text);font-size:16px;font-family:Inter}
+.search input::placeholder{color:transparent}
+.rot{position:absolute;inset:0;display:flex;align-items:center;color:var(--faint);font-size:16px;
+  pointer-events:none;white-space:nowrap;overflow:hidden;transition:opacity .3s}
+.rot span{display:inline-block;transition:opacity .4s var(--ease),transform .4s var(--ease),filter .4s}
+.rot.out span{opacity:0;transform:translateY(-10px);filter:blur(6px)}
+.rot b{color:var(--text);font-weight:600}
+.go{flex:none;border:none;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer;
+  background:var(--grad);color:#07070f;transition:transform .2s var(--ease),filter .2s;
+  box-shadow:0 12px 30px -10px rgba(77,141,255,.6)}
+.go:hover{filter:brightness(1.08)}
+
+.stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.stat b{display:block;font-family:"Space Grotesk";font-size:clamp(26px,4.2vw,36px);font-weight:700}
+.stat span{color:var(--muted);font-size:13px}
+
+/* floating glass cards */
+.stage{position:relative;height:min(480px,74vw);perspective:1200px}
+.fcard{position:absolute;width:min(300px,74%);padding:17px;will-change:transform;
+  transition:transform .35s var(--ease)}
+.fcard .top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:700;font-family:"Space Grotesk";font-size:15px}
+.fcard .org{font-size:12px;color:var(--muted)}
+.fcard h4{font-size:16px;margin:2px 0 0;font-weight:600}
+.metarow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid rgba(124,107,255,.3);
+  background:rgba(124,107,255,.14);color:#cfc6ff;font-weight:600}
+.tag.aqua{background:rgba(59,230,205,.12);color:#9ff0e2;border-color:rgba(59,230,205,.28)}
+.tag.rose{background:rgba(255,111,181,.12);color:#ffc2dd;border-color:rgba(255,111,181,.28)}
+.deadline{margin-top:15px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.urg{color:#ff9dc0;font-weight:600}
+.fcard.a{top:4%;left:1%}
+.fcard.b{top:30%;right:0}
+.fcard.c{bottom:1%;left:15%}
+.fcard .float{animation:float 7s var(--ease) infinite alternate}
+@keyframes float{to{transform:translateY(-16px)}}
+
+/* ═══════════════════════════ BENTO ═══════════════════════════ */
+.grid-bento{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.bento{position:relative;overflow:hidden;padding:22px;cursor:pointer;border-radius:var(--r);
+  transition:transform .3s var(--ease),border-color .3s}
+.bento:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.bento .ic{font-size:24px;line-height:1}
+.bento b{display:block;margin-top:14px;font-family:"Space Grotesk";font-weight:600;font-size:17px}
+.bento span{color:var(--faint);font-size:13px}
+.bento .num{position:absolute;right:18px;top:16px;font-family:"Space Grotesk";font-size:13px;color:var(--faint)}
+.bento.tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.bento.tall .art{height:120px;border-radius:var(--r-sm);background:var(--chrome);opacity:.85;margin-top:16px;
+  filter:saturate(1.1)}
+
+/* spotlight light that follows the pointer */
+[data-spot]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 62%);
+  opacity:0;transition:opacity .35s var(--ease)}
+[data-spot]:hover::after{opacity:1}
+
+/* ═══════════════════════════ FEATURES ═══════════════════════════ */
+.feats{display:grid;gap:14px;margin-top:34px}
+.feat{padding:22px;border-radius:var(--r);display:flex;gap:16px;align-items:flex-start}
+.feat .k{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:18px;
+  background:var(--panel-2);border:1px solid var(--line)}
+.feat b{font-family:"Space Grotesk";font-weight:600;font-size:16px;display:block}
+.feat p{margin:5px 0 0;color:var(--muted);font-size:14px}
+
+/* ═══════════════════════════ MOTION LAB ═══════════════════════════ */
+.lab{display:grid;gap:14px;margin-top:34px}
+.lab-card{padding:24px;border-radius:var(--r);min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.lab-card h3{font-family:"Space Grotesk";font-size:16px;font-weight:600}
+.lab-card p{margin:6px 0 18px;color:var(--muted);font-size:13px}
+.lab-demo{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* magnet button */
+.magnet{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:none;cursor:pointer;
+  background:var(--grad);color:#07070f;font-weight:700;font-size:14px;transition:transform .35s var(--ease);
+  box-shadow:0 16px 40px -12px rgba(77,141,255,.7)}
+.magnet .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.magnet:hover .arrow{transform:translateX(4px)}
+/* split reveal demo */
+.split{font-family:"Space Grotesk";font-size:clamp(22px,3.4vw,30px);font-weight:600;letter-spacing:-.02em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .8s var(--ease)}
+.split.in .w i{transform:none}
+.split .w:nth-child(2) i{transition-delay:.08s}
+.split .w:nth-child(3) i{transition-delay:.16s}
+.split .w:nth-child(4) i{transition-delay:.24s}
+/* ripple chip */
+.ripple{position:relative;overflow:hidden;padding:13px 22px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+.ripple .r{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.5),transparent 70%);animation:rip .6s var(--ease) forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* tilt card */
+.tiltbox{padding:18px;border-radius:var(--r-sm);text-align:center;transition:transform .25s var(--ease)}
+.tiltbox .big{font-family:"Space Grotesk";font-size:34px;font-weight:700}
+
+/* ═══════════════════════════ DESIGN SYSTEM ═══════════════════════════ */
+.sys{display:grid;gap:14px;margin-top:34px}
+.panel{padding:22px;border-radius:var(--r)}
+.panel h3{font-family:"Space Grotesk";font-size:15px;font-weight:600;margin-bottom:15px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.sw{border-radius:13px;height:68px;border:1px solid var(--line);position:relative;overflow:hidden}
+.sw code{position:absolute;left:9px;bottom:7px;font-size:10px;color:#fff;mix-blend-mode:difference}
+.type-row{display:flex;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.type-row:last-child{border-bottom:none}
+.type-row span{color:var(--faint);font-size:12px;width:74px;flex:none}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.motion-list{display:grid;gap:10px;margin:0;padding:0}
+.motion-list li{list-style:none;display:flex;gap:13px;align-items:center;color:var(--muted);font-size:14px}
+.motion-list .k{width:36px;height:36px;flex:none;border-radius:11px;background:var(--panel-2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:15px}
+
+/* ═══════════════════════════ CTA + FOOTER ═══════════════════════════ */
+.band{border-radius:32px;padding:clamp(36px,6vw,68px);text-align:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:-45% 18% auto;height:82%;
+  background:radial-gradient(closest-side,rgba(124,107,255,.42),transparent);filter:blur(44px)}
+.band h2{font-size:clamp(30px,5.6vw,48px);font-weight:600;position:relative}
+.band p{color:var(--muted);position:relative;margin:16px auto 28px;max-width:44ch}
+.band .actions{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:52px 0 108px;color:var(--faint);font-size:13px;border-top:1px solid rgba(255,255,255,.06);margin-top:44px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:var(--muted)}
+
+/* mobile bottom tab bar */
+.tabbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;gap:4px;
+  padding:7px;border-radius:20px;background:rgba(10,10,20,.62);border:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:var(--shadow);width:min(440px,92vw)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;border-radius:14px;
+  color:var(--faint);font-size:10.5px;font-weight:600}
+.tabbar a .ti{font-size:17px}
+.tabbar a.active{color:var(--text);background:var(--panel-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.flag{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:80;font-size:12px;color:var(--muted);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(6,6,12,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(min-width:720px){.tabbar{display:none}footer{padding-bottom:60px}}
+
+/* ═══════════════════════════ RESPONSIVE ═══════════════════════════ */
+@media(min-width:720px){
+  .hero-grid{grid-template-columns:1.02fr .98fr}
+  .grid-bento{grid-template-columns:repeat(3,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .lab{grid-template-columns:repeat(2,1fr)}
+  .sys{grid-template-columns:1.25fr 1fr}
+  .sys .span2{grid-column:1/-1}
+  .navlinks{display:flex}
+}
+@media(min-width:1000px){
+  .grid-bento{grid-template-columns:repeat(4,1fr)}
+  .feats{grid-template-columns:repeat(3,1fr)}
+  .lab{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ═══════════════════════════ ACCESSIBILITY ═══════════════════════════ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal,h1.title .ln > span,.split .w i{opacity:1;transform:none}
+  .rot.out span{opacity:1;transform:none;filter:none}
+  .glow{display:none}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<header class="nav" id="nav">
+  <div class="wrap bar glass" style="border-color:transparent;background:transparent;box-shadow:none">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>TopImkon</a>
+    <nav class="navlinks" aria-label="Asosiy">
+      <a href="#turlar">Imkoniyatlar</a>
+      <a href="#tizim">Dizayn</a>
+      <a href="#harakat">Harakat</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="pill" type="button" data-magnetic>UZ</button>
+    <button class="pill cta" type="button" data-magnetic>Boshlash</button>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="row" id="tickrow"></div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge-live reveal"><span class="dot" aria-hidden="true"></span> 150+ imkoniyat · har kuni yangilanadi</span>
+
+        <h1 class="title" id="title">
+          <span class="ln"><span>Kelajagingiz faqat</span></span>
+          <span class="ln"><span><em>bir qidiruv</em> narida.</span></span>
+        </h1>
+
+        <p class="lead reveal" style="margin-top:20px">
+          Dunyo böylab stipendiya, amaliyot va almashinuv dasturlari — bir joyda,
+          töliq va ishonchli manba bilan. Bepul, tilsiz, tez.
+        </p>
+
+        <div class="search glass reveal" role="search" data-spot>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <div class="field">
+            <input id="q" type="search" aria-label="Imkoniyat qidirish" autocomplete="off" />
+            <span class="rot" id="rot" aria-hidden="true"><span><b>Germaniyada</b> töliq grant</span></span>
+          </div>
+          <button class="go" type="button" data-magnetic>Qidirish</button>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><b data-count="150" data-suffix="+">0</b><span>imkoniyat</span></div>
+          <div class="stat"><b data-count="42" data-suffix="">0</b><span>davlat</span></div>
+          <div class="stat"><b data-count="3" data-suffix="">0</b><span>tilda</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <article class="fcard glass a" data-spot>
+          <div class="float">
+            <div class="top"><span class="logo">DA</span><div><div class="org">DAAD · Germaniya</div><h4>DAAD töliq stipendiya</h4></div></div>
+            <div class="metarow"><span class="tag">Stipendiya</span><span class="tag aqua">Töliq moliyalash</span></div>
+            <div class="deadline"><span>Magistratura</span><span class="urg">3 kun qoldi</span></div>
+          </div>
+        </article>
+        <article class="fcard glass b" data-spot>
+          <div class="float" style="animation-duration:8.5s">
+            <div class="top"><span class="logo">G</span><div><div class="org">Google · Masofadan</div><h4>Software amaliyot</h4></div></div>
+            <div class="metarow"><span class="tag rose">Amaliyot</span><span class="tag">Online</span></div>
+            <div class="deadline"><span>3 oy</span><span>12 kun qoldi</span></div>
+          </div>
+        </article>
+        <article class="fcard glass c" data-spot>
+          <div class="float" style="animation-duration:9.5s">
+            <div class="top"><span class="logo">KA</span><div><div class="org">KAIST · Koreya</div><h4>Almashinuv dasturi</h4></div></div>
+            <div class="metarow"><span class="tag aqua">Almashinuv</span><span class="tag">Bakalavr</span></div>
+            <div class="deadline"><span>1 semestr</span><span>28 kun qoldi</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BENTO ═══════════════ -->
+  <section id="turlar">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <span class="eyebrow">Turlar</span>
+          <h2 class="big reveal">Nima izlayapsiz?</h2>
+        </div>
+        <p class="lead reveal" style="max-width:36ch;margin-top:8px">Tayyor yoğnalishlardan birini tanlang — natijalar bir zumda filtrlanadi.</p>
+      </div>
+      <div class="grid-bento" data-stagger>
+        <div class="bento glass tall reveal" data-spot>
+          <div><span class="num">48</span><div class="ic">🎓</div><b>Stipendiya</b><span>Töliq yoki qisman moliyalash</span></div>
+          <div class="art" aria-hidden="true"></div>
+        </div>
+        <div class="bento glass reveal" data-spot><span class="num">31</span><div class="ic">💼</div><b>Amaliyot</b><span>Masofadan va joyida</span></div>
+        <div class="bento glass reveal" data-spot><span class="num">22</span><div class="ic">🌍</div><b>Almashinuv</b><span>Bir yoki ikki semestr</span></div>
+        <div class="bento glass reveal" data-spot><span class="num">19</span><div class="ic">💰</div><b>Grant</b><span>Töliq kontraktsiz</span></div>
+        <div class="bento glass reveal" data-spot><span class="num">14</span><div class="ic">☀️</div><b>Yozgi maktab</b><span>2–6 hafta</span></div>
+        <div class="bento glass reveal" data-spot><span class="num">09</span><div class="ic">🤝</div><b>Volontyorlik</b><span>Tajriba + tarmoq</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURES ═══════════════ -->
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Nega TopImkon</span>
+      <h2 class="big reveal">Aniq, ishonchli, tayyor.</h2>
+      <div class="feats" data-stagger>
+        <div class="feat glass reveal" data-spot><span class="k">✅</span><div><b>Tekshirilgan manba</b><p>Har bir e’lon rasmiy manbaga bog‘lanadi — biz matnni öz sözimiz bilan yozamiz.</p></div></div>
+        <div class="feat glass reveal" data-spot><span class="k">⏰</span><div><b>Muddat nazorati</b><p>Qolgan kunlar sanaladi; yopilgan e’lonlar arxivga ketadi.</p></div></div>
+        <div class="feat glass reveal" data-spot><span class="k">🌐</span><div><b>3 tilda</b><p>Özbek, rus va ingliz — bitta e’lon, uch tilda töliq.</p></div></div>
+        <div class="feat glass reveal" data-spot><span class="k">🎯</span><div><b>Mos filtr</b><p>Davlat, tur, daraja va til bo‘yicha — sizga tushadiganini topasiz.</p></div></div>
+        <div class="feat glass reveal" data-spot><span class="k">🔔</span><div><b>Eslatma</b><p>Muddat yaqinlashganda xabar — imkoniyatni ötkazib yubormaysiz.</p></div></div>
+        <div class="feat glass reveal" data-spot><span class="k">🆓</span><div><b>Bepul</b><p>Hech qanday yashirin tölov yo‘q. O‘quvchi uchun — bepul.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MOTION LAB ═══════════════ -->
+  <section id="harakat">
+    <div class="wrap">
+      <span class="eyebrow">Harakat laboratoriyasi</span>
+      <h2 class="big reveal">Jonli, lekin me’yorida.</h2>
+      <p class="lead reveal" style="margin-top:14px">Faqat <code>transform</code> va <code>opacity</code>. Har biri ma’no beradi, 150–400&nbsp;ms, va <code>reduced-motion</code>da töxtaydi.</p>
+
+      <div class="lab" data-stagger>
+        <div class="lab-card glass reveal">
+          <div><h3>Magnet tugma</h3><p>Kursor tugmani nazorat qiladi. Faqat sichqonchali qurilmada.</p></div>
+          <div class="lab-demo">
+            <button class="magnet" type="button" data-magnet strong>Boshlash <span class="arrow">→</span></button>
+          </div>
+        </div>
+
+        <div class="lab-card glass reveal">
+          <div><h3>Maskali matn</h3><p>Satr niqob orqasidan chiqadi — ekran öqishga tayyor.</p></div>
+          <div class="lab-demo">
+            <p class="split" data-split><span class="w"><i>Har</i></span> <span class="w"><i>kun</i></span> <span class="w"><i>yangi</i></span> <span class="w"><i>imkoniyat.</i></span></p>
+          </div>
+        </div>
+
+        <div class="lab-card glass reveal">
+          <div><h3>Ripple</h3><p>Bosish darhol javob beradi — suv to‘lqinidek.</p></div>
+          <div class="lab-demo">
+            <button class="ripple" type="button" data-ripple>Saqlash</button>
+            <span class="tag aqua">Verified</span>
+          </div>
+        </div>
+
+        <div class="lab-card glass reveal">
+          <div><h3>3D tilt</h3><p>Karta kursorga qarab yengil egiladi.</p></div>
+          <div class="lab-demo">
+            <div class="tiltbox glass" data-tilt><div class="big gradtext">42</div><span style="color:var(--muted);font-size:13px">davlat</span></div>
+          </div>
+        </div>
+
+        <div class="lab-card glass reveal">
+          <div><h3>Live aurora</h3><p>Fon canvas’da “nafas oladi”. Reduced-motion’da statik.</p></div>
+          <div class="lab-demo"><span class="tag">GPU · 0 KB kutubxona</span></div>
+        </div>
+
+        <div class="lab-card glass reveal">
+          <div><h3>Blur swap</h3><p>Qidiruv matni yumshoqlik bilan almashadi.</p></div>
+          <div class="lab-demo"><span class="tag rose">Eslatib turadi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESIGN SYSTEM ═══════════════ -->
+  <section id="tizim">
+    <div class="wrap">
+      <span class="eyebrow">Aurora dizayn tizimi (konsept)</span>
+      <h2 class="big reveal">Rang, tipografiya, shakl, harakat.</h2>
+      <p class="lead reveal" style="margin-top:12px">Komponentlar hech qachon xom rang ishlatmaydi — hammasi tokendan.</p>
+
+      <div class="sys">
+        <div class="panel glass span2">
+          <h3>Palitra</h3>
+          <div class="swatches">
+            <div class="sw" style="background:#06060c"><code>ink</code></div>
+            <div class="sw" style="background:#7c6bff"><code>iris</code></div>
+            <div class="sw" style="background:#4d8dff"><code>azure</code></div>
+            <div class="sw" style="background:#3be6cd"><code>aqua</code></div>
+            <div class="sw" style="background:#ff6fb5"><code>rose</code></div>
+            <div class="sw" style="background:#ffc978"><code>gold</code></div>
+            <div class="sw" style="background:linear-gradient(110deg,#7c6bff,#3be6cd)"><code>grad</code></div>
+            <div class="sw" style="background:var(--chrome)"><code>chrome</code></div>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <h3>Tipografiya</h3>
+          <div class="type-row"><span>Display</span><div class="display" style="font-size:30px;font-weight:600">Imkoniyat</div></div>
+          <div class="type-row"><span>Serif</span><div class="serif" style="font-size:26px;color:var(--gold)">bir qidiruv</div></div>
+          <div class="type-row"><span>Body</span><div style="color:var(--muted)">Yangi özbek alifbosi töliq qölla­nadi: ö ğ ş ç ’</div></div>
+          <div class="type-row"><span>Caption</span><div style="font-size:12px;color:var(--faint)">12px · 600 · .16em</div></div>
+        </div>
+
+        <div class="panel glass">
+          <h3>Komponentlar</h3>
+          <div class="btns">
+            <button class="go" type="button">Boshlash</button>
+            <button class="pill" type="button">Batafsil</button>
+            <span class="tag">Stipendiya</span>
+            <span class="tag aqua">Verified</span>
+            <span class="tag rose">3 kun</span>
+          </div>
+        </div>
+
+        <div class="panel glass span2">
+          <h3>Harakat tili</h3>
+          <ul class="motion-list">
+            <li><span class="k">✨</span> Reveal + pog‘onali kirish (stagger 60–80ms)</li>
+            <li><span class="k">🌌</span> Live aurora fon + suzuvchi liquid-glass kartalar</li>
+            <li><span class="k">🧲</span> Magnet tugma, spotlight karta, 3D tilt</li>
+            <li><span class="k">🔢</span> Raqamlar scroll’da sanaladi</li>
+            <li><span class="k">🎚️</span> 150–400ms · ease-out · GPU-only · a11y-safe</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA ═══════════════ -->
+  <section>
+    <div class="wrap">
+      <div class="band glass reveal" data-spot>
+        <h2>Imkoniyatingizni bugun toping.</h2>
+        <p>Bepul, tilsiz va töliq ishonchli manba bilan. Birinchi qadam — bitta qidiruv.</p>
+        <div class="actions">
+          <button class="go" type="button" data-magnetic style="padding:15px 30px;font-size:16px">Bepul boshlash</button>
+          <button class="pill" type="button" data-magnetic style="padding:15px 26px;font-size:15px">Imkoniyatlarni ko‘rish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 TopImkon.uz — barcha imkoniyatlar bir joyda.</span>
+      <span>Aurora (Liquid) konsept v2 · PROTOTYPE</span>
+    </div>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="Tezkor">
+  <a href="#top" class="active"><span class="ti">🏠</span>Asosiy</a>
+  <a href="#turlar"><span class="ti">🔎</span>Qidiruv</a>
+  <a href="#harakat"><span class="ti">✨</span>Harakat</a>
+  <a href="#tizim"><span class="ti">🎨</span>Dizayn</a>
+</nav>
+
+<div class="flag">Konsept prototip — haqiqiy sayt emas</div>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+
+  /* ─────────── live canvas aurora ─────────── */
+  (function aurora() {
+    var cv = document.getElementById("fx");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var SCALE = 0.6;               // draw small, let CSS/browser smooth it
+    var W = 0, H = 0;
+    var blobs = [
+      { x:.18, y:.16, r:.55, c:[124,107,255], ph:0.0 },
+      { x:.86, y:.22, r:.48, c:[77,141,255],  ph:1.6 },
+      { x:.74, y:.86, r:.52, c:[59,230,205],  ph:3.1 },
+      { x:.14, y:.84, r:.46, c:[255,111,181], ph:4.4 }
+    ];
+    function size() {
+      W = Math.max(1, cv.clientWidth * SCALE);
+      H = Math.max(1, cv.clientHeight * SCALE);
+      cv.width = W; cv.height = H;
+    }
+    function paint(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      var M = Math.max(W, H);
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var x = (b.x + Math.sin(t * 0.00012 + b.ph) * 0.07) * W;
+        var y = (b.y + Math.cos(t * 0.00015 + b.ph) * 0.07) * H;
+        var rad = b.r * M;
+        var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        g.addColorStop(0, "rgba(" + b.c[0] + "," + b.c[1] + "," + b.c[2] + ",0.34)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
+    function frame(t) { paint(t); raf = requestAnimationFrame(frame); }
+    var raf = 0;
+    size();
+    if (reduce) { paint(1200); }
+    else { raf = requestAnimationFrame(frame); }
+    var rt = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt); rt = setTimeout(function () { size(); if (reduce) paint(1200); }, 150);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (reduce) return;
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) { raf = requestAnimationFrame(frame); }
+    });
+  })();
+
+  /* ─────────── reveal on scroll ─────────── */
+  var revealEls = document.querySelectorAll(".reveal, #title, .split");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ─────────── counters ─────────── */
+  function countUp(el) {
+    var target = parseInt(el.dataset.count || "0", 10);
+    var suffix = el.dataset.suffix || "";
+    if (reduce) { el.textContent = target + suffix; return; }
+    var start = performance.now(), dur = 1500;
+    (function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if (!("IntersectionObserver" in window)) counters.forEach(countUp);
+  else {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ─────────── rotating search text ─────────── */
+  var phrases = [
+    "<b>Germaniyada</b> töliq grant",
+    "<b>Google’da</b> amaliyot",
+    "<b>Koreyada</b> almashinuv",
+    "<b>Yaponiyada</b> magistratura",
+    "<b>Kanadada</b> yozgi maktab",
+    "<b>Turkiyada</b> volontyorlik"
+  ];
+  var rot = document.getElementById("rot");
+  var q = document.getElementById("q");
+  if (rot && q) {
+    var i = 0, paused = false;
+    function setText(html) { rot.innerHTML = "<span>" + html + "</span>"; }
+    function cycle() {
+      if (paused || reduce) return;
+      rot.classList.add("out");
+      setTimeout(function () {
+        i = (i + 1) % phrases.length;
+        setText(phrases[i]);
+        rot.classList.remove("out");
+      }, 400);
+    }
+    if (reduce) setText(phrases[0]);
+    else setInterval(cycle, 2800);
+    function sync() { paused = document.activeElement === q || q.value.length > 0; rot.style.opacity = paused ? "0" : "1"; }
+    q.addEventListener("focus", sync);
+    q.addEventListener("blur", sync);
+    q.addEventListener("input", sync);
+    sync();
+  }
+
+  /* ─────────── marquee (fill row twice for seamless loop) ─────────── */
+  (function ticker() {
+    var row = document.getElementById("tickrow");
+    if (!row) return;
+    var items = [
+      "🇩🇪 <b>DAAD</b> stipendiyasi", "🇰🇷 <b>KAIST</b> almashinuv", "🇯🇵 <b>MEXT</b> magistratura",
+      "🇺🇸 <b>Google</b> amaliyot", "🇹🇷 <b>Türkiye Bursları</b>", "🇬🇧 <b>Chevening</b>", "🇺🇦 <b>Erasmus+</b>"
+    ];
+    row.innerHTML = items.concat(items).map(function (t) { return '<span class="chip">' + t + '</span>'; }).join("");
+  })();
+
+  /* ─────────── pointer parallax on hero cards ─────────── */
+  var stage = document.getElementById("stage");
+  if (stage && !reduce && fine) {
+    var cards = [].slice.call(stage.querySelectorAll(".fcard"));
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      var tx = (e.clientX - r.left) / r.width - 0.5;
+      var ty = (e.clientY - r.top) / r.height - 0.5;
+      cards.forEach(function (c, idx) {
+        var d = 10 + idx * 9;
+        c.style.transform = "translate(" + (-tx * d) + "px," + (-ty * d) + "px) rotateY(" + (tx * 7) + "deg) rotateX(" + (-ty * 7) + "deg)";
+      });
+    });
+    stage.addEventListener("pointerleave", function () {
+      cards.forEach(function (c) { c.style.transform = ""; });
+    });
+  }
+
+  /* ─────────── magnetic buttons (fine pointers) ─────────── */
+  if (!reduce && fine) {
+    document.querySelectorAll("[data-magnetic]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / r.width;
+        var y = (e.clientY - r.top - r.height / 2) / r.height;
+        el.style.transform = "translate(" + (x * 9) + "px," + (y * 9) + "px) scale(1.03)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+    /* stronger pull for the lab "magnet" demo */
+    document.querySelectorAll("[data-magnet]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        el.style.transform = "translate(" + (x * 0.45) + "px," + (y * 0.45) + "px) scale(1.05)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ─────────── spotlight cards ─────────── */
+  document.querySelectorAll("[data-spot]").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  /* ─────────── 3D tilt (lab) ─────────── */
+  if (!reduce && fine) {
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "perspective(700px) rotateY(" + (x * 14) + "deg) rotateX(" + (-y * 14) + "deg)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ─────────── ripple ─────────── */
+  document.querySelectorAll("[data-ripple]").forEach(function (el) {
+    el.addEventListener("pointerdown", function (e) {
+      if (reduce) return;
+      var r = el.getBoundingClientRect();
+      var s = Math.max(r.width, r.height) * 2.2;
+      var d = document.createElement("span");
+      d.className = "r";
+      d.style.width = d.style.height = s + "px";
+      d.style.left = (e.clientX - r.left) + "px";
+      d.style.top = (e.clientY - r.top) + "px";
+      el.appendChild(d);
+      setTimeout(function () { d.remove(); }, 650);
+    });
+  });
+
+  /* ─────────── cursor glow ─────────── */
+  var glow = document.getElementById("glow");
+  if (glow && !reduce && fine) {
+    window.addEventListener("pointermove", function (e) {
+      glow.style.opacity = "1";
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+    window.addEventListener("pointerleave", function () { glow.style.opacity = "0"; });
+  }
+
+  /* ─────────── sticky nav state ─────────── */
+  var nav = document.getElementById("nav");
+  var bar = nav ? nav.querySelector(".bar") : null;
+  if (bar) {
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 24); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ─────────── stagger delays ─────────── */
+  document.querySelectorAll("[data-stagger]").forEach(function (group) {
+    [].forEach.call(group.children, function (child, idx) {
+      child.style.transitionDelay = (idx * 70) + "ms";
+    });
+  });
+})();
+</script>
+</body>
+</html>

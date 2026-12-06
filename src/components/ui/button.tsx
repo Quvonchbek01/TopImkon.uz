@@ -5,9 +5,9 @@ import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Button styles from DESIGN.md v2 section 6.1. Minimum tap target 44px
+ * Button styles from DESIGN.md v3 section 6.1. Minimum tap target 44px
  * (section 9); the focus ring comes from the global `:focus-visible` rule so it
- * is visible on orange and cream alike.
+ * is visible on blue and on white alike.
  */
 const buttonVariants = cva(
   'inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-bold whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground',
@@ -16,14 +16,13 @@ const buttonVariants = cva(
       variant: {
         primary:
           'bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-hover-foreground',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-teal-100',
-        inverse: 'bg-espresso-900 text-cream-25 hover:bg-cocoa-700',
-        onOrange:
-          'border border-on-orange/35 text-on-orange hover:bg-white/25 hover:text-on-orange',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-brand-100',
+        inverse: 'bg-inverse text-inverse-foreground hover:opacity-90',
+        onDark: 'border border-white/40 text-white hover:bg-white/15',
         outline: 'border border-border bg-card text-foreground hover:bg-accent',
         ghost: 'text-foreground hover:bg-accent',
         destructive: 'bg-destructive text-destructive-foreground hover:opacity-90',
-        link: 'text-teal-700 underline underline-offset-4 hover:text-orange-700',
+        link: 'text-brand-500 underline underline-offset-4 hover:text-brand-700',
       },
       size: {
         sm: 'h-11 px-3 text-sm',

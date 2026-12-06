@@ -1,0 +1,440 @@
+<!doctype html>
+<!--
+  TopImkon.uz — PALETTE LAB (prototype, not production)
+  ------------------------------------------------------------------
+  Seven complete dark-first palettes, each shown on a LIVE hero so you can
+  feel it (aurora mesh + liquid glass + chrome type), not just read swatches.
+
+  Grounded in real 2026 sources (see animationdsgn.md §11):
+   • "Ambient mesh gradients" are the 2026 gradient language (soft studio light).
+   • Two forces: calm restraint (Cloud Dancer / Digital Lavender) vs neon
+     rebellion (Y2K dopamine / neo-brutalism).
+   • WGSN+Coloro Color of the Year 2026 = "Transformative Teal".
+   • Accessibility is law in 2026 — so every palette shows live WCAG checks.
+
+  Tap a variant → the big stage re-renders with it. Swatches copy on tap.
+  Respects prefers-reduced-motion.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>TopImkon — Palet laboratoriyasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ui-bg:#07070d;
+  --ui-panel:rgba(255,255,255,.045);
+  --ui-line:rgba(255,255,255,.10);
+  --ui-text:#eef0fa;
+  --ui-muted:#9aa0bd;
+  --ui-faint:#6b7192;
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ui-bg);color:var(--ui-text);
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;
+  background-image:radial-gradient(60% 40% at 85% -5%,rgba(124,107,255,.10),transparent 60%);
+  background-attachment:fixed}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #7c6bff;outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+section{padding:clamp(30px,5vw,54px) 0}
+
+/* ── top bar ── */
+.top{position:sticky;top:0;z-index:40;padding:12px 0;
+  background:linear-gradient(180deg,rgba(7,7,13,.9),rgba(7,7,13,.55) 70%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:18px}
+.mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(115deg,#7c6bff,#4d8dff 45%,#3be6cd);
+  box-shadow:0 0 22px rgba(124,107,255,.5)}
+.spacer{flex:1}
+.crumb{color:var(--ui-muted);font-size:13px}
+
+/* ── intro ── */
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ui-muted)}
+.eyebrow::before{content:"";width:24px;height:1px;background:linear-gradient(115deg,#7c6bff,#3be6cd)}
+h1.title{font-size:clamp(30px,6vw,52px);font-weight:600;margin:18px 0 0}
+h1.title em{font-style:normal;background:linear-gradient(100deg,#d3c8ff,#93d6ff 40%,#a9fff0);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--ui-muted);font-size:clamp(15px,2.2vw,17px);max-width:70ch;margin-top:16px}
+
+/* ── variant tabs ── */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;margin-top:22px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:999px;
+  border:1px solid var(--ui-line);background:var(--ui-panel);color:var(--ui-muted);cursor:pointer;
+  font-weight:600;font-size:13.5px;transition:transform .25s var(--ease),color .25s,border-color .25s,background .25s}
+.tab:hover{color:var(--ui-text);transform:translateY(-2px)}
+.tab[aria-selected="true"]{color:#07070d;border-color:transparent;background:#eef0fa}
+.tab .dots{display:flex;gap:3px}
+.tab .dots i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+/* ── the live stage ── */
+.stagewrap{margin-top:8px}
+.stage{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--ui-line);
+  min-height:clamp(430px,62vw,560px);background:var(--bg);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.aur{position:absolute;inset:0;overflow:hidden}
+.aur i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.6;mix-blend-mode:screen;will-change:transform}
+.aur i.b1{width:58%;height:58%;background:radial-gradient(circle,var(--c1),transparent 62%);top:-14%;left:-6%;animation:dr1 17s var(--ease) infinite alternate}
+.aur i.b2{width:52%;height:52%;background:radial-gradient(circle,var(--c2),transparent 62%);top:6%;right:-10%;animation:dr2 21s var(--ease) infinite alternate}
+.aur i.b3{width:48%;height:48%;background:radial-gradient(circle,var(--c3),transparent 62%);bottom:-16%;left:24%;animation:dr3 25s var(--ease) infinite alternate}
+.aur i.b4{width:40%;height:40%;background:radial-gradient(circle,var(--c4),transparent 64%);bottom:-6%;right:6%;animation:dr2 19s var(--ease) infinite alternate-reverse}
+@keyframes dr1{to{transform:translate(9%,7%) scale(1.18)}}
+@keyframes dr2{to{transform:translate(-8%,9%) scale(1.12)}}
+@keyframes dr3{to{transform:translate(6%,-9%) scale(1.2)}}
+.stage .grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage .vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 8%,transparent 40%,rgba(0,0,0,.5) 82%,rgba(0,0,0,.78))}
+.stage .inner{position:relative;z-index:2;padding:clamp(22px,4vw,42px)}
+
+/* mock nav inside stage */
+.mock{display:flex;align-items:center;gap:12px}
+.mock .mbrand{display:flex;align-items:center;gap:9px;font-family:"Space Grotesk";font-weight:700;font-size:16px;color:var(--text)}
+.mock .mmark{width:24px;height:24px;border-radius:8px;background:var(--grad);box-shadow:0 0 18px var(--c1)}
+.mock .mlinks{display:none;gap:4px;margin-left:10px}
+.mock .mlinks span{padding:7px 12px;border-radius:999px;color:var(--muted);font-size:13px}
+.mock .mcta{margin-left:auto;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;
+  background:var(--grad);color:var(--onacc)}
+.stage h2{font-family:"Space Grotesk";font-weight:600;font-size:clamp(30px,5.4vw,54px);letter-spacing:-.03em;
+  margin-top:clamp(22px,4vw,40px);color:var(--text);line-height:1.03}
+.stage h2 .chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage p.sub{color:var(--muted);margin-top:14px;max-width:52ch;font-size:clamp(14px,2vw,16px)}
+.rowline{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pillsearch{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(170%);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);max-width:440px;flex:1;min-width:250px}
+.pillsearch .ph{color:var(--faint);font-size:14px;flex:1;white-space:nowrap;overflow:hidden}
+.pillsearch b{color:var(--text);font-weight:600}
+.pillsearch .go{padding:9px 18px;border-radius:999px;background:var(--grad);color:var(--onacc);font-weight:700;font-size:13px}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer;
+  font-family:Inter;transition:transform .2s var(--ease),filter .2s}
+.btn.primary{background:var(--grad);color:var(--onacc);box-shadow:0 14px 34px -12px var(--c1)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.glass{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;
+  backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 60px -30px rgba(0,0,0,.85)}
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:26px;max-width:560px}
+.lcard{padding:15px 16px}
+.lcard .ltop{display:flex;align-items:center;gap:11px}
+.lcard .logo{width:38px;height:38px;border-radius:11px;background:var(--gradsoft);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:14px;color:var(--text)}
+.lcard .org{font-size:12px;color:var(--muted)}
+.lcard h4{font-family:"Space Grotesk";font-size:15px;font-weight:600;color:var(--text);margin:2px 0 0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.tg{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--muted)}
+.tg.acc{color:var(--text);background:var(--gradsoft);border-color:var(--line)}
+.tg.pop{color:#120610;background:var(--pop);border-color:transparent}
+.lmeta{display:flex;justify-content:space-between;margin-top:11px;font-size:12px;color:var(--muted)}
+.lmeta .urg{color:var(--pop);font-weight:700}
+
+/* ── details ── */
+.details{display:grid;gap:16px;margin-top:18px}
+.card{padding:20px;border-radius:var(--r);border:1px solid var(--ui-line);background:var(--ui-panel)}
+.card h3{font-family:"Space Grotesk";font-size:15px;font-weight:600;margin-bottom:14px}
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sw{position:relative;border-radius:13px;height:74px;border:1px solid var(--ui-line);cursor:pointer;
+  overflow:hidden;transition:transform .2s var(--ease)}
+.sw:hover{transform:translateY(-3px)}
+.sw code{position:absolute;left:8px;bottom:7px;font-size:10px;color:#fff;mix-blend-mode:difference}
+.sw .cp{position:absolute;right:6px;top:6px;font-size:10px;padding:2px 7px;border-radius:999px;
+  background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .2s}
+.sw:hover .cp{opacity:1}
+.chrome-bar{height:38px;border-radius:12px;border:1px solid var(--ui-line);background:var(--chrome);margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--ui-line);color:var(--ui-muted)}
+.note{color:var(--ui-muted);font-size:14px}
+.harmony{margin-top:12px;font-size:13px;color:var(--ui-faint)}
+table.cx{width:100%;border-collapse:collapse;font-size:13px}
+table.cx td{padding:9px 6px;border-bottom:1px dashed rgba(255,255,255,.08);vertical-align:middle}
+table.cx tr:last-child td{border-bottom:none}
+.sw2{display:inline-block;width:15px;height:15px;border-radius:5px;border:1px solid var(--ui-line);vertical-align:-3px;margin-right:8px}
+.badge{font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge.pass{background:rgba(59,230,205,.14);color:#67e8d2}
+.badge.low{background:rgba(255,111,181,.14);color:#ff9ec9}
+.badge.mid{background:rgba(255,201,120,.14);color:#ffd49a}
+.ratio{font-variant-numeric:tabular-nums;color:var(--ui-muted)}
+
+/* ── footer ── */
+footer{padding:44px 0 90px;color:var(--ui-faint);font-size:13px;border-top:1px solid var(--ui-line);margin-top:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(min-width:760px){
+  .mock .mlinks{display:flex}
+  .details{grid-template-columns:1.4fr 1fr}
+  .details .span2{grid-column:1/-1}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>TopImkon</a>
+    <span class="crumb">· Palet laboratoriyasi</span>
+    <span class="spacer"></span>
+    <span class="crumb" id="curName">—</span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section>
+    <span class="eyebrow">1-qadam · Rang palitrasi</span>
+    <h1 class="title">Qaysi <em>Aurora</em> sizniki?</h1>
+    <p class="lead">
+      2026-yilning haqiqiy trendlariga tayanib (<b>ambient mesh gradient</b>, WGSN <b>Transformative Teal</b>,
+      Pantone <b>Cloud Dancer</b>, Y2K dopamine) yettita <b>töliq</b> palitra tayyorladim.
+      Har biri jonli sahnada körsatilgan — shunchaki kvadratlar emas, <b>his qilinadigan</b> sayt.
+      Pastdagi tugmalardan birini tanlang; sahna ösha palitra bilan qayta quriladi.
+    </p>
+  </section>
+
+  <!-- variant tabs -->
+  <div class="tabs" role="tablist" aria-label="Palitra variantlari" id="tabs"></div>
+
+  <!-- live stage -->
+  <div class="stagewrap">
+    <div class="stage" id="stage" style="">
+      <div class="aur" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vig" aria-hidden="true"></div>
+
+      <div class="inner">
+        <div class="mock" aria-hidden="true">
+          <span class="mbrand"><span class="mmark"></span>TopImkon</span>
+          <span class="mlinks"><span>Imkoniyatlar</span><span>Yoğnalishlar</span><span>Blog</span></span>
+          <span class="mcta">Boshlash</span>
+        </div>
+
+        <h2>Kelajagingiz faqat <span class="chrome">bir qidiruv</span> narida.</h2>
+        <p class="sub">Dunyo böylab stipendiya, amaliyot va almashinuv — bitta joyda, töliq va ishonchli.</p>
+
+        <div class="rowline">
+          <div class="pillsearch">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--faint);flex:none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="ph"><b>Germaniyada</b> töliq grant</span>
+            <span class="go">Qidirish</span>
+          </div>
+          <button class="btn ghost" type="button">Batafsil</button>
+        </div>
+
+        <div class="cards">
+          <article class="lcard glass">
+            <div class="ltop"><span class="logo">DA</span><div><div class="org">DAAD · Germaniya</div><h4>DAAD töliq stipendiya</h4></div></div>
+            <div class="tags"><span class="tg acc">Stipendiya</span><span class="tg">Magistratura</span><span class="tg">Töliq moliyalash</span></div>
+            <div class="lmeta"><span>Deadline yaqin</span><span class="urg">3 kun qoldi</span></div>
+          </article>
+          <article class="lcard glass">
+            <div class="ltop"><span class="logo">G</span><div><div class="org">Google · Masofadan</div><h4>Software amaliyot</h4></div></div>
+            <div class="tags"><span class="tg acc">Amaliyot</span><span class="tg">Online</span><span class="tg">3 oy</span></div>
+            <div class="lmeta"><span>Bakalavr+</span><span>12 kun qoldi</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- details -->
+  <section>
+    <div class="details">
+      <div class="card span2">
+        <h3>Palitra <span id="dName" style="color:var(--ui-muted);font-weight:400">—</span></h3>
+        <div class="swgrid" id="swatches"></div>
+        <p class="note" id="dNote" style="margin-top:16px"></p>
+        <p class="harmony" id="dHarmony"></p>
+      </div>
+
+      <div class="card">
+        <h3>Chrome (sarlavha gradienti)</h3>
+        <div class="chrome-bar" id="chromeBar"></div>
+        <div class="chips" id="gradChips" style="margin-top:12px"></div>
+        <p class="note" style="margin-top:14px">Sarlavha, logo va “premium” aksentlar uchun. Kontrast matnni emas, bezakni beradi.</p>
+      </div>
+
+      <div class="card">
+        <h3>Rang uyg‘unligi</h3>
+        <p class="note" id="dHarmony2"></p>
+        <p class="harmony">Qoida: neytral qorong‘i asos + 3–4 yaqin (analog) aksent + ko‘pi bilan 1 qarama-qarshi “pop” (CTA/deadline uchun).</p>
+      </div>
+
+      <div class="card span2">
+        <h3>WCAG 2.2 kontrast tekshiruvi (jonli)</h3>
+        <table class="cx" id="cx"></table>
+        <p class="harmony">AA: oddiy matn ≥ 4.5:1, katta matn ≥ 3:1. “Faint/caption” — faqat bezak uchun, muhim matn emas.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 TopImkon.uz — Palet laboratoriyasi (prototip)</span>
+      <span id="foot">Yettita variant · 2026 trendlariga asoslangan</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ─────────── palette data (dark-first) ─────────── */
+  var V = [
+    {
+      id:"borealis", name:"Aurora Borealis", uz:"Shimoliy shafaq",
+      bg:"#06060c", c1:"#7c6bff", c2:"#4d8dff", c3:"#3be6cd", c4:"#22b8ff", pop:"#ff6fb5",
+      text:"#f3f4ff", muted:"#a6aac6", faint:"#6e7191", line:"rgba(255,255,255,.13)", onacc:"#07070f",
+      note:"Sovuq, analog uyg‘unlik: binafsha → kök → feruza. Xotirjam, ishonchli, “tech”. Barcha raqobatchilardan ajralib turadi, lekin xavfsiz tanlov.",
+      harmony:"Analog (sovuq) + bitta pushti “pop” (deadline/CTA uchun)."
+    },
+    {
+      id:"teal", name:"Transformative Teal", uz:"Yashilkök 2026",
+      bg:"#03110f", c1:"#2ee6c0", c2:"#22b8a8", c3:"#4dd0e1", c4:"#1f8f86", pop:"#ffb86b",
+      text:"#eafaf7", muted:"#9fc4bd", faint:"#69908a", line:"rgba(255,255,255,.13)", onacc:"#04110f",
+      note:"WGSN+Coloro 2026 “Transformative Teal”ni asos qildim: feruza-oilasi + iliq amber “pop”. Tinch, ekologik, ösish/hope hissi. Öquvchiga yaqin.",
+      harmony:"Yaqin (teal-oila) + qarama-qarshi iliq amber (faqat CTA/deadline)."
+    },
+    {
+      id:"lavender", name:"Digital Lavender", uz:"Raqamli lavanda",
+      bg:"#0a0813", c1:"#b8a7e0", c2:"#8e6bff", c3:"#ff9ecb", c4:"#6e5baa", pop:"#7ef0d0",
+      text:"#f7f3ff", muted:"#b9b1d0", faint:"#837ba3", line:"rgba(255,255,255,.14)", onacc:"#0a0813",
+      note:"2026 “soft-tech” yoğnalishi: mayin binafsha + pushti, insoniy va emotsional. Wellness/education uchun mos. Mint “pop” — sof tozalik.",
+      harmony:"Monoxromatik binafsha (lavanda-oila) + qarama-qarshi yalpiz “pop”."
+    },
+    {
+      id:"nebula", name:"Neon Nebula", uz:"Neon tumanlik",
+      bg:"#07060f", c1:"#5b3df5", c2:"#8e6bff", c3:"#22d3ee", c4:"#ff4fb0", pop:"#ffd166",
+      text:"#f6f5ff", muted:"#a9a4d6", faint:"#736da6", line:"rgba(255,255,255,.14)", onacc:"#07060f",
+      note:"Y2K “dopamine” qaytishi: kuchli elektr-indigo + neon pushti + siyan. Yoshlar uchun jozibali, ijtimoiy tarmoqda közga tashlanadi. Eng “jasur”.",
+      harmony:"Sovuq neon-oila + qarama-qarshi iliq sariq “pop”."
+    },
+    {
+      id:"ember", name:"Solar Ember", uz:"Quyosh choğı",
+      bg:"#0e0704", c1:"#ff9a3c", c2:"#ff6b6b", c3:"#ffb86b", c4:"#ff5c8a", pop:"#4dd0e1",
+      text:"#fff4ea", muted:"#d1b3a3", faint:"#9a7f70", line:"rgba(255,255,255,.14)", onacc:"#1a0d05",
+      note:"Iliq, jasur va boshqalarnikidan butunlay farqli: ösish va iliqlik. Öquvchi uchun “sentabr/quyosh” kechayotganini bildiradi. Yodda qoladi.",
+      harmony:"Iliq analog-oila (amber→koral→pushti) + qarama-qarshi sovuq feruza “pop”."
+    },
+    {
+      id:"acid", name:"Acid Circuit", uz:"Kislota sxema",
+      bg:"#040b08", c1:"#bef62f", c2:"#7dffb0", c3:"#2ee6c0", c4:"#a8ff60", pop:"#ff6fb5",
+      text:"#f2ffe8", muted:"#b6cfa0", faint:"#7f9a6c", line:"rgba(255,255,255,.14)", onacc:"#08120a",
+      note:"Eng “2026-tech”: lime-yashil + feruza. Neo-brutalizm energiyasi. Yoshlar auditoriyasida trend, lekin ciddiyroq ehtiyot kerak.",
+      harmony:"Yaqin sovuq-yashil + qarama-qarshi pushti “pop”."
+    },
+    {
+      id:"mono", name:"Mono + Accent", uz:"Neytral + 1 aksent",
+      bg:"#0b0b0e", c1:"#d9d4c7", c2:"#c9a58b", c3:"#e8d9cb", c4:"#8d8780", pop:"#5b3df5",
+      text:"#f5f2ec", muted:"#c0bbb0", faint:"#8a857b", line:"rgba(255,255,255,.14)", onacc:"#0b0b0e",
+      note:"Pantone “Cloud Dancer” ruhida: iliq neytral + mocha, bitta elektr-binafsha aksent. Jiddiy, premium, tahririy (editorial). Moliyaviy/huquqiy brendlarga mos.",
+      harmony:"Neytral monoxrom + bitta qarama-qarshi elektr aksent."
+    }
+  ];
+
+  /* ─────────── helpers ─────────── */
+  function hex2rgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+  function lum(hex){var r=hex2rgb(hex).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+    return .2126*r[0]+.7152*r[1]+.0722*r[2];}
+  function ratio(a,b){var l1=lum(a),l2=lum(b);var hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+.05)/(lo+.05);}
+  function mix(a,b,t){var A=hex2rgb(a),B=hex2rgb(b);return "#"+A.map(function(v,i){
+    return ("0"+Math.round(v+(B[i]-v)*t).toString(16)).slice(-2);}).join("");}
+  function grade(r,big){ if(r>=7) return ["AAA","pass"]; if(r>=(big?3:4.5)) return ["AA","pass"];
+    if(r>=(big?2.5:3)) return ["past","mid"]; return ["yetarli emas","low"]; }
+
+  /* ─────────── render ─────────── */
+  var stage=document.getElementById("stage");
+  var tabs=document.getElementById("tabs");
+  var cur=0;
+
+  function chromeOf(v){ return "linear-gradient(100deg,"+mix(v.c1,"#ffffff",.45)+","+v.c2+" 42%,"+v.c3+" 74%,"+mix(v.c4,"#ffffff",.25)+")"; }
+
+  function paint(i){
+    var v=V[i];
+    stage.style.setProperty("--bg",v.bg);
+    stage.style.setProperty("--c1",v.c1); stage.style.setProperty("--c2",v.c2);
+    stage.style.setProperty("--c3",v.c3); stage.style.setProperty("--c4",v.c4);
+    stage.style.setProperty("--text",v.text); stage.style.setProperty("--muted",v.muted);
+    stage.style.setProperty("--faint",v.faint); stage.style.setProperty("--line",v.line);
+    stage.style.setProperty("--pop",v.pop); stage.style.setProperty("--onacc",v.onacc);
+    stage.style.setProperty("--grad","linear-gradient(110deg,"+v.c1+","+v.c2+" 48%,"+v.c3+")");
+    stage.style.setProperty("--gradsoft","linear-gradient(110deg,"+mix(v.c1,"#000000",.55)+","+mix(v.c3,"#000000",.55)+")");
+    stage.style.setProperty("--chrome",chromeOf(v));
+
+    document.getElementById("curName").textContent=v.name;
+    document.getElementById("dName").textContent="— "+v.name+" ("+v.uz+")";
+    document.getElementById("dNote").textContent=v.note;
+    document.getElementById("dHarmony").textContent="Uyg‘unlik: "+v.harmony;
+    document.getElementById("dHarmony2").textContent=v.harmony;
+    document.getElementById("chromeBar").style.background=chromeOf(v);
+
+    /* swatches */
+    var keys=[["bg","Asos",v.bg],["c1","Aksent 1",v.c1],["c2","Aksent 2",v.c2],["c3","Aksent 3",v.c3],
+      ["c4","Aksent 4",v.c4],["pop","Pop",v.pop],["text","Matn",v.text],["muted","Sönik",v.muted]];
+    document.getElementById("swatches").innerHTML=keys.map(function(k){
+      return '<div class="sw" data-hex="'+k[2]+'" title="'+k[1]+' — nusxa olish" style="background:'+k[2]+'">'+
+        '<span class="cp">nusxa</span><code>'+k[2].toUpperCase()+'</code></div>';}).join("");
+
+    /* gradient chips */
+    document.getElementById("gradChips").innerHTML=
+      '<span class="chip">grad</span><span class="chip">chrome</span><span class="chip">pop '+v.pop.toUpperCase()+'</span>';
+
+    /* contrast table */
+    var pairs=[
+      ["Matn / asos", v.text, v.bg, false],
+      ["Sönik matn / asos", v.muted, v.bg, false],
+      ["Faint (bezak) / asos", v.faint, v.bg, false],
+      ["Aksent 1 / asos", v.c1, v.bg, true],
+      ["Pop / asos", v.pop, v.bg, true],
+      ["Tugma matni / aksent", v.onacc, v.c1, false]
+    ];
+    document.getElementById("cx").innerHTML=pairs.map(function(p){
+      var r=ratio(p[1],p[2]); var g=grade(r,p[3]);
+      return '<tr><td><span class="sw2" style="background:'+p[1]+'"></span>'+p[0]+'</td>'+
+        '<td class="ratio">'+r.toFixed(2)+':1</td>'+
+        '<td style="text-align:right"><span class="badge '+g[1]+'">'+g[0]+'</span></td></tr>';
+    }).join("");
+
+    /* tab states */
+    [].forEach.call(tabs.children,function(t,k){t.setAttribute("aria-selected",k===i?"true":"false");});
+  }
+
+  /* tabs */
+  V.forEach(function(v,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tab"; b.setAttribute("role","tab");
+    b.innerHTML='<span class="dots"><i style="background:'+v.c1+'"></i><i style="background:'+v.c2+'"></i>'+
+      '<i style="background:'+v.c4+'"></i></span>'+v.name;
+    b.addEventListener("click",function(){cur=i;paint(i);});
+    tabs.appendChild(b);
+  });
+
+  /* copy on swatch tap */
+  document.getElementById("swatches").addEventListener("click",function(e){
+    var el=e.target.closest(".sw"); if(!el) return;
+    var hex=el.dataset.hex;
+    var done=function(){var c=el.querySelector(".cp");if(c){c.textContent="✓ olindi";setTimeout(function(){c.textContent="nusxa";},1200);}};
+    try{ navigator.clipboard.writeText(hex).then(done,function(){done();}); }catch(err){ done(); }
+  });
+
+  paint(0);
+})();
+</script>
+</body>
+</html>

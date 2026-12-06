@@ -39,7 +39,7 @@ export function LoginForm({ locale, next }: { locale: string; next: string }) {
           <label htmlFor="login-password" className="block text-sm font-semibold text-foreground">
             {t('password')}
           </label>
-          <Link href="/auth/reset" className="text-xs font-semibold text-teal-700 hover:underline">
+          <Link href="/auth/reset" className="text-xs font-semibold text-brand-500 hover:underline">
             {t('forgotPassword')}
           </Link>
         </div>

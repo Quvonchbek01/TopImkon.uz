@@ -37,7 +37,7 @@ export default async function SignupPage({ params }: { params: LocaleParams }) {
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
             {t('haveAccount')}{' '}
-            <Link href="/auth/login" className="font-semibold text-teal-700 hover:underline">
+            <Link href="/auth/login" className="font-semibold text-brand-500 hover:underline">
               {t('loginLink')}
             </Link>
           </p>

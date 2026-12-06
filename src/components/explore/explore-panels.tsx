@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { typeChipClass, TONE_CHIP } from '@/lib/opportunity/type-color';
 import { COUNTRY_CODES } from '@/lib/profile/options';
 import { useCountryOptions } from '@/lib/profile/use-country-options';
 import {
@@ -57,6 +58,7 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
           <Chip
             key={type}
             active={active}
+            tone={typeChipClass(type)}
             label={t(`types.${type}`)}
             onClick={() =>
               onChange({
@@ -72,6 +74,7 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
 
       <Chip
         active={filters.funding.includes('fully_funded')}
+        tone={filters.funding.includes('fully_funded') ? TONE_CHIP.green : undefined}
         label={t('filters.quick.fullyFunded')}
         onClick={() =>
           onChange({
@@ -85,6 +88,11 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
 
       <Chip
         active={filters.deadline === 'week' || filters.deadline === 'month'}
+        tone={
+          filters.deadline === 'week' || filters.deadline === 'month'
+            ? TONE_CHIP.rose
+            : undefined
+        }
         label={t('filters.quick.closingSoon')}
         onClick={() =>
           onChange({
@@ -96,6 +104,7 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
 
       <Chip
         active={filters.eligible_only}
+        tone={filters.eligible_only ? TONE_CHIP.teal : undefined}
         label={t('filters.quick.eligible')}
         onClick={() => onChange({ ...filters, eligible_only: !filters.eligible_only })}
       />
@@ -103,7 +112,17 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
   );
 }
 
-function Chip({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
+function Chip({
+  active,
+  label,
+  onClick,
+  tone,
+}: {
+  active: boolean;
+  label: string;
+  onClick: () => void;
+  tone?: string;
+}) {
   return (
     <button
       type="button"
@@ -112,9 +131,10 @@ function Chip({ active, label, onClick }: { active: boolean; label: string; onCl
       className={cn(
         'inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-3 text-sm font-semibold',
         'transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2',
-        active
-          ? 'border-transparent bg-primary text-primary-foreground'
+        tone
+          ? tone
           : 'border-border bg-card text-muted-foreground hover:bg-accent',
+        active && 'ring-2 ring-current ring-offset-2 ring-offset-background',
       )}
     >
       {label}
@@ -138,6 +158,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={type}
           label={t(`types.${type}`)}
+          tone={typeChipClass(type)}
           onRemove={() =>
             onChange({ ...filters, types: filters.types.filter((item) => item !== type) })
           }
@@ -147,6 +168,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={level}
           label={t(`educationLevels.${level}`)}
+          tone={TONE_CHIP.cyan}
           onRemove={() =>
             onChange({
               ...filters,
@@ -159,6 +181,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={field}
           label={t(`fieldsOfStudy.${field}`)}
+          tone={TONE_CHIP.violet}
           onRemove={() =>
             onChange({ ...filters, fields: filters.fields.filter((item) => item !== field) })
           }
@@ -168,6 +191,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={country}
           label={countryNameCode(country)}
+          tone={TONE_CHIP.teal}
           onRemove={() =>
             onChange({
               ...filters,
@@ -180,6 +204,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={region}
           label={t(`regions.${region}`)}
+          tone={TONE_CHIP.amber}
           onRemove={() =>
             onChange({ ...filters, regions: filters.regions.filter((item) => item !== region) })
           }
@@ -189,6 +214,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={funding}
           label={t(`funding.${funding}`)}
+          tone={TONE_CHIP.green}
           onRemove={() =>
             onChange({
               ...filters,
@@ -200,6 +226,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
       {filters.deadline ? (
         <RemovableChip
           label={t(`filters.deadlineOptions.${filters.deadline}`)}
+          tone={TONE_CHIP.rose}
           onRemove={() => onChange({ ...filters, deadline: null })}
         />
       ) : null}
@@ -210,6 +237,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
               ? t('filters.noLanguage')
               : `${t(`filters.languageTest`)} (${t(`languageTests.${filters.language_test}`)})`
           }
+          tone={TONE_CHIP.indigo}
           onRemove={() => onChange({ ...filters, language_test: null, language_score: null })}
         />
       ) : null}
@@ -217,6 +245,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         <RemovableChip
           key={mode}
           label={t(`filters.modeOptions.${mode}`)}
+          tone={TONE_CHIP.cyan}
           onRemove={() =>
             onChange({ ...filters, modes: filters.modes.filter((item) => item !== mode) })
           }
@@ -225,18 +254,21 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
       {filters.include_closed ? (
         <RemovableChip
           label={t('filters.includeClosed')}
+          tone={TONE_CHIP.neutral}
           onRemove={() => onChange({ ...filters, include_closed: false })}
         />
       ) : null}
       {filters.eligible_only ? (
         <RemovableChip
           label={t('filters.eligibleOnly')}
+          tone={TONE_CHIP.teal}
           onRemove={() => onChange({ ...filters, eligible_only: false })}
         />
       ) : null}
       {filters.verified_only ? (
         <RemovableChip
           label={t('filters.verifiedOnly')}
+          tone={TONE_CHIP.green}
           onRemove={() => onChange({ ...filters, verified_only: false })}
         />
       ) : null}
@@ -245,7 +277,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
         variant="ghost"
         size="sm"
         onClick={() => onChange(emptyFiltersKeepSort(filters))}
-        className="h-8 px-2 text-sm text-teal-700"
+        className="h-8 px-2 text-sm text-brand-500"
       >
         {t('filters.clearAll')}
       </Button>
@@ -284,16 +316,29 @@ function countryNameCode(code: string): string {
   }
 }
 
-function RemovableChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+function RemovableChip({
+  label,
+  onRemove,
+  tone = TONE_CHIP.neutral,
+}: {
+  label: string;
+  onRemove: () => void;
+  tone?: string;
+}) {
   const t = useTranslations();
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-peach-100 px-3 py-1 text-sm font-semibold text-espresso-900">
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm font-semibold',
+        tone,
+      )}
+    >
       {label}
       <button
         type="button"
         aria-label={t('filters.removeFilter', { label })}
         onClick={onRemove}
-        className="rounded-full p-0.5 transition-colors hover:bg-peach-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="rounded-full p-0.5 transition-colors hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <X aria-hidden="true" className="size-3.5" />
       </button>
@@ -351,7 +396,7 @@ export function SortMenu({ filters, onChange }: { filters: SearchFilters; onChan
                     className={cn(
                       'flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-semibold',
                       'hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      selected && 'text-teal-700',
+                      selected && 'text-brand-500',
                     )}
                   >
                     {option.label}
@@ -567,7 +612,7 @@ function LanguageFilter({ filters, onChange }: { filters: SearchFilters; onChang
             setPicked('none');
             onChange({ ...filters, language_test: 'none', language_score: null });
           }}
-          className="size-4 accent-orange-500"
+          className="size-4 accent-brand-500"
         />
         {t('filters.noLanguage')}
       </label>
@@ -581,7 +626,7 @@ function LanguageFilter({ filters, onChange }: { filters: SearchFilters; onChang
             setPicked('test');
             onChange({ ...filters, language_test: filters.language_test ?? 'ielts' });
           }}
-          className="size-4 accent-orange-500"
+          className="size-4 accent-brand-500"
         />
         {t('filters.languageTest')}
       </label>
@@ -645,7 +690,7 @@ function FilterGroup({
         <span>
           {label}
           {count > 0 ? (
-            <span className="ml-1.5 text-xs font-semibold text-brown-500">({count})</span>
+            <span className="ml-1.5 text-xs font-semibold text-ink-600">({count})</span>
           ) : null}
         </span>
         <ChevronDown
@@ -679,12 +724,12 @@ function CheckboxRow({
           type="checkbox"
           checked={checked}
           onChange={onToggle}
-          className="size-4 shrink-0 accent-orange-500"
+          className="size-4 shrink-0 accent-brand-500"
         />
         {label}
       </span>
       {count !== undefined && count > 0 ? (
-        <span className="text-xs font-semibold text-brown-500">{count}</span>
+        <span className="text-xs font-semibold text-ink-600">{count}</span>
       ) : null}
     </label>
   );
@@ -705,7 +750,7 @@ function ToggleRow({
         type="checkbox"
         checked={checked}
         onChange={onToggle}
-        className="size-4 shrink-0 accent-orange-500"
+        className="size-4 shrink-0 accent-brand-500"
       />
       {label}
     </label>

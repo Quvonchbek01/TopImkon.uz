@@ -45,7 +45,7 @@ export async function HomeListingCard({ hit, locale }: HomeListingCardProps) {
           {t(`funding.${hit.funding_type}`)}
         </Badge>
         {hit.is_featured ? (
-          <Star aria-hidden="true" className="size-4 text-sunflower-800" strokeWidth={1.75} />
+          <Star aria-hidden="true" className="size-4 text-brand-700" strokeWidth={1.75} />
         ) : null}
         {hit.is_demo ? (
           <Badge variant="outline" size="sm">
@@ -77,7 +77,7 @@ export async function HomeListingCard({ hit, locale }: HomeListingCardProps) {
         {field ? <Badge variant="outline">{t(`fieldsOfStudy.${field}`)}</Badge> : null}
       </div>
 
-      <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-teal-700">
+      <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-500">
         {t('pages.home.viewListing')}
         <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
       </span>

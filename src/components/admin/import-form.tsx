@@ -171,7 +171,7 @@ export function ImportForm({ locale }: { locale: string }) {
 
           <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="bg-peach-50 text-left">
+              <thead className="bg-brand-50 text-left">
                 <tr>
                   <th className="px-3 py-2 font-semibold">{t('columns.row')}</th>
                   <th className="px-3 py-2 font-semibold">{t('columns.slug')}</th>

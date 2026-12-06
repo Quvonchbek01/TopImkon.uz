@@ -61,14 +61,14 @@ export async function SearchForm({
           placeholder={placeholder ?? t('placeholder')}
           className={cn(
             isHero
-              ? 'h-14 rounded-2xl border-transparent pl-12 pr-4 text-base shadow-card'
+              ? 'h-14 rounded-2xl border-border/60 bg-card/50 pl-12 pr-4 text-base shadow-card backdrop-blur'
               : 'h-11 rounded-md pl-9 pr-3 text-sm',
           )}
         />
       </div>
       <Button
         type="submit"
-        variant={isHero ? 'inverse' : 'primary'}
+        variant="primary"
         size={isHero ? 'lg' : 'icon'}
         aria-label={isHero ? undefined : t('submit')}
         className={isHero ? 'h-12 w-full sm:h-14 sm:w-auto' : 'size-11 shrink-0'}

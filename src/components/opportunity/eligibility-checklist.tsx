@@ -35,7 +35,7 @@ const ICONS = {
 const TONE = {
   pass: 'bg-teal-100 text-teal-700',
   fail: 'bg-berry-100 text-berry-600',
-  unknown: 'bg-sunflower-100 text-sunflower-800',
+  unknown: 'bg-brand-50 text-brand-700',
 } as const;
 
 /** Reason keys with their own sentence; the rest fall back to the state word. */
@@ -58,7 +58,7 @@ const KNOWN_REASONS = new Set([
  */
 function OverallBadge({ status }: { status: 'eligible' | 'likely' | 'not_eligible' }) {
   const t = useTranslations('eligibility');
-  const variant = status === 'eligible' ? 'teal' : status === 'likely' ? 'sunflower' : 'berry';
+  const variant = status === 'eligible' ? 'teal' : status === 'likely' ? 'blue' : 'berry';
   const Icon = status === 'eligible' ? CheckCircle2 : status === 'likely' ? CircleHelp : XCircle;
 
   return (

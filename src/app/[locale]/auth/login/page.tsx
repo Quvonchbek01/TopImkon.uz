@@ -60,7 +60,7 @@ export default async function LoginPage({
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
             {t('noAccount')}{' '}
-            <Link href="/auth/signup" className="font-semibold text-teal-700 hover:underline">
+            <Link href="/auth/signup" className="font-semibold text-brand-500 hover:underline">
               {t('signupLink')}
             </Link>
           </p>

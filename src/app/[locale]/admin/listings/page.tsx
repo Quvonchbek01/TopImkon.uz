@@ -55,7 +55,7 @@ export default async function AdminListingsPage({
                 aria-current={filter === value ? 'true' : undefined}
                 className={
                   filter === value
-                    ? 'inline-flex h-9 items-center rounded-full bg-teal-100 px-3 text-sm font-semibold text-teal-700'
+                    ? 'inline-flex h-9 items-center rounded-full bg-tag-blue-bg px-3 text-sm font-semibold text-tag-blue-fg'
                     : 'inline-flex h-9 items-center rounded-full px-3 text-sm font-semibold text-muted-foreground hover:bg-accent'
                 }
               >
@@ -92,7 +92,7 @@ export default async function AdminListingsPage({
       ) : (
         <div className="mt-6 overflow-x-auto rounded-lg border border-border bg-card">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="sticky top-0 bg-peach-50 text-left">
+            <thead className="sticky top-0 bg-brand-50 text-left">
               <tr>
                 <th className="px-3 py-2 font-semibold">{t('columns.title')}</th>
                 <th className="px-3 py-2 font-semibold">{t('columns.organization')}</th>
@@ -108,7 +108,7 @@ export default async function AdminListingsPage({
                   row.opportunity_translations[0]?.title ??
                   row.slug;
                 return (
-                  <tr key={row.id} className="border-t border-border hover:bg-peach-50">
+                  <tr key={row.id} className="border-t border-border hover:bg-brand-50">
                     <td className="max-w-[320px] px-3 py-2">
                       <Link
                         href={`/admin/listings/${row.id}`}
