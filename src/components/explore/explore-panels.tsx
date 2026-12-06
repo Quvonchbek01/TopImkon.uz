@@ -9,6 +9,7 @@ import { typeChipClass, TONE_CHIP } from '@/lib/opportunity/type-color';
 import { COUNTRY_CODES } from '@/lib/profile/options';
 import { useCountryOptions } from '@/lib/profile/use-country-options';
 import {
+  APPLICATION_FEE_FILTERS,
   DEADLINE_FILTERS,
   EDUCATION_LEVELS,
   FIELDS_OF_STUDY,
@@ -31,6 +32,7 @@ export function activeFilterCount(filters: SearchFilters): number {
     filters.countries.length +
     filters.regions.length +
     filters.funding.length +
+    (filters.application_fee ? 1 : 0) +
     (filters.deadline ? 1 : 0) +
     (filters.language_test ? 1 : 0) +
     filters.modes.length +
@@ -51,7 +53,11 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
   const shownTypes = OPPORTUNITY_TYPES.slice(0, 6);
 
   return (
-    <div className="flex w-full gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div
+      className="flex flex-wrap items-center gap-2 min-w-0"
+      role="group"
+      aria-label={t('filters.quickTypes')}
+    >
       {shownTypes.map((type) => {
         const active = filters.types.includes(type);
         return (
@@ -89,9 +95,7 @@ export function QuickChips({ filters, onChange }: { filters: SearchFilters; onCh
       <Chip
         active={filters.deadline === 'week' || filters.deadline === 'month'}
         tone={
-          filters.deadline === 'week' || filters.deadline === 'month'
-            ? TONE_CHIP.rose
-            : undefined
+          filters.deadline === 'week' || filters.deadline === 'month' ? TONE_CHIP.rose : undefined
         }
         label={t('filters.quick.closingSoon')}
         onClick={() =>
@@ -131,9 +135,7 @@ function Chip({
       className={cn(
         'inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-3 text-sm font-semibold',
         'transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2',
-        tone
-          ? tone
-          : 'border-border bg-card text-muted-foreground hover:bg-accent',
+        tone ? tone : 'border-border bg-card text-muted-foreground hover:bg-accent',
         active && 'ring-2 ring-current ring-offset-2 ring-offset-background',
       )}
     >
@@ -150,7 +152,10 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
   if (active === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2" aria-label={t('filters.activeLabel')}>
+    <div
+      className="flex flex-wrap items-center gap-2 min-w-0"
+      aria-label={t('filters.activeLabel')}
+    >
       {filters.q ? (
         <RemovableChip label={filters.q} onRemove={() => onChange({ ...filters, q: '' })} />
       ) : null}
@@ -223,6 +228,13 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
           }
         />
       ))}
+      {filters.application_fee ? (
+        <RemovableChip
+          label={t(`filters.applicationFeeOptions.${filters.application_fee}`)}
+          tone={TONE_CHIP.amber}
+          onRemove={() => onChange({ ...filters, application_fee: null })}
+        />
+      ) : null}
       {filters.deadline ? (
         <RemovableChip
           label={t(`filters.deadlineOptions.${filters.deadline}`)}
@@ -295,6 +307,7 @@ function emptyFiltersKeepSort(filters: SearchFilters): SearchFilters {
     countries: [],
     regions: [],
     funding: [],
+    application_fee: null,
     deadline: null,
     deadline_from: null,
     deadline_to: null,
@@ -487,6 +500,25 @@ export function FilterPanel({ filters, onChange }: { filters: SearchFilters; onC
             checked={filters.funding.includes(funding)}
             count={undefined}
             onToggle={() => onChange({ ...filters, funding: toggle(filters.funding, funding) })}
+          />
+        ))}
+      </FilterGroup>
+
+      <FilterGroup
+        label={t('filters.groups.application_fee')}
+        count={filters.application_fee ? 1 : 0}
+      >
+        {APPLICATION_FEE_FILTERS.map((fee) => (
+          <CheckboxRow
+            key={fee}
+            label={t(`filters.applicationFeeOptions.${fee}`)}
+            checked={filters.application_fee === fee}
+            onToggle={() =>
+              onChange({
+                ...filters,
+                application_fee: filters.application_fee === fee ? null : fee,
+              })
+            }
           />
         ))}
       </FilterGroup>

@@ -26,6 +26,7 @@ function fullFilters(): SearchFilters {
     countries: ['DE', 'UZ'],
     regions: ['europe', 'online'],
     funding: ['fully_funded'],
+    application_fee: 'has_fee',
     deadline: 'custom',
     deadline_from: '2026-12-01',
     deadline_to: '2026-12-31',
@@ -125,6 +126,12 @@ describe('parseSearchParams', () => {
     });
   });
 
+  it('reads the application fee filter and drops unknown values', () => {
+    expect(parseSearchParams(new URLSearchParams('fee=no_fee')).application_fee).toBe('no_fee');
+    expect(parseSearchParams(new URLSearchParams('fee=has_fee')).application_fee).toBe('has_fee');
+    expect(parseSearchParams(new URLSearchParams('fee=maybe')).application_fee).toBeNull();
+  });
+
   it('reads boolean toggles from 1 and true', () => {
     expect(
       parseSearchParams(new URLSearchParams('eligible=1&verified=true&closed=yes')),
@@ -214,6 +221,7 @@ describe('buildSearchRpcParams', () => {
       q: 'data science',
       types: ['internship', 'scholarship_master'],
       countries: ['DE', 'UZ'],
+      application_fee: 'has_fee',
       deadline: 'custom',
       deadline_from: '2026-12-01',
       deadline_to: '2026-12-31',

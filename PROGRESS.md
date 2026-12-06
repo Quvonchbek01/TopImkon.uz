@@ -2,7 +2,7 @@
 
 > The coding AI updates this file at the end of every stage (AGENTS.md section 5). Keep it under 180 lines. A new chat can resume from this file alone.
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 **Current stage:** Stage 12 — **live at `https://topimkon.uz`**, Supabase production linked and migrated. Left before launch: Brevo SMTP, Google OAuth, UptimeRobot, the content gate
 **Now, on top of Stage 12:** a full **design/brand rebuild** (owner: “avval dizayn, keyin kontent”). MVP features are unchanged; only the look and motion are being replaced. Palette is now **“Midnight & Aurora”** (owner: pick freely), documented in `DESIGN.md` + `animationdsgn.md` (research); prototypes in **`docs/proto/`**. The rebuild is applied **directly in `src/`** in small slices.
 **Release target:** MVP v1.0 (Stages 1-12)
@@ -21,6 +21,35 @@
 - **Sky fixed (owner: “only dark navy, ugly”):** the star-sky backdrop was near-black `rgb(0,0,3)`, which made the whole site read as a flat dark blue. It now sits on the **brand navy `rgb(7,14,34)`** with a broad **blue airglow** high in the sky and a faint horizon glow, brighter/larger stars and a softer vignette. The dark theme now looks like a real blue night sky, not a black void.
 - **Next:** restyle the remaining pages (Explore, detail, admin, auth) in the same spirit and re-check at 360px in light + dark. Also still open: Google OAuth, Search Console, 3 listings.
 - **Uncommitted on purpose:** `animationdsgn.md`, `docs/proto/*`, and the `src/` design edits.
+
+## UX bug-fix batch (owner review after the redesign, 2026-12-07)
+
+Owner found several UX bugs on the live redesign; fixed one by one in `src/`:
+
+- **Clipped active filter ring:** the Explore chip row used `overflow-x-auto`, which
+  cut off the `ring` on the active chip. Row is now `flex-wrap` + `min-w-0`;
+  `ActiveChips` announce changes via `aria-live="polite"`.
+- **Rotating hero/Explore placeholder:** `TypewriterSearchForm` (server wrapper) feeds
+  pre-resolved `next-intl` strings into a small client rotator (3500 ms, reduced-motion
+  aware). Wired into Home hero + Explore. New `search.placeholder2/3` + home
+  `searchPlaceholder2/3` keys added to uz/ru/en.
+- **Wrong "mos / mos emas" badge removed from MVP cards.** The per-user match score is a
+  PLUS ("For You", §13) feature. `ExploreCardControls` is now just the save button; the
+  eligibility engine itself stays (detail page + "only eligible" filter). Logged in §18.
+- **"Application fee" filter added (MVP):** `0014` adds `application_fee numeric not null
+  default 0` (`0` = no fee); `0015` re-creates `search_matches` with a `no_fee`/`has_fee`
+  predicate (URL key `fee`). Wired through `taxonomy.ts`, `types.ts`, `filters.ts`,
+  `explore-panels.tsx` (panel group, count, removable chip) and uz/ru/en. Logged in §18.
+  **Needs `npx supabase db push --remote --yes`** (prod is on 13 migrations).
+- **1–2 s lag on filter taps fixed:** Explore used to do a full `force-dynamic` server
+  round trip plus a client refetch per tap. Now the tap updates local state and rewrites
+  the URL with `history.replaceState`; only the client query refetches. A real router
+  navigation (link/back-forward) wins over the local override. Cursor resets each change.
+- **Login/signup now return home and save preferences:** `signInAction` falls back to
+  `/{locale}`; `saveOnboardingAction` redirects to `/{locale}` after saving. No more
+  forced manual navigation back. Logged in §18.
+- **Still to do from this batch:** push migrations `0014`+`0015` to production; the 7 DB
+  integration suites need a live local Supabase (`fetch failed` is environmental).
 
 ## Stage status
 

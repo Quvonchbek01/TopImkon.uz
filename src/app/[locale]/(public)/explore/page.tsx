@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { ExploreClient } from '@/components/explore/explore-client';
 import { ExploreQueryProvider } from '@/components/explore/explore-query-provider';
-import { SearchForm } from '@/components/search/search-form';
+import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
 import { pageMetadata } from '@/lib/i18n/metadata';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
 import { parseSearchParams, buildSearchRpcParams } from '@/lib/search/filters';
@@ -23,6 +23,7 @@ export default async function ExplorePage({
 }) {
   const locale = await requireLocale(params);
   const t = await getTranslations('pages.explore');
+  const tSearch = await getTranslations('search');
 
   let initial: SearchResult | null = null;
   let state: 'ok' | 'error' | 'unconfigured' = 'ok';
@@ -56,7 +57,13 @@ export default async function ExplorePage({
         {t('description')}
       </p>
 
-      <SearchForm locale={locale} id="explore-search" className="mt-6" />
+      <TypewriterSearchForm
+        id="explore-search"
+        action={`/${locale}/explore`}
+        placeholders={[tSearch('placeholder'), tSearch('placeholder2'), tSearch('placeholder3')]}
+        submitLabel={tSearch('submit')}
+        className="mt-6"
+      />
 
       <div className="mt-8">
         {state !== 'ok' || !initial ? (

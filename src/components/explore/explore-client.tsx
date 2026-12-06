@@ -14,7 +14,6 @@ import {
 } from '@/components/explore/explore-panels';
 import { ExploreResults } from '@/components/explore/explore-results';
 import { Button } from '@/components/ui/button';
-import { useRouter } from '@/lib/i18n/navigation';
 import {
   buildSearchRpcParams,
   parseSearchParams,
@@ -27,23 +26,34 @@ import { useSearchParams } from 'next/navigation';
 const PAGE_SIZE = 20;
 
 /**
- * Explore filter + results engine (PROJECT_SPEC.md section 8). The URL query
- * string is the single source of truth: every filter change rewrites it, and
- * the infinite query keys off it. The mobile bottom sheet and the desktop
- * sidebar share one panel; quick chips and active chips sit above the grid.
+ * Explore filter + results engine (PROJECT_SPEC.md section 8). The URL is the
+ * shareable source of truth: the first render reads it, and every filter change
+ * is written back to it. After the first render the change is applied to local
+ * state first and the URL is rewritten with `history.replaceState`, so tapping a
+ * chip never waits for a server round trip — only the client query refetches.
+ * In-app links and back/forward still arrive through the Next.js router.
  */
 export function ExploreClient({ initial }: { initial: SearchResult }) {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const t = useTranslations();
 
-  const filters = useMemo(() => parseSearchParams(searchParams), [searchParams]);
-  const serialized = useMemo(() => serializeSearchFilters(filters), [filters]);
+  const urlFilters = useMemo(() => parseSearchParams(searchParams), [searchParams]);
+  const urlKey = useMemo(() => serializeSearchFilters(urlFilters), [urlFilters]);
 
+  // Filter changes made on this page are kept as an override pinned to the URL
+  // key they came from. Rewriting the URL with `history.replaceState` does not
+  // re-render, so the override stays in force; when the Next.js router really
+  // navigates (a link, or back/forward) `urlKey` changes and the override is
+  // dropped, so the URL wins again. No effect, no setState cascade.
+  const [override, setOverride] = useState<{ base: string; filters: SearchFilters } | null>(null);
+  const filters = override !== null && override.base === urlKey ? override.filters : urlFilters;
+
+  const serialized = useMemo(() => serializeSearchFilters(filters), [filters]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  // The URL drives the sheet: closing happens on the toggle itself, and the
-  // "Show N results" button in the sheet also closes it. No effect needed.
+  // The server-rendered first page only belongs to the URL we loaded with; any
+  // other filter key must fetch its own results instead of reusing it.
+  const [firstKey] = useState(serialized);
 
   const query = useInfiniteQuery({
     queryKey: ['explore', serialized],
@@ -59,41 +69,54 @@ export function ExploreClient({ initial }: { initial: SearchResult }) {
     },
     getNextPageParam: (lastPage) => lastPage.next_cursor ?? undefined,
     staleTime: 60_000,
-    initialData: { pages: [initial], pageParams: [null] },
+    // Keep the current results on screen while the new filter loads, so the grid
+    // never flashes empty on every toggle.
+    placeholderData: (previous) => previous,
+    initialData: serialized === firstKey ? { pages: [initial], pageParams: [null] } : undefined,
   });
 
   const rows = useMemo(() => query.data?.pages.flatMap((page) => page.rows) ?? [], [query.data]);
   const total = query.data?.pages[0]?.total ?? 0;
 
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = query;
+
   // Infinite scroll: fetch the next page near the bottom.
   useEffect(() => {
     const onScroll = () => {
       if (
-        query.hasNextPage &&
-        !query.isFetchingNextPage &&
+        hasNextPage &&
+        !isFetchingNextPage &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 600
       ) {
-        query.fetchNextPage();
+        fetchNextPage();
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [query]);
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   function applyFilters(next: SearchFilters) {
-    router.replace(`/explore?${serializeSearchFilters(next)}`, { scroll: false });
+    const cleaned = { ...next, cursor: null };
+    setOverride({ base: urlKey, filters: cleaned });
+    // Rewrite the URL without a server render; a fresh load of the URL still
+    // reproduces the same search.
+    const queryString = serializeSearchFilters(cleaned);
+    const base = `${window.location.pathname}${queryString ? `?${queryString}` : ''}`;
+    window.history.replaceState(null, '', base);
   }
 
   const activeCount = activeFilterCount(filters);
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 min-w-0">
         <QuickChips filters={filters} onChange={applyFilters} />
         <SortMenu filters={filters} onChange={applyFilters} />
       </div>
 
-      <ActiveChips filters={filters} onChange={applyFilters} />
+      <div className="flex flex-wrap items-center gap-2 min-w-0" aria-live="polite">
+        <ActiveChips filters={filters} onChange={applyFilters} />
+      </div>
 
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold text-muted-foreground" role="status">
@@ -147,6 +170,7 @@ function activeFilterCount(filters: SearchFilters): number {
     filters.countries.length +
     filters.regions.length +
     filters.funding.length +
+    (filters.application_fee ? 1 : 0) +
     (filters.deadline ? 1 : 0) +
     (filters.language_test ? 1 : 0) +
     filters.modes.length +

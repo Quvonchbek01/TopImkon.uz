@@ -34,6 +34,8 @@ export type SearchCursor = {
   i: string;
 };
 
+export type ApplicationFeeFilter = 'no_fee' | 'has_fee';
+
 export type SearchFilters = {
   q: string;
   types: OpportunityType[];
@@ -42,6 +44,7 @@ export type SearchFilters = {
   countries: string[];
   regions: Region[];
   funding: FundingType[];
+  application_fee: ApplicationFeeFilter | null;
   deadline: DeadlineFilter | null;
   deadline_from: string | null;
   deadline_to: string | null;
@@ -64,6 +67,7 @@ export type SearchRpcParams = {
   countries?: string[];
   regions?: Region[];
   funding?: FundingType[];
+  application_fee?: ApplicationFeeFilter;
   deadline?: DeadlineFilter;
   deadline_from?: string;
   deadline_to?: string;

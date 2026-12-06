@@ -41,6 +41,8 @@
   "search": {
     "label": "Search",
     "placeholder": "Field, programme or country",
+    "placeholder2": "Scholarship, internship, competition",
+    "placeholder3": "Fully funded master's degree",
     "submit": "Search"
   },
   "auth": {
@@ -255,6 +257,7 @@
       "countries": "Country",
       "regions": "Region",
       "funding": "Funding",
+      "application_fee": "Application fee",
       "deadline": "Deadline",
       "language": "Language",
       "modes": "Format",
@@ -266,6 +269,10 @@
       "three_months": "Next 3 months",
       "custom": "Custom range",
       "rolling": "Rolling"
+    },
+    "applicationFeeOptions": {
+      "no_fee": "No fee",
+      "has_fee": "Has fee"
     },
     "customFrom": "From",
     "customTo": "To",
@@ -378,6 +385,8 @@
       "title": "Find the opportunity that actually fits you",
       "subtitle": "Scholarships, internships, exchange programmes and competitions — in one place for students and young people from Uzbekistan.",
       "searchPlaceholder": "For example: fully funded master's degree",
+      "searchPlaceholder2": "Scholarship, internship, competition",
+      "searchPlaceholder3": "Fully funded PhD programme",
       "exploreCta": "Browse all opportunities",
       "signupCta": "Create a free account",
       "shortcutsTitle": "Browse by type",

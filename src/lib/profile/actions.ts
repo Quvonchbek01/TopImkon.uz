@@ -128,6 +128,7 @@ export async function saveOnboardingAction(
 
   if (error) return { error: 'save_failed' };
 
+  // Saving preferences finishes onboarding; send the user straight home.
   revalidatePath(`/${locale}/profile`);
-  redirect(`/${locale}/profile`);
+  redirect(`/${locale}`);
 }

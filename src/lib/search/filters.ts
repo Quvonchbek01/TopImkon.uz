@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import {
+  APPLICATION_FEE_FILTERS,
+  applicationFeeFilterSchema,
   EDUCATION_LEVELS,
   educationLevelSchema,
   FIELDS_OF_STUDY,
@@ -77,6 +79,7 @@ export function emptySearchFilters(): SearchFilters {
     countries: [],
     regions: [],
     funding: [],
+    application_fee: null,
     deadline: null,
     deadline_from: null,
     deadline_to: null,
@@ -180,6 +183,7 @@ export function parseSearchParams(input: SearchParamsInput): SearchFilters {
   filters.countries = readCountryList(record);
   filters.regions = readEnumList(record, 'region', regionSchema);
   filters.funding = readEnumList(record, 'funding', fundingTypeSchema);
+  filters.application_fee = readEnumList(record, 'fee', applicationFeeFilterSchema)[0] ?? null;
   filters.modes = readEnumList(record, 'mode', workModeSchema);
   filters.include_closed = readBoolean(record, 'closed');
   filters.eligible_only = readBoolean(record, 'eligible');
@@ -230,6 +234,7 @@ export function serializeSearchFilters(filters: SearchFilters): string {
   appendList(params, 'country', filters.countries);
   appendList(params, 'region', filters.regions);
   appendList(params, 'funding', filters.funding);
+  if (filters.application_fee) params.set('fee', filters.application_fee);
 
   if (filters.deadline) {
     params.set('deadline', filters.deadline);
@@ -275,6 +280,7 @@ export function buildSearchRpcParams(
   if (filters.countries.length > 0) params.countries = filters.countries;
   if (filters.regions.length > 0) params.regions = filters.regions;
   if (filters.funding.length > 0) params.funding = filters.funding;
+  if (filters.application_fee) params.application_fee = filters.application_fee;
   if (filters.modes.length > 0) params.modes = filters.modes;
 
   if (filters.deadline) {
@@ -310,6 +316,7 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
     filters.countries.length > 0 ||
     filters.regions.length > 0 ||
     filters.funding.length > 0 ||
+    filters.application_fee !== null ||
     filters.deadline !== null ||
     filters.language_test !== null ||
     filters.modes.length > 0 ||
@@ -320,6 +327,7 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
 }
 
 export {
+  APPLICATION_FEE_FILTERS,
   DEADLINE_FILTERS,
   EDUCATION_LEVELS,
   FIELDS_OF_STUDY,

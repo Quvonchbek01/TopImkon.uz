@@ -61,6 +61,10 @@ export const FUNDING_TYPES = [
 ] as const;
 export const fundingTypeSchema = z.enum(FUNDING_TYPES);
 
+/** Application fee filter options. */
+export const APPLICATION_FEE_FILTERS = ['no_fee', 'has_fee'] as const;
+export const applicationFeeFilterSchema = z.enum(APPLICATION_FEE_FILTERS);
+
 export const REGIONS = [
   'europe',
   'north_america',

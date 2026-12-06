@@ -38,7 +38,7 @@ export async function signInAction(_state: AuthState, formData: FormData): Promi
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: authError(error.message) };
 
-  redirect(safeNextPath(String(formData.get('next') ?? ''), locale));
+  redirect(safeNextPath(String(formData.get('next') ?? ''), locale, `/${locale}`));
 }
 
 export async function signUpAction(_state: AuthState, formData: FormData): Promise<AuthState> {

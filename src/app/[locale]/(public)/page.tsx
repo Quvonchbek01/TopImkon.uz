@@ -2,7 +2,7 @@ import { ArrowRight, Clock3 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { HomeListingCard } from '@/components/home/home-listing-card';
-import { SearchForm } from '@/components/search/search-form';
+import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
 import { Button } from '@/components/ui/button';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { Link } from '@/lib/i18n/navigation';
@@ -44,6 +44,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
   const locale = await requireLocale(params);
   const t = await getTranslations('pages.home');
   const tTypes = await getTranslations('types');
+  const tSearch = await getTranslations('search');
 
   let sections: Awaited<ReturnType<typeof fetchHomeSections>> | null = null;
   try {
@@ -70,11 +71,15 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
               {t('subtitle')}
             </p>
 
-            <SearchForm
-              locale={locale}
+            <TypewriterSearchForm
               id="hero-search"
-              variant="hero"
-              placeholder={t('searchPlaceholder')}
+              action={`/${locale}/explore`}
+              placeholders={[
+                t('searchPlaceholder'),
+                t('searchPlaceholder2'),
+                t('searchPlaceholder3'),
+              ]}
+              submitLabel={tSearch('submit')}
               className="mt-7 max-w-2xl"
             />
 
@@ -167,9 +172,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
               <li
                 key={step.titleKey}
                 className={
-                  index === 0
-                    ? 'sm:col-span-2 lg:col-span-3 lg:row-span-2'
-                    : 'lg:col-span-3'
+                  index === 0 ? 'sm:col-span-2 lg:col-span-3 lg:row-span-2' : 'lg:col-span-3'
                 }
               >
                 <SpotlightCard className="flex h-full flex-col rounded-lg border border-border bg-card p-5 shadow-card">

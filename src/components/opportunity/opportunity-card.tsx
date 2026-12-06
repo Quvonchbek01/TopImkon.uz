@@ -103,7 +103,7 @@ export function OpportunityCard({ hit, locale }: OpportunityCardProps) {
                 {t('pages.explore.demoBadge')}
               </Badge>
             ) : null}
-            <ExploreCardControls hit={hit} />
+            <ExploreCardControls hit={{ id: hit.id }} />
           </div>
         </div>
 

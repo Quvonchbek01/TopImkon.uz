@@ -22,7 +22,11 @@ export default async function LoginPage({
   const locale = await requireLocale(params);
   const t = await getTranslations('auth');
   const query = await searchParams;
-  const next = safeNextPath(typeof query.next === 'string' ? query.next : undefined, locale);
+  const next = safeNextPath(
+    typeof query.next === 'string' ? query.next : undefined,
+    locale,
+    `/${locale}`,
+  );
   const errorCode = typeof query.error === 'string' ? query.error : null;
   const errorMessage = errorCode
     ? t(errorCode === 'google' ? 'errors.google_failed' : 'errors.generic')

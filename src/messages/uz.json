@@ -41,6 +41,8 @@
   "search": {
     "label": "Qidiruv",
     "placeholder": "Kasb, dastur yoki davlat",
+    "placeholder2": "Stipendiya, amaliyot, tanlov",
+    "placeholder3": "Töliq moliyalaştirilgan magistratura",
     "submit": "Qidiriş"
   },
   "auth": {
@@ -223,6 +225,7 @@
       "countries": "Davlat",
       "regions": "Hudud",
       "funding": "Moliyalaş",
+      "application_fee": "Ariza tölovi",
       "deadline": "Muddat",
       "language": "Til",
       "modes": "Format",
@@ -234,6 +237,10 @@
       "three_months": "Keyingi 3 oy",
       "custom": "Öz muddati",
       "rolling": "Doimiy qabul"
+    },
+    "applicationFeeOptions": {
+      "no_fee": "Bepul",
+      "has_fee": "Tölovli"
     },
     "customFrom": "Dan",
     "customTo": "Gacha",
@@ -346,6 +353,8 @@
       "title": "Özingizga mos imkoniyatni toping",
       "subtitle": "Stipendiyalar, amaliyotlar, almaşinuv dasturlari va tanlovlar — Özbekistonlik talabalar va yoşlar uçun bir joyda.",
       "searchPlaceholder": "Masalan: töliq moliyalaştiriladigan magistratura",
+      "searchPlaceholder2": "Stipendiya, amaliyot, tanlov",
+      "searchPlaceholder3": "Töliq moliyalaştirilgan doktorantura",
       "exploreCta": "Barça imkoniyatlar",
       "signupCta": "Bepul röyxatdan ötiş",
       "shortcutsTitle": "Turlar böyiça qidiriş",
