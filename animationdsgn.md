@@ -1,4 +1,4 @@
-# ANIMATION_NOTES.md â€” motion research and decisions
+# ANIMATION_NOTES.md — motion research and decisions
 
 > This is an optional research note, not an implementation specification. Current rules live in `DESIGN.md`; implementation truth is the code. Read this file only when changing motion or the atmospheric background.
 
@@ -20,9 +20,9 @@ TopImkon uses restrained, browser-native motion. The signature atmosphere is a d
 
 - Full-screen muddy aurora wash: rejected by owner.
 - Wind/trees background and alternative aurora ribbons: research prototypes only; not current product requirements.
-- â€œFan-made only / do not touch `src/` until the endâ€ integration rule: superseded. Approved design work is integrated directly in small slices.
+- “Fan-made only / do not touch `src/` until the end” integration rule: superseded. Approved design work is integrated directly in small slices.
 - Heavy WebGL, Spline, shader effects, smooth-scroll libraries, parallax, autoplay carousels and animation libraries for tiny effects: do not add without a measured case and owner approval.
-- Old orange/cream/espresso palette and old blue-only palette: superseded by â€œMidnight & Auroraâ€.
+- Old orange/cream/espresso palette and old blue-only palette: superseded by “Midnight & Aurora”.
 
 ## Implementation checklist
 

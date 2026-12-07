@@ -1,6 +1,6 @@
-# STAGE_PROMPTS.md â€” compact agent prompts
+# STAGE_PROMPTS.md — compact agent prompts
 
-> Use only after checking `PROGRESS.md`. MVP stages 1â€“12 are recorded as completed/deployed; do not rerun them blindly. Current remaining work is in `PROGRESS.md`. Each prompt should load only relevant sections, not every document.
+> Use only after checking `PROGRESS.md`. MVP stages 1–12 are recorded as completed/deployed; do not rerun them blindly. Current remaining work is in `PROGRESS.md`. Each prompt should load only relevant sections, not every document.
 
 ## Start / resume
 
@@ -21,22 +21,22 @@ Work on [STAGE / TASK]. Follow AGENTS.md.
 7. Report in Uzbek: what changed, files, commands, verification, remaining risks, next step. Stop and wait.
 ```
 
-## MVP stages (historical reference; stages 1â€“12 are marked done/deployed)
+## MVP stages (historical reference; stages 1–12 are marked done/deployed)
 
 | Stage | Scope | Read only |
 |---|---|---|
-| 1 | Foundation, app shell, i18n, design tokens, hosting spike | Architecture Â§Â§2â€“4; Design Â§Â§1â€“5 |
-| 2 | Database schema, constraints, RLS | Architecture Â§5; Project Spec Â§Â§4â€“5 |
-| 3 | Demo seed, Supabase helpers, validation, health endpoint, archive job | Architecture Â§Â§5, 9; Project Spec Â§6 |
-| 4 | Auth, profile, onboarding | Project Spec Â§9; Architecture Â§8 |
-| 5 | Search RPC, normalization, URL filters, facets, cursor | Project Spec Â§Â§4, 8; Architecture Â§Â§6â€“7 |
-| 6 | Home and Explore UI | Project Spec Â§Â§8, 10; Design Â§Â§4â€“6 |
-| 7 | Detail page and eligibility | Project Spec Â§Â§5, 7, 10; Architecture Â§7 |
-| 8 | Saved, suggest, report | Project Spec Â§Â§9â€“10; Architecture Â§5 |
-| 9 | Admin CRUD, moderation queues, audit | Project Spec Â§11; Architecture Â§5 |
-| 10 | CSV import and manual Telegram post generator | Project Spec Â§Â§6, 11 |
-| 11 | SEO, security, performance, accessibility, tests | Project Spec Â§15; Architecture Â§Â§11â€“15; Design Â§7 |
-| 12 | Deploy, backups, launch checklist and content gate | README; Architecture Â§Â§3, 16â€“18; Project Spec Â§6 |
+| 1 | Foundation, app shell, i18n, design tokens, hosting spike | Architecture §§2–4; Design §§1–5 |
+| 2 | Database schema, constraints, RLS | Architecture §5; Project Spec §§4–5 |
+| 3 | Demo seed, Supabase helpers, validation, health endpoint, archive job | Architecture §§5, 9; Project Spec §6 |
+| 4 | Auth, profile, onboarding | Project Spec §9; Architecture §8 |
+| 5 | Search RPC, normalization, URL filters, facets, cursor | Project Spec §§4, 8; Architecture §§6–7 |
+| 6 | Home and Explore UI | Project Spec §§8, 10; Design §§4–6 |
+| 7 | Detail page and eligibility | Project Spec §§5, 7, 10; Architecture §7 |
+| 8 | Saved, suggest, report | Project Spec §§9–10; Architecture §5 |
+| 9 | Admin CRUD, moderation queues, audit | Project Spec §11; Architecture §5 |
+| 10 | CSV import and manual Telegram post generator | Project Spec §§6, 11 |
+| 11 | SEO, security, performance, accessibility, tests | Project Spec §15; Architecture §§11–15; Design §7 |
+| 12 | Deploy, backups, launch checklist and content gate | README; Architecture §§3, 16–18; Project Spec §6 |
 
 ## Current launch gate
 
@@ -48,15 +48,15 @@ Finish only the remaining MVP launch items in PROGRESS.md. The content requireme
 
 | Stage | Scope | Read only |
 |---|---|---|
-| 13 | Application tracker (Kanban/list, notes, reminder date) | Project Spec Â§Â§3, 10; Architecture Â§Â§5, 9 |
-| 14 | Notification queue, email/in-app delivery, unsubscribe | Project Spec Â§12; Architecture Â§Â§9â€“10 |
-| 15 | Saved searches and deadline reminders | Project Spec Â§Â§8, 12; Architecture Â§Â§9â€“10 |
-| 16 | For You scoring and behavior events | Project Spec Â§13; Architecture Â§Â§5â€“7 |
-| 17 | Turnstile, Upstash rate limits, PostHog | Architecture Â§Â§2, 12â€“15 |
+| 13 | Application tracker (Kanban/list, notes, reminder date) | Project Spec §§3, 10; Architecture §§5, 9 |
+| 14 | Notification queue, email/in-app delivery, unsubscribe | Project Spec §12; Architecture §§9–10 |
+| 15 | Saved searches and deadline reminders | Project Spec §§8, 12; Architecture §§9–10 |
+| 16 | For You scoring and behavior events | Project Spec §13; Architecture §§5–7 |
+| 17 | Turnstile, Upstash rate limits, PostHog | Architecture §§2, 12–15 |
 
 ## Later: TopImkon Assistant
 
-Do not implement until `PROJECT_SPEC.md` Â§19.8 prerequisites are met and the owner approves provider, monthly cost cap, web-search provider, history retention and voice approach. Implement in separate tested phases: text/read-only â†’ confirmed actions â†’ sourced web research â†’ voice. Never give it admin powers.
+Do not implement until `PROJECT_SPEC.md` §19.8 prerequisites are met and the owner approves provider, monthly cost cap, web-search provider, history retention and voice approach. Implement in separate tested phases: text/read-only → confirmed actions → sourced web research → voice. Never give it admin powers.
 
 ## Fix prompt
 

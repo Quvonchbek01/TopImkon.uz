@@ -1,6 +1,6 @@
-# PROGRESS.md â€” current project state
+# PROGRESS.md — current project state
 
-> Keep this file short (target â‰¤100 lines). Update only current state; put durable product rules in `PROJECT_SPEC.md` and technical details in `ARCHITECTURE.md`.
+> Keep this file short (target ≤100 lines). Update only current state; put durable product rules in `PROJECT_SPEC.md` and technical details in `ARCHITECTURE.md`.
 
 **Last reconciled:** 2026-12-08 (owner corrections applied)  
 **Release:** MVP, Stage 12 deployed; launch gate not yet met.  
@@ -22,14 +22,14 @@
 
 | Stage | Scope | Recorded status |
 |---|---|---|
-| 1â€“11 | Foundation through hardening | Done in prior progress log |
+| 1–11 | Foundation through hardening | Done in prior progress log |
 | 12 | Deployment | Deployed; launch gate remains |
-| 13â€“17 | PLUS: tracker, notifications, saved searches, For You, abuse protection/analytics | Not started; blocked until MVP launch |
-| L1 | TopImkon Assistant | LATER; prerequisites in `PROJECT_SPEC.md` Â§19 |
+| 13–17 | PLUS: tracker, notifications, saved searches, For You, abuse protection/analytics | Not started; blocked until MVP launch |
+| L1 | TopImkon Assistant | LATER; prerequisites in `PROJECT_SPEC.md` §19 |
 
 ## Known open items to verify / finish
 
-1. Reach **â‰¥150 published real opportunities**; every listing needs official source/application links, at least 10 types represented, and â‰¥70% verified within the last 30 days.
+1. Reach **≥150 published real opportunities**; every listing needs official source/application links, at least 10 types represented, and ≥70% verified within the last 30 days.
 2. Confirm production has migrations `0014` and `0015` applied. They add the application-fee field/filter. The previous log says production was still on 13 migrations.
 3. Confirm UptimeRobot (or equivalent) is monitoring `/api/health` and that Search Console sitemap submission is complete. The previous log did not establish completion.
 4. Re-run launch checks on production: signup + email confirmation, Google sign-in, password reset, admin permissions, Explore filters, detail links, sitemap/robots, mobile layout, and health endpoint.

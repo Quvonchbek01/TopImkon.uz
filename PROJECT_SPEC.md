@@ -50,7 +50,7 @@ Visitors can browse and search without an account. An account unlocks eligibilit
 **[MVP]**
 - Public browsing, search, 10 filters, listing detail with SEO
 - Accounts (email + Google), 3-step onboarding, profile (export/delete data)
-- Eligibility checker (pure TS function) on the detail page (no per-user match badge on cards â€” that is Plus "For You"); "only what I am eligible for" filter
+- Eligibility checker (pure TS function) on the detail page (no per-user match badge on cards — that is Plus "For You"); "only what I am eligible for" filter
 - Saved items
 - "Suggest an opportunity" and "Report" forms (login required)
 - Admin panel: listing CRUD with translations, draft/publish, verify/feature, duplicate warning, CSV import, reports queue, suggestions queue, audit log, re-verification list, **Telegram post generator**
@@ -265,7 +265,7 @@ Role-protected (`admin`, `editor`), enforced on the server.
 ## 14. Localization rules
 
 - All UI text via translation files; no hardcoded strings.
-- Uzbek is Latin script by default, written in the **new alphabet** (Ã¶, ÄŸ, ÅŸ, Ã§ and the apostrophe â€™; law No. Oâ€˜RQ-1184 of 21 Oct 2026, in force about April 2027). Search understands both the old and the new spelling. Admin text is stored as authored; the admin form warns when Uzbek text contains old forms (oÊ», gÊ») so the editor can fix them by hand.
+- Uzbek is Latin script by default, written in the **new alphabet** (ö, ğ, ş, ç and the apostrophe ’; law No. O‘RQ-1184 of 21 Oct 2026, in force about April 2027). Search understands both the old and the new spelling. Admin text is stored as authored; the admin form warns when Uzbek text contains old forms (oʻ, gʻ) so the editor can fix them by hand.
 - Dates, numbers and relative time ("9 kun qoldi") localized.
 - Listing content fallback: user locale -> English -> any available. Only one locale is required per listing.
 - URLs are locale-prefixed; `hreflang` on public pages.
@@ -290,7 +290,7 @@ Role-protected (`admin`, `editor`), enforced on the server.
 2. Sharing an Explore URL reproduces the same filters and results.
 3. A user who is not eligible for a listing sees exactly which requirement fails.
 4. Open listings only appear in Explore by default; closed ones need "Include closed"; archived ones never appear in lists.
-5. Typo test: "scolarship" and "stipendya" return relevant results. Alphabet test: "Ã¶zbekiston", "oÊ»zbekiston", "o'zbekiston" and "ozbekiston" return the same results.
+5. Typo test: "scolarship" and "stipendya" return relevant results. Alphabet test: "özbekiston", "oʻzbekiston", "o'zbekiston" and "ozbekiston" return the same results.
 6. An admin imports a 100-row CSV, sees row errors, fixes them, and commits only valid rows.
 7. A non-admin cannot reach any admin page or action.
 8. A user can export and delete their data.
@@ -313,12 +313,12 @@ Role-protected (`admin`, `editor`), enforced on the server.
 
 | Date | Decision |
 |---|---|
-| 2026-12-02 | Product is split into MVP (Stages 1â€“12), PLUS (13â€“17), and LATER. |
+| 2026-12-02 | Product is split into MVP (Stages 1–12), PLUS (13–17), and LATER. |
 | 2026-12-02 | Eligibility is computed in TypeScript; SQL may only pre-filter candidates permissively. |
 | 2026-12-02 | MVP reports/suggestions require login and have DB-enforced daily limits; Turnstile/Upstash are Plus. |
 | 2026-12-02 | MVP background job is `archive_expired` via `pg_cron`; app notification cron is Plus. |
 | 2026-12-04 | Production host is Netlify Free; production domain is `https://topimkon.uz`. |
-| 2026-12-06 | Current visual direction is â€œMidnight & Auroraâ€; dark is default, light theme is supported, green accents are allowed. See `DESIGN.md`; actual token values live in code. |
+| 2026-12-06 | Current visual direction is “Midnight & Aurora”; dark is default, light theme is supported, green accents are allowed. See `DESIGN.md`; actual token values live in code. |
 | 2026-12-07 | MVP Explore includes an application-fee filter (`fee`: no fee / has fee), implemented by migrations `0014` and `0015`. Confirm both are applied in production before relying on the filter. |
 | 2026-12-07 | Explore filter changes update URL/local state client-first; server navigation and browser history remain authoritative. |
 | 2026-12-08 | Brevo SMTP, production Supabase and Google OAuth are configured. Do not list them as pending. |

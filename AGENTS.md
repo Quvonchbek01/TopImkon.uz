@@ -1,4 +1,4 @@
-# AGENTS.md â€” coding-agent rules
+# AGENTS.md — coding-agent rules
 
 Read this file, then `PROGRESS.md`. Do not read every project document by default.
 
@@ -6,10 +6,10 @@ Read this file, then `PROGRESS.md`. Do not read every project document by defaul
 
 1. Always read `AGENTS.md` + `PROGRESS.md`.
 2. Read only the relevant sections of one source document:
-   - product behavior/data/content â†’ `PROJECT_SPEC.md`
-   - database, APIs, security, hosting, packages â†’ `ARCHITECTURE.md`
-   - UI, tokens, typography, motion â†’ `DESIGN.md`
-   - current stage task â†’ matching section in `STAGE_PROMPTS.md`
+   - product behavior/data/content → `PROJECT_SPEC.md`
+   - database, APIs, security, hosting, packages → `ARCHITECTURE.md`
+   - UI, tokens, typography, motion → `DESIGN.md`
+   - current stage task → matching section in `STAGE_PROMPTS.md`
 3. Read `DEFERRED.md` only when planning post-MVP work or checking a deferred item.
 4. Read `animationdsgn.md` only for a motion/design research task. It is background, not a spec.
 5. Read `README.md` only for setup, scripts, deployment or troubleshooting.
@@ -26,11 +26,11 @@ Read this file, then `PROGRESS.md`. Do not read every project document by defaul
 
 ## 3. Release boundaries
 
-- **MVP:** stages 1â€“12. Do not add Plus/Later features before the launch gate.
-- **PLUS:** stages 13â€“17, only after MVP launch.
+- **MVP:** stages 1–12. Do not add Plus/Later features before the launch gate.
+- **PLUS:** stages 13–17, only after MVP launch.
 - **LATER:** ideas only; no implementation until explicitly promoted.
 - Sentry is **LATER**, not an MVP requirement. It is optional error monitoring.
-- MVP content gate: at least **150 published real opportunities**. This is a minimum, not a total cap. Also meet the type, verification and source requirements in `PROJECT_SPEC.md` Â§6.
+- MVP content gate: at least **150 published real opportunities**. This is a minimum, not a total cap. Also meet the type, verification and source requirements in `PROJECT_SPEC.md` §6.
 
 ## 4. Stage protocol
 
@@ -48,7 +48,7 @@ Read this file, then `PROGRESS.md`. Do not read every project document by defaul
 - Database changes use new numbered migrations. Never edit an applied migration. Enable RLS in the migration that creates each user-data table.
 - Never expose secrets to client code or commit `.env.local`. Keep `.env.example` current.
 - All UI strings use `next-intl` (`uz`, `ru`, `en`).
-- Uzbek UI uses the agreed new Latin spelling (`Ã¶`, `ÄŸ`, `ÅŸ`, `Ã§`, `â€™`); search must still handle common legacy spellings. Do not blindly transliterate names.
+- Uzbek UI uses the agreed new Latin spelling (`ö`, `ğ`, `ş`, `ç`, `’`); search must still handle common legacy spellings. Do not blindly transliterate names.
 - Use only services allowed for the active release. Prefer free/open-source; ask before introducing a paid dependency.
 - Follow `DESIGN.md` tokens; no arbitrary hex values in components.
 - Mobile-first: test at 360px; every list needs loading, empty and error states. Support keyboard, visible focus and AA contrast.
@@ -60,7 +60,7 @@ Read this file, then `PROGRESS.md`. Do not read every project document by defaul
 - Acceptance criteria for the task pass.
 - Run the relevant tests plus `npm run check` and `npm run build` when feasible; report anything not run and why.
 - New logic has tests; new tables have RLS tests; touched pages have no console errors.
-- Update docs only where facts changed. Record durable product decisions in `PROJECT_SPEC.md` Â§18.
+- Update docs only where facts changed. Record durable product decisions in `PROJECT_SPEC.md` §18.
 
 ## 7. Debugging and Git
 

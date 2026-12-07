@@ -1,4 +1,4 @@
-# DESIGN.md â€” TopImkon visual system
+# DESIGN.md — TopImkon visual system
 
 > Visual source of truth for implementation. Product behavior: `PROJECT_SPEC.md`. Technical constraints: `ARCHITECTURE.md`.
 > **Do not infer token values from this document:** `src/styles/tokens.css` is canonical; `src/lib/design/tokens.ts` is its typed mirror. Verify both before changing colors.
@@ -18,7 +18,7 @@ Principles:
 
 - All component colors come from semantic CSS variables / Tailwind token mappings. No raw hex in components.
 - Exact values are owned by `src/styles/tokens.css`; `src/lib/design/tokens.ts` must match. Tests are authoritative for contrast.
-- Dark surfaces must be visibly distinct: page background â†’ card surface â†’ raised surface. Do not flatten everything into one navy.
+- Dark surfaces must be visibly distinct: page background → card surface → raised surface. Do not flatten everything into one navy.
 - Light theme uses a cool, pale background with clear card boundaries.
 - Accent families include indigo, violet, cyan, amber, rose and green. Green is allowed.
 - Success/verified uses the dedicated success token; danger/error uses the danger token. Do not repurpose status colors for decorative tags.
@@ -30,8 +30,8 @@ Principles:
 - Headings: Space Grotesk.
 - Body and interface: Inter.
 - Instrument Serif italic is decorative only, used sparingly in the hero if still present in the implementation.
-- Keep text hierarchy compact: display â†’ H1 â†’ H2 â†’ H3 â†’ body â†’ small/caption. Avoid long line lengths; body copy should remain comfortable to scan.
-- Test Uzbek, Russian and English glyphs, including `Ã¶ ÄŸ ÅŸ Ã§ â€™`, Cyrillic and legacy user-entered spellings. Never allow fallback glyphs to change the visual weight unexpectedly.
+- Keep text hierarchy compact: display → H1 → H2 → H3 → body → small/caption. Avoid long line lengths; body copy should remain comfortable to scan.
+- Test Uzbek, Russian and English glyphs, including `ö ğ ş ç ’`, Cyrillic and legacy user-entered spellings. Never allow fallback glyphs to change the visual weight unexpectedly.
 - Use tabular numerals for deadlines, counts and amounts.
 
 ## 4. Layout and responsive behavior
@@ -53,7 +53,7 @@ Principles:
 4. Type and field tags.
 5. Deadline state with text + icon; never color alone.
 
-Do not show a personal â€œmatch / not matchâ€ score on MVP cards. Eligibility details belong on the opportunity detail page and the eligibility filter. Personalized match scores belong to PLUS For You only.
+Do not show a personal “match / not match” score on MVP cards. Eligibility details belong on the opportunity detail page and the eligibility filter. Personalized match scores belong to PLUS For You only.
 
 ### Search and filters
 
@@ -86,7 +86,7 @@ Current documented patterns (keep only if they remain present in code):
 - Short hero entrance and typewriter search placeholder; reduced-motion users get a static placeholder.
 - Scroll reveal for selected Home sections; no animation of long body text.
 - Page cross-fade where browser support allows.
-- Bento layout for Home â€œHow it worksâ€ / trust content and subtle pointer spotlight on suitable desktop cards.
+- Bento layout for Home “How it works” / trust content and subtle pointer spotlight on suitable desktop cards.
 
 Rules:
 - Animate opacity/transform where possible; avoid layout-triggering animation.
@@ -98,7 +98,7 @@ Rules:
 ## 7. Accessibility and quality gates
 
 - WCAG AA text contrast; visible focus for every control.
-- Minimum touch target 44Ã—44px.
+- Minimum touch target 44×44px.
 - Keyboard navigation, labeled controls, semantic landmarks and dialog focus management.
 - Do not communicate status by color alone.
 - Test 360px mobile, 200% zoom, light and dark themes, keyboard-only use, and reduced motion.

@@ -1,4 +1,4 @@
-# DEFERRED.md â€” postponed work
+# DEFERRED.md — postponed work
 
 > This file contains intentional post-launch work and non-blocking improvements only. Current launch blockers belong in `PROGRESS.md`. Do not duplicate completed setup tasks here.
 
@@ -17,12 +17,12 @@
 | Admin role-management UI | Roles can be managed through the protected database/admin process. | More staff members need self-service role management. |
 | Dedicated report restore control | Existing status editing can restore a listing. | Admin workflow shows this is confusing or error-prone. |
 | Automatic Telegram publishing | MVP generates copy-ready text; posting remains manual. | Owner chooses a bot/channel workflow and permission model. |
-| Email/in-app notifications and deadline reminders | PLUS stages 14â€“15. | After MVP launch; follow the PLUS stage order. |
+| Email/in-app notifications and deadline reminders | PLUS stages 14–15. | After MVP launch; follow the PLUS stage order. |
 | Application tracker | PLUS Stage 13. | After MVP launch. |
 | Saved searches and alerts | PLUS Stage 15; depends on notification engine. | After tracker/notification prerequisites. |
 | For You personalization | PLUS Stage 16; needs profile/behavior data. | After real usage data exists. |
 | Turnstile, Upstash and PostHog | PLUS Stage 17; add only when justified by abuse/traffic. | After MVP launch and usage review. |
-| TopImkon Assistant (text, actions, web research, voice) | Requires Plus foundations, demand evidence and an explicit AI cost/provider decision. | All prerequisites in `PROJECT_SPEC.md` Â§19.8 are met. |
+| TopImkon Assistant (text, actions, web research, voice) | Requires Plus foundations, demand evidence and an explicit AI cost/provider decision. | All prerequisites in `PROJECT_SPEC.md` §19.8 are met. |
 | Mobile app, payments/sponsored listings, organization accounts, scrapers/RSS | Product ideas only; not approved scope. | Owner explicitly promotes an item and updates the spec. |
 
 ## Performance / maintenance backlog
