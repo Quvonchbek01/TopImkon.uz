@@ -13,10 +13,11 @@
 - Google OAuth: **configured/completed** (owner-confirmed).
 - Sentry: optional; **LATER**, not an MVP blocker.
 - Required MVP content: **at least 150 published real opportunities** (no upper limit).
-- **Live count 2026-12-08** (measured from the production search facets): **43 published opportunities in 15 countries, 11 of 14 types**. At least **107 more** listings are needed.
-- Type coverage 11/14: missing `scholarship_phd`, `grant`, `job_entry`. (Requirement is 10/14, so the type gate is met; adding these three types "tops it up".)
+- **Live DB 2026-12-08** (read-only production query): **48 published** + 1 archived, all real (`is_demo = false`). Of the 48, **43 are still open** and 5 have passed deadlines (they still show in search while lifecycle catches up).
+- Types: **13 of 14** have listings; only `grant` is missing. Countries: 15. All 48 have a source link and an application link, and all 48 were verified within the last 30 days.
+- **Gap to the gate: 102 more published listings** (48 → 150). Adding `grant` listings also completes the 14/14 type coverage.
 - Home "at a glance" numbers are now **live** from the database (count, countries, type count); message values (`trust*Value`) are only fallbacks.
-- Demo listings were reported deleted on 2026-12-04; verify production before public launch.
+- Local `content/real/` CSVs hold 49 unique listings from 2026-12-04; production now has 48 published + 1 archived after later edits.
 
 ## Stage status
 
@@ -29,7 +30,7 @@
 
 ## Known open items to verify / finish
 
-1. Reach **≥150 published real opportunities** (now 43); every listing needs official source/application links, at least 10 types represented (met: 11), and ≥70% verified within the last 30 days.
+1. Reach **≥150 published real opportunities** (now 48). Content requirements already met: every listing has official source + application links, 13/14 types (≥10 required), 48/48 verified within 30 days. Only volume and a few `grant` listings remain.
 2. ~~Migrations `0014`/`0015`~~ — **done 2026-12-08**: `supabase db push --linked --yes` applied both; the `fee` filter works on production.
 3. Confirm UptimeRobot (or equivalent) is monitoring `/api/health` and that Search Console sitemap submission is complete. The previous log did not establish completion.
 4. Re-run launch checks on production: signup + email confirmation, Google sign-in, password reset, admin permissions, Explore filters, detail links, sitemap/robots, mobile layout, and health endpoint.
