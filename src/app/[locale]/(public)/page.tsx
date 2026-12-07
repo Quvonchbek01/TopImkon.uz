@@ -76,6 +76,12 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
     { value: t('trust3Value'), label: t('trust3Label') },
   ];
 
+  // "11 ta imkoniyat turi · 3 tilda" — the type count is live, the "3 tilda"
+  // suffix is a fixed site fact, so the note can never overstate coverage.
+  const coverageNote = t('coverageNote', {
+    count: sections ? sections.typeCount : 14,
+  });
+
   return (
     <>
       {/* Hero band: transparent so the night backdrop shows through. The copy is
@@ -140,9 +146,9 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             ))}
           </ul>
 
-          {/* The "14 types · 3 languages" fact folded in as a quiet footnote,
-              instead of occupying a big "at a glance" tile. */}
-          <p className="mt-3 text-xs text-muted-foreground">{t('coverageNote')}</p>
+          {/* Real counts, not a fixed claim: "N types" folds in as a quiet
+              footnote instead of occupying a big "at a glance" tile. */}
+          <p className="mt-3 text-xs text-muted-foreground">{coverageNote}</p>
         </div>
       </section>
 

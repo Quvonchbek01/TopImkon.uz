@@ -13,6 +13,8 @@ export type HomeSections = {
   totalPublished: number;
   /** How many distinct countries the published listings cover (trust numbers). */
   countryCount: number;
+  /** How many of the 14 opportunity types currently have at least one listing. */
+  typeCount: number;
 };
 
 async function rpc(params: Record<string, unknown>): Promise<SearchResult> {
@@ -37,14 +39,16 @@ export async function fetchHomeSections(): Promise<HomeSections> {
     rpc({ sort: 'deadline', limit: 1 }),
   ]);
 
-  // The facets carry a per-country tally for the current (unfiltered) query, so
-  // one limit-1 call is enough to count how many countries are represented.
+  // The facets carry a per-country and per-type tally for the current
+  // (unfiltered) query, so one limit-1 call is enough to count them.
   const countries = Object.values(total.facets?.countries ?? {}).filter((count) => count > 0);
+  const types = Object.values(total.facets?.types ?? {}).filter((count) => count > 0);
 
   return {
     closingSoon: closing.rows,
     featured: featured.rows,
     totalPublished: total.total,
     countryCount: countries.length,
+    typeCount: types.length,
   };
 }
