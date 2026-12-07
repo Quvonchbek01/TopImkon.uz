@@ -29,10 +29,18 @@ Owner found several UX bugs on the live redesign; fixed one by one in `src/`:
 - **Clipped active filter ring:** the Explore chip row used `overflow-x-auto`, which
   cut off the `ring` on the active chip. Row is now `flex-wrap` + `min-w-0`;
   `ActiveChips` announce changes via `aria-live="polite"`.
-- **Rotating hero/Explore placeholder:** `TypewriterSearchForm` (server wrapper) feeds
-  pre-resolved `next-intl` strings into a small client rotator (3500 ms, reduced-motion
-  aware). Wired into Home hero + Explore. New `search.placeholder2/3` + home
-  `searchPlaceholder2/3` keys added to uz/ru/en.
+- **Rotating hero/Explore placeholder:** `TypewriterSearchForm` (server wrapper)
+  feeds pre-resolved `next-intl` strings into a client rotator. Upgraded the same day
+  from a plain swap to a real **typewriter** (types → holds → erases → types the next
+  prompt, blinking caret, text is blurred until typed, hides once the user types),
+  with `prefers-reduced-motion` showing a static prompt. Wired into Home hero +
+  Explore. New `search.placeholder2/3` + home `searchPlaceholder2/3` keys in uz/ru/en.
+- **Mobile page could be dragged sideways / bounced.** `html`+`body` are now
+  `overflow-x: clip` (guarantees no horizontal drag, `clip` keeps the sticky header
+  working) and `body` sets `overscroll-behavior-y: none` (stops the rubber-band
+  bounce that made the page look like it slid while the fixed sky stayed still).
+  Checked Home, Explore, Saved, login, about at 360/390 px and after rotation:
+  no overflow.
 - **Wrong "mos / mos emas" badge removed from MVP cards.** The per-user match score is a
   PLUS ("For You", §13) feature. `ExploreCardControls` is now just the save button; the
   eligibility engine itself stays (detail page + "only eligible" filter). Logged in §18.

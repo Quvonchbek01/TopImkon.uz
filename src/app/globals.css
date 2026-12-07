@@ -8,11 +8,19 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* A phone must never be able to drag the whole page sideways. `clip` (not
+       `hidden`) adds no scroll container, so the sticky header keeps working. */
+    overflow-x: clip;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     min-height: 100dvh;
+    /* Belt and braces against a stray wide element on a small screen. */
+    overflow-x: clip;
+    /* The overscroll "rubber band" made the page look like it slid while the
+       fixed sky stood still; stop the bounce and the scroll chaining. */
+    overscroll-behavior-y: none;
   }
 
   /* Display type (animationdsgn.md §11.4): headings use Space Grotesk, body/UI
@@ -95,6 +103,31 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* --- Typewriter caret (search placeholder, animationdsgn.md 8.4) ----------
+   A 1px bar that blinks while the placeholder types itself out. It vanishes
+   for reduced-motion users, who only see the static prompt. */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.type-caret {
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    animation: none;
+    opacity: 1;
   }
 }
 
