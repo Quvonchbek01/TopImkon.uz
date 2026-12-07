@@ -112,7 +112,7 @@ export function ListingForm({
 
       <section>
         <h2 className="text-lg font-bold text-foreground">{t('basics')}</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Label htmlFor="slug" text={t('slug')} hint={t('slugHint')}>
             <Input id="slug" name="slug" defaultValue={initial.slug} required maxLength={120} />
           </Label>
@@ -169,7 +169,7 @@ export function ListingForm({
 
       <section>
         <h2 className="text-lg font-bold text-foreground">{t('location')}</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Label htmlFor="country" text={t('country')}>
             <select
               id="country"
@@ -228,7 +228,7 @@ export function ListingForm({
 
       <section>
         <h2 className="text-lg font-bold text-foreground">{t('fundingAndDeadline')}</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Label htmlFor="funding_type" text={t('fundingType')}>
             <select
               id="funding_type"
@@ -359,7 +359,7 @@ export function ListingForm({
             selected={initial.nationality_countries}
             columns={4}
           />
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <Label htmlFor="min_gpa" text={t('minGpa')}>
               <Input
                 id="min_gpa"
@@ -525,10 +525,7 @@ export function ListingForm({
               </Label>
 
               {hints.length > 0 ? (
-                <div
-                  role="status"
-                  className="rounded-md bg-brand-50 p-3 text-sm text-brand-700"
-                >
+                <div role="status" className="rounded-md bg-brand-50 p-3 text-sm text-brand-700">
                   <p className="font-semibold">{t('alphabetHintTitle')}</p>
                   <p className="mt-1">{t('alphabetHintBody')}</p>
                   <ul className="mt-2 list-disc pl-5 font-mono text-xs">

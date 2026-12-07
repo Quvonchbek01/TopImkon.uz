@@ -27,11 +27,18 @@ const steps = [
   { titleKey: 'step3Title', bodyKey: 'step3Body' },
 ] as const;
 
-const trust = [
-  { valueKey: 'trust1Value', labelKey: 'trust1Label' },
-  { valueKey: 'trust2Value', labelKey: 'trust2Label' },
-  { valueKey: 'trust3Value', labelKey: 'trust3Label' },
-] as const;
+/**
+ * Splits the hero title around a highlighted phrase. The server-rendered text
+ * stays whole (fluid, translatable); only the matched phrase is wrapped in the
+ * accent span. If the phrase is absent the title renders unchanged, so a bad
+ * translation can never drop words.
+ */
+function splitHighlight(title: string, highlight: string): [string, string, string] | null {
+  if (!highlight) return null;
+  const index = title.indexOf(highlight);
+  if (index < 0) return null;
+  return [title.slice(0, index), highlight, title.slice(index + highlight.length)];
+}
 
 /**
  * Home screen (Stage 6): hero search, type shortcuts, the closing-soon strip,
@@ -56,6 +63,19 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
   const closingSoon = sections?.closingSoon ?? [];
   const featured = sections?.featured ?? [];
 
+  const titleParts = splitHighlight(t('title'), t('titleHighlight'));
+
+  // Real database counts; the message values are the last-known snapshot and
+  // only used if the sections query failed, so the cards never read "0".
+  const totalListings = sections ? String(sections.totalPublished) : t('trust1Value');
+  const countryCount = sections ? String(sections.countryCount) : t('trust2Value');
+
+  const trustItems = [
+    { value: totalListings, label: t('trust1Label') },
+    { value: countryCount, label: t('trust2Label') },
+    { value: t('trust3Value'), label: t('trust3Label') },
+  ];
+
   return (
     <>
       {/* Hero band: transparent so the night backdrop shows through. The copy is
@@ -64,7 +84,15 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         <div className="mx-auto w-full max-w-[1200px] px-4 pb-12 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-24">
           <div className="intro max-w-3xl">
             <h1 className="max-w-[18ch] text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-7xl">
-              {t('title')}
+              {titleParts ? (
+                <>
+                  {titleParts[0]}
+                  <span className="title-accent">{titleParts[1]}</span>
+                  {titleParts[2]}
+                </>
+              ) : (
+                t('title')
+              )}
             </h1>
 
             <p className="mt-4 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
@@ -111,6 +139,10 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
               </li>
             ))}
           </ul>
+
+          {/* The "14 types · 3 languages" fact folded in as a quiet footnote,
+              instead of occupying a big "at a glance" tile. */}
+          <p className="mt-3 text-xs text-muted-foreground">{t('coverageNote')}</p>
         </div>
       </section>
 
@@ -130,7 +162,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
                 </Link>
               </Button>
             </div>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {closingSoon.map((hit) => (
                 <li key={hit.id} className="h-full">
                   <HomeListingCard hit={hit} locale={locale} />
@@ -148,7 +180,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
               {t('featuredTitle')}
             </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((hit) => (
                 <li key={hit.id} className="h-full">
                   <HomeListingCard hit={hit} locale={locale} />
@@ -167,7 +199,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
           </h2>
           <p className="mt-2 max-w-[60ch] text-muted-foreground">{t('howSubtitle')}</p>
 
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {steps.map((step, index) => (
               <li
                 key={step.titleKey}
@@ -190,25 +222,26 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      {/* Trust numbers. */}
+      {/* Trust numbers: real counts (listings, countries) plus the free promise. */}
       <section className="reveal pt-12 lg:pt-16">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             {t('trustTitle')}
           </h2>
-          <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {trust.map((item, index) => (
+          <p className="mt-2 max-w-[60ch] text-muted-foreground">{t('trustSubtitle')}</p>
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {trustItems.map((item, index) => (
               <SpotlightCard
-                key={item.valueKey}
+                key={item.label}
                 className={
                   index === 0
                     ? 'flex flex-col rounded-lg border border-border bg-card p-6 sm:col-span-2 lg:col-span-2'
                     : 'flex flex-col rounded-lg border border-border bg-card p-6'
                 }
               >
-                <dt className="order-2 mt-1 text-sm text-muted-foreground">{t(item.labelKey)}</dt>
+                <dt className="order-2 mt-1 text-sm text-muted-foreground">{item.label}</dt>
                 <dd className="tabular-nums text-3xl font-extrabold text-foreground">
-                  {t(item.valueKey)}
+                  {item.value}
                 </dd>
               </SpotlightCard>
             ))}

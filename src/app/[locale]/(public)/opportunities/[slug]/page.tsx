@@ -223,7 +223,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
         <h2 id="key-facts" className="sr-only">
           {t('title')}
         </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {tFacts('deadlineLabel')}
@@ -324,7 +324,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
       <section className="mt-10">
         <h2 className="text-xl font-extrabold text-foreground">{t('documentsTitle')}</h2>
         {detail.required_documents.length > 0 ? (
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {detail.required_documents.map((doc) => (
               <li
                 key={doc}
@@ -371,7 +371,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
       {similar.length > 0 ? (
         <section className="mt-12">
           <h2 className="text-xl font-extrabold text-foreground">{t('similar')}</h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((hit) => (
               <li key={hit.id} className="h-full">
                 <OpportunityCard hit={hit} locale={locale} />

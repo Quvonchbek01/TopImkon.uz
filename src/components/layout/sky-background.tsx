@@ -458,14 +458,19 @@ export function SkyBackground() {
         nextMeteor = 1.8 + rnd() * 4.5;
         const fromLeft = rnd() < 0.5;
         const dir = fromLeft ? 1 : -1;
-        const theta = 0.3 + rnd() * 0.35; // 17°..37° below horizontal
+        const theta = 0.45 + rnd() * 0.4; // 26°..49° below horizontal
         const big = rnd() < 0.4;
-        const spd = 0.95 + rnd() * 0.6; // screen-widths per second
+        // Speed is one length unit per second, scaled by the LONGER screen edge
+        // so the streak travels the same visual distance on a tall phone as on a
+        // wide desktop. `vx`/`vy` then share that unit, so the on-screen angle is
+        // exactly `theta` (previously `vy` was scaled by width only, which made
+        // meteors look almost horizontal on portrait screens).
+        const speed = (0.95 + rnd() * 0.6) * Math.max(W, H) * 0.9;
         meteors.push({
           x: (fromLeft ? -0.1 : 1.1) * W,
-          y: (0.04 + rnd() * 0.42) * H,
-          vx: dir * Math.cos(theta) * spd * W,
-          vy: Math.sin(theta) * spd * W * 0.85,
+          y: (0.02 + rnd() * 0.42) * H,
+          vx: dir * Math.cos(theta) * speed,
+          vy: Math.sin(theta) * speed,
           life: 0,
           ttl: 1.2 + rnd() * 1.1,
           len: (big ? 0.22 : 0.14) + rnd() * 0.1,
@@ -487,8 +492,9 @@ export function SkyBackground() {
         let fade = Math.sin(Math.min(1, p * 1.05) * Math.PI);
         if (fade < 0) fade = 0;
         const hyp = Math.hypot(m.vx, m.vy) || 1;
-        const tx = m.x - (m.vx / hyp) * m.len * W;
-        const ty = m.y - (m.vy / hyp) * m.len * H;
+        const tail = m.len * Math.max(W, H);
+        const tx = m.x - (m.vx / hyp) * tail;
+        const ty = m.y - (m.vy / hyp) * tail;
         const grd = ctx.createLinearGradient(tx, ty, m.x, m.y);
         grd.addColorStop(0, 'rgba(170,200,255,0)');
         grd.addColorStop(0.5, `rgba(200,225,255,${(0.35 * m.mag * fade).toFixed(3)})`);

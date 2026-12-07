@@ -123,6 +123,10 @@
      CSS-only; not part of the contrast table. */
   --glass-rim: rgba(255, 255, 255, 0.1);
   --glass-highlight: rgba(255, 255, 255, 0.14);
+
+  /* Home hero accent: the phrase that answers "how fast?" is set apart with a
+     single violet accent (a plain colour, not a gradient — owner, 2026-12-07). */
+  --title-accent: #6d28d9;
 }
 
 /* 2.6 Dark mode — the default theme. Applied by the theme toggle
@@ -229,6 +233,8 @@
 
   --glass-rim: rgba(255, 255, 255, 0.14);
   --glass-highlight: rgba(255, 255, 255, 0.18);
+
+  --title-accent: #c4b5fd;
 }
 
 /* Tailwind mapping. `inline` keeps each generated utility pointing at the
@@ -343,6 +349,3 @@
 
   --breakpoint-xs: 22.5rem; /* 360px — mobile-first base */
 }
-
-
-

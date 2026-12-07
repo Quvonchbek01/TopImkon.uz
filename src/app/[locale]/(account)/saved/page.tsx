@@ -79,7 +79,7 @@ export default async function SavedPage({
         ) : (
           <>
             <SavedToolbar sort={sort} count={cards.length} locale={locale} />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cards.map((hit) => (
                 <li key={hit.id} className="h-full">
                   <OpportunityCard hit={hit} locale={locale} />

@@ -135,7 +135,7 @@ export function ExploreClient({ initial }: { initial: SearchResult }) {
         </Button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">
           <FilterPanel filters={filters} onChange={applyFilters} />
         </aside>

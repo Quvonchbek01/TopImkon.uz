@@ -153,7 +153,7 @@ export default async function DesignPage({ params }: { params: LocaleParams }) {
       ))}
 
       <Section title={t('semanticTitle')}>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-md border border-border bg-success-bg p-4 text-sm font-semibold text-success">
             success
           </div>
@@ -235,7 +235,7 @@ export default async function DesignPage({ params }: { params: LocaleParams }) {
       </Section>
 
       <Section title={t('skeletonsTitle')}>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[0, 1, 2].map((index) => (
             <div key={index} className="rounded-lg border border-border bg-card p-5">
               <Skeleton className="h-5 w-11/12" />
@@ -248,7 +248,7 @@ export default async function DesignPage({ params }: { params: LocaleParams }) {
 
       <Section title={t('contrastTitle')}>
         <p className="mb-4 text-sm text-muted-foreground">{t('contrastNote')}</p>
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <ContrastTable theme="light" label={t('lightTheme')} />
           <ContrastTable theme="dark" label={t('darkTheme')} />
         </div>

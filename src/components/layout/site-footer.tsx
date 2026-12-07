@@ -23,7 +23,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-16 bg-inverse text-inverse-foreground">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr] lg:px-8">
         <div className="max-w-sm">
           <Logo tone="inverse" />
           <p className="mt-4 text-sm leading-6 text-inverse-muted">{t('tagline')}</p>

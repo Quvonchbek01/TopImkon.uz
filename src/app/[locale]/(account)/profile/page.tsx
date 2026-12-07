@@ -71,10 +71,7 @@ export default async function ProfilePage({
           <p className="tabular-nums text-sm font-bold text-foreground">{completeness}%</p>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-50">
-          <div
-            className="h-full rounded-full bg-brand-500"
-            style={{ width: `${completeness}%` }}
-          />
+          <div className="h-full rounded-full bg-brand-500" style={{ width: `${completeness}%` }} />
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{t('completeHint')}</p>
       </div>
@@ -94,7 +91,7 @@ export default async function ProfilePage({
         </div>
       </section>
 
-      <section className="mt-10 grid gap-4 lg:grid-cols-2">
+      <section className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardContent className="p-5">
             <h2 className="text-lg font-bold text-foreground">{t('export')}</h2>

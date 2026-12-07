@@ -131,6 +131,13 @@
   }
 }
 
+/* --- Hero title accent (Home) ---------------------------------------------
+   A single phrase in the H1 gets one violet accent colour so the promise
+   ("in a minute") stands apart. Plain colour — no gradient (owner, 2026-12-07). */
+.title-accent {
+  color: var(--title-accent);
+}
+
 /* Scroll reveals: held back until an element enters the viewport, driven by the
    scroll timeline (no JS). Browsers without `animation-timeline` simply show the
    element, so content is never hidden. */

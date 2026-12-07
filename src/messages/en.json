@@ -382,7 +382,8 @@
   },
   "pages": {
     "home": {
-      "title": "Find the opportunity that actually fits you",
+      "title": "Find the opportunity that fits you in a minute",
+      "titleHighlight": "in a minute",
       "subtitle": "Scholarships, internships, exchange programmes and competitions — in one place for students and young people from Uzbekistan.",
       "searchPlaceholder": "For example: fully funded master's degree",
       "searchPlaceholder2": "Scholarship, internship, competition",
@@ -390,6 +391,7 @@
       "exploreCta": "Browse all opportunities",
       "signupCta": "Create a free account",
       "shortcutsTitle": "Browse by type",
+      "coverageNote": "14 opportunity types · in 3 languages",
       "closingSoonTitle": "Closing soon",
       "featuredTitle": "Featured",
       "seeAll": "See all",
@@ -402,10 +404,11 @@
       "step3Title": "Never miss a deadline",
       "step3Body": "Save listings, check them and follow every application.",
       "trustTitle": "At a glance",
-      "trust1Value": "14",
-      "trust1Label": "opportunity types",
-      "trust2Value": "3",
-      "trust2Label": "languages",
+      "trustSubtitle": "Opportunities gathered on TopImkon.uz.",
+      "trust1Value": "49",
+      "trust1Label": "opportunities gathered",
+      "trust2Value": "15",
+      "trust2Label": "countries",
       "trust3Value": "100%",
       "trust3Label": "free",
       "viewListing": "View opportunity"

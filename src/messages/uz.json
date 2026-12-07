@@ -350,7 +350,8 @@
   },
   "pages": {
     "home": {
-      "title": "Özingizga mos imkoniyatni toping",
+      "title": "Özingizga mos imkoniyatni bir daqiqada toping",
+      "titleHighlight": "bir daqiqada",
       "subtitle": "Stipendiyalar, amaliyotlar, almaşinuv dasturlari va tanlovlar — Özbekistonlik talabalar va yoşlar uçun bir joyda.",
       "searchPlaceholder": "Masalan: töliq moliyalaştiriladigan magistratura",
       "searchPlaceholder2": "Stipendiya, amaliyot, tanlov",
@@ -358,6 +359,7 @@
       "exploreCta": "Barça imkoniyatlar",
       "signupCta": "Bepul röyxatdan ötiş",
       "shortcutsTitle": "Turlar böyiça qidiriş",
+      "coverageNote": "14 ta imkoniyat turi · 3 tilda",
       "closingSoonTitle": "Muddati yaqinlashganlar",
       "featuredTitle": "Tavsiya etilganlar",
       "seeAll": "Barçasini körish",
@@ -370,10 +372,11 @@
       "step3Title": "Muddatni ötkazib yubormang",
       "step3Body": "Saqlang, tekşiring va arizani kuzatib boring.",
       "trustTitle": "Bir qaraşda",
-      "trust1Value": "14",
-      "trust1Label": "imkoniyat turi",
-      "trust2Value": "3",
-      "trust2Label": "tilda",
+      "trustSubtitle": "TopImkon.uz’da jamlangan imkoniyatlar.",
+      "trust1Value": "49",
+      "trust1Label": "jamlangan imkoniyat",
+      "trust2Value": "15",
+      "trust2Label": "davlat",
       "trust3Value": "100%",
       "trust3Label": "bepul",
       "viewListing": "Batafsil köriş"

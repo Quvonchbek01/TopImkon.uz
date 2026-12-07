@@ -56,7 +56,7 @@ export function ProfileForm({ locale, profile }: { locale: string; profile: Tabl
 
       <section>
         <h2 className="text-xl font-extrabold tracking-tight text-foreground">{t('personal')}</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="full_name" className="mb-1.5 block text-sm font-semibold">
               {t('fullName')}
@@ -143,7 +143,7 @@ export function ProfileForm({ locale, profile }: { locale: string; profile: Tabl
             legend={t('fields')}
           />
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label htmlFor="gpa" className="mb-1.5 block text-sm font-semibold">
                 {t('gpa')}

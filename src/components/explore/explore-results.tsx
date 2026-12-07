@@ -56,7 +56,7 @@ export function ExploreResults({
   return (
     <div className="flex flex-col gap-6">
       {isLoading ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((index) => (
             <li key={index}>
               <Skeleton className="h-72 rounded-lg" />
@@ -69,7 +69,7 @@ export function ExploreResults({
         <>
           {/* The cards use h3, so the list needs its own h2 for a valid outline. */}
           <h2 className="sr-only">{t('pages.explore.title')}</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((hit) => (
               <li key={hit.id} className="h-full">
                 <OpportunityCard hit={hit} />
@@ -80,7 +80,7 @@ export function ExploreResults({
       ) : null}
 
       {isFetchingNextPage ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((index) => (
             <li key={index}>
               <Skeleton className="h-72 rounded-lg" />
