@@ -74,9 +74,10 @@ Useful checks recorded in the project: `npm run check`, `npm run build`, `npm ru
 
 ## Next action
 
-**Content is the only blocker** (48 → 150). `batch-03.csv` is ready to import. Then:
-1. Import + publish `batch-03.csv` at `/{locale}/admin/import` (adds `grant`, completing 14/14 types).
-2. Write 2–3 more batches (~100 listings) with official source links and own-word summaries (rules: `PROJECT_SPEC.md` §6).
+**Content is the only blocker** (48 → 150). Batches ready to import: `batch-03.csv` (1 grant) and `batch-04.csv` (2 scholarships). Then:
+
+1. Import + publish each batch at `/{locale}/admin/import`.
+2. Continue batches via `intake.uz` (open to Uzbek citizens, source + check date on each card), **confirming every row on the official site** before writing. Candidates already checked: EPFL Master Excellence Fellowship (CH, master, 2026-12-15), Harvard/Princeton/Yale/MIT/Amherst need-based aid (bachelor, Jan 2027), KAUST fellowship (master, 2027-01-03), Russian Government Quota (bachelor/master, 2026-12-15).
 3. Owner-only checks: signup/email confirmation, Google sign-in, password reset, UptimeRobot, Search Console, mobile Lighthouse.
 
 The launch checklist is in `docs/LAUNCH_CHECKLIST.md`. Do not start PLUS until every MVP launch gate is met.
