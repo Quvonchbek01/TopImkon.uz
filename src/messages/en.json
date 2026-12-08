@@ -26,9 +26,10 @@
   },
   "language": {
     "label": "Language",
-    "uz": "Oʻzbekcha",
-    "ru": "Русский",
-    "en": "English"
+    "uz": "Uzbek",
+    "ru": "Russian",
+    "en": "English",
+    "uz_cyrl": "Uzbek (Cyrillic)"
   },
   "theme": {
     "label": "Theme",
@@ -391,7 +392,7 @@
       "exploreCta": "Browse all opportunities",
       "signupCta": "Create a free account",
       "shortcutsTitle": "Browse by type",
-      "coverageNote": "In 3 languages · {count} opportunity types",
+      "coverageNote": "{count} opportunity types · in 3 languages",
       "closingSoonTitle": "Closing soon",
       "featuredTitle": "Featured",
       "seeAll": "See all",

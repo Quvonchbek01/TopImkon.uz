@@ -18,7 +18,7 @@ export const TEMPLATE_FIRST_DATA_LINE = 7;
 export const SAMPLE_FIRST_DATA_LINE = 8;
 
 export function cells(listing: RowListing): (string | number | null)[] {
-  const byLocale = (locale: 'uz' | 'ru' | 'en') =>
+  const byLocale = (locale: 'uz' | 'uz_cyrl' | 'ru' | 'en') =>
     listing.translations.find((translation) => translation.locale === locale);
 
   const values: Record<string, string | number | null> = {
@@ -39,6 +39,8 @@ export function cells(listing: RowListing): (string | number | null)[] {
     source_url: listing.source_url,
     title_uz: byLocale('uz')?.title ?? '',
     summary_uz: byLocale('uz')?.short_summary ?? '',
+    title_uz_cyrl: byLocale('uz_cyrl')?.title ?? '',
+    summary_uz_cyrl: byLocale('uz_cyrl')?.short_summary ?? '',
     title_ru: byLocale('ru')?.title ?? '',
     summary_ru: byLocale('ru')?.short_summary ?? '',
     title_en: byLocale('en')?.title ?? '',

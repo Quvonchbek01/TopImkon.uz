@@ -10,7 +10,7 @@ import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SkyBackground } from '@/components/layout/sky-background';
 import { ThemeProvider } from '@/components/theme/theme-provider';
-import { routing, type Locale } from '@/lib/i18n/routing';
+import { htmlLang, routing, type Locale } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
 import { THEME_COLORS } from '@/lib/theme';
 import { themeInitScript } from '@/lib/theme-script';
@@ -47,6 +47,7 @@ const instrumentSerif = Instrument_Serif({
 /** Open Graph wants `language_TERRITORY` codes, not the bare locale codes. */
 const OG_LOCALES: Record<Locale, string> = {
   uz: 'uz_UZ',
+  uz_cyrl: 'uz_CYRL_UZ',
   ru: 'ru_RU',
   en: 'en_US',
 };
@@ -117,7 +118,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={locale}
+      lang={htmlLang[locale]}
       dir="ltr"
       className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning

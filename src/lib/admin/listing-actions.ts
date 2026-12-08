@@ -22,7 +22,7 @@ import type { AdminActionResult } from './types';
  * log. Public pages are revalidated after a change so publish is visible at once.
  */
 
-const LOCALES = ['uz', 'ru', 'en'] as const;
+const LOCALES = ['uz', 'uz_cyrl', 'ru', 'en'] as const;
 
 function buildListing(form: FormData) {
   const translations = LOCALES.map((locale) => parseTranslationForm(form, locale)).filter(

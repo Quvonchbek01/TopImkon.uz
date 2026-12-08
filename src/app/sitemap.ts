@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { routing } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -55,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const path of STATIC_PAGES) {
-    for (const locale of ['uz', 'ru', 'en']) {
+    for (const locale of routing.locales) {
       entries.push({
         url: `${base}/${locale}${path}`,
         changeFrequency: path === '' || path === '/explore' ? 'daily' : 'monthly',
@@ -68,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listings = await openListings();
   for (const listing of listings) {
     const path = `/opportunities/${listing.slug}`;
-    for (const locale of ['uz', 'ru', 'en']) {
+    for (const locale of routing.locales) {
       entries.push({
         url: `${base}/${locale}${path}`,
         lastModified: new Date(listing.updated_at),

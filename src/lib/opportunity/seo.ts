@@ -5,15 +5,18 @@ import type { DetailData, DetailTranslation } from './detail';
 export type { DetailData, DetailTranslation };
 
 /**
- * The best translation for a locale with the English fallback (PROJECT_SPEC.md
- * section 5: missing locales fall back to English).
+ * The best translation for a locale with fallbacks (PROJECT_SPEC.md section 5).
+ * Uzbek Cyrillic falls back to Uzbek Latin before English, so readers never see
+ * a Latin script inside a Cyrillic page when a cyrillic text is missing.
  */
 export function pickTranslation(
-  translations: Partial<Record<'uz' | 'ru' | 'en', DetailTranslation>>,
+  translations: Partial<Record<'uz' | 'uz_cyrl' | 'ru' | 'en', DetailTranslation>>,
   locale: string,
 ): DetailTranslation | null {
-  const key = locale as 'uz' | 'ru' | 'en';
-  return translations[key] ?? translations.en ?? Object.values(translations)[0] ?? null;
+  const key = locale as 'uz' | 'uz_cyrl' | 'ru' | 'en';
+  const chain =
+    key === 'uz_cyrl' ? [translations.uz_cyrl, translations.uz, translations.en] : [translations[key], translations.en];
+  return chain.find(Boolean) ?? Object.values(translations)[0] ?? null;
 }
 
 type JsonLdOptions = {

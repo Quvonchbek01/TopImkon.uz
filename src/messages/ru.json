@@ -26,9 +26,10 @@
   },
   "language": {
     "label": "Язык",
-    "uz": "Oʻzbekcha",
+    "uz": "Узбекский",
     "ru": "Русский",
-    "en": "English"
+    "en": "English",
+    "uz_cyrl": "Узбекский (кириллица)"
   },
   "theme": {
     "label": "Тема",
@@ -359,7 +360,7 @@
       "exploreCta": "Все возможности",
       "signupCta": "Бесплатная регистрация",
       "shortcutsTitle": "Поиск по типу",
-      "coverageNote": "На 3 языках · {count} типов возможностей",
+      "coverageNote": "{count} типов возможностей · на 3 языках",
       "closingSoonTitle": "Скоро дедлайн",
       "featuredTitle": "Рекомендуем",
       "seeAll": "Смотреть все",

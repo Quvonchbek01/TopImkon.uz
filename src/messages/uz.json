@@ -28,7 +28,8 @@
     "label": "Til",
     "uz": "Özbekça",
     "ru": "Русский",
-    "en": "English"
+    "en": "English",
+    "uz_cyrl": "Ўзбекча (кирилл)"
   },
   "theme": {
     "label": "Köriniş",
@@ -359,7 +360,7 @@
       "exploreCta": "Barça imkoniyatlar",
       "signupCta": "Bepul röyxatdan ötiş",
       "shortcutsTitle": "Turlar böyiça qidiriş",
-      "coverageNote": "3 tilda · {count} ta imkoniyat turi",
+      "coverageNote": "{count} ta imkoniyat turi · 3 tilda",
       "closingSoonTitle": "Muddati yaqinlashganlar",
       "featuredTitle": "Tavsiya etilganlar",
       "seeAll": "Barçasini körish",

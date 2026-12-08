@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useTransition, type ChangeEvent } from 'react';
 
 import { usePathname, useRouter } from '@/lib/i18n/navigation';
-import { locales, type Locale } from '@/lib/i18n/routing';
+import { htmlLang, locales, type Locale } from '@/lib/i18n/routing';
 
 /**
  * Locale switcher. A native <select> keeps it keyboard and screen-reader
@@ -42,11 +42,12 @@ export function LanguageSwitcher() {
         disabled={isPending}
         aria-label={t('label')}
         title={t('label')}
-        className="h-11 cursor-pointer appearance-none rounded-md bg-transparent py-0 pl-8 pr-7 text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-accent disabled:opacity-60"
+        className="h-11 cursor-pointer appearance-none rounded-md bg-transparent py-0 pl-8 pr-7 text-sm font-semibold tracking-wide text-foreground hover:bg-accent disabled:opacity-60"
+        lang={htmlLang[locale as Locale]}
       >
         {locales.map((item) => (
-          <option key={item} value={item}>
-            {item}
+          <option key={item} value={item} lang={htmlLang[item]}>
+            {t(item)}
           </option>
         ))}
       </select>
