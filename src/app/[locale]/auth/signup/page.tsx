@@ -35,6 +35,22 @@ export default async function SignupPage({ params }: { params: LocaleParams }) {
 
           <GoogleButton locale={locale} next={next} />
 
+          {/* Legal consent: required by the Terms and Privacy pages we now publish. */}
+          <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
+            {t.rich('signupConsent', {
+              terms: (chunks) => (
+                <Link href="/terms" className="font-semibold text-brand-500 hover:underline">
+                  {chunks}
+                </Link>
+              ),
+              privacy: (chunks) => (
+                <Link href="/privacy" className="font-semibold text-brand-500 hover:underline">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+
           <p className="mt-5 text-center text-sm text-muted-foreground">
             {t('haveAccount')}{' '}
             <Link href="/auth/login" className="font-semibold text-brand-500 hover:underline">

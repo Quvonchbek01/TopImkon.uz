@@ -41,7 +41,7 @@
     "label": "Search",
     "placeholder": "Field, programme or country",
     "placeholder2": "Scholarship, internship, competition",
-    "placeholder3": "Fully funded master\u0027s degree",
+    "placeholder3": "Fully funded master's degree",
     "submit": "Search"
   },
   "auth": {
@@ -80,7 +80,8 @@
       "email_taken": "This email is already registered.",
       "google_failed": "Google sign-in did not work.",
       "generic": "Something went wrong. Try again."
-    }
+    },
+    "signupConsent": "By creating an account you agree to the <terms>terms of use</terms> and <privacy>privacy policy</privacy>."
   },
   "profile": {
     "completeness": "Profile completeness",
@@ -145,8 +146,8 @@
   "types": {
     "internship": "Internship",
     "summer_school": "Summer school",
-    "scholarship_bachelor": "Bachelor\u0027s scholarship",
-    "scholarship_master": "Master\u0027s scholarship",
+    "scholarship_bachelor": "Bachelor's scholarship",
+    "scholarship_master": "Master's scholarship",
     "scholarship_phd": "PhD scholarship",
     "exchange": "Exchange programme",
     "fellowship": "Fellowship",
@@ -384,7 +385,7 @@
       "title": "Find the opportunity that fits you in a minute",
       "titleHighlight": "in a minute",
       "subtitle": "Scholarships, internships, exchange programmes and competitions — in one place for students and young people from Uzbekistan.",
-      "searchPlaceholder": "For example: fully funded master\u0027s degree",
+      "searchPlaceholder": "For example: fully funded master's degree",
       "searchPlaceholder2": "Scholarship, internship, competition",
       "searchPlaceholder3": "Fully funded PhD programme",
       "exploreCta": "Browse all opportunities",

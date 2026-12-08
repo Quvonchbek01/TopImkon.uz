@@ -80,7 +80,8 @@
       "email_taken": "Bu email allaqachon röyxatdan ötgan.",
       "google_failed": "Google orqali kiriş amalga oşmadi.",
       "generic": "Xatolik yuz berdi. Qayta urinib köring."
-    }
+    },
+    "signupConsent": "Röyxatdan ötiş bilan siz <terms>foydalaniş şartlari</terms> va <privacy>maxfiylik siyosati</privacy>ga rozilik bildirasiz."
   },
   "profile": {
     "completeness": "Profil töliqliği",
