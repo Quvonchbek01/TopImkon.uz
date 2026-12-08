@@ -29,10 +29,21 @@
 | 13–17 | PLUS: tracker, notifications, saved searches, For You, abuse protection/analytics | Not started; blocked until MVP launch |
 | L1 | TopImkon Assistant | LATER; prerequisites in `PROJECT_SPEC.md` §19 |
 
+## MVP audit (2026-12-08)
+
+Fixed in this pass:
+- **Static pages were placeholders** — `/about`, `/privacy`, `/terms`, `/contact` now have real uz/ru/en text (`InfoPage`, `fill-static-pages.mjs`). Placeholder components deleted.
+- **Contact email** = `support@topimkon.uz` (owner, routing exists). Shown as a `mailto:` link.
+- **Signup consent line** under the Google button linking Terms + Privacy.
+- **Loading skeletons** added for Home (`(public)/loading.tsx`), detail (`opportunities/[slug]/loading.tsx`) and Saved. Explore already had one. Error boundary and every empty state were already present.
+
+Verified on production: all routes answer, search works in uz/ru/en and with legacy spellings, detail page has canonical/hreflang/JSON-LD/OG, sitemap and health OK.
+
+Blocked (not code): DB integration + RLS tests need Docker (local Supabase not running). Owner-only: signup email confirmation, Google sign-in, password reset, UptimeRobot, Search Console, mobile Lighthouse.
+
 ## Known open items to verify / finish
 
 1. Reach **≥150 published real opportunities** (now 48). Content requirements already met: every listing has official source + application links, 13/14 types (≥10 required), 48/48 verified within 30 days. Only volume and a few `grant` listings remain.
-2. ~~Migrations `0014`/`0015`~~ — **done 2026-12-08**: `supabase db push --linked --yes` applied both; the `fee` filter works on production.
 3. Confirm UptimeRobot (or equivalent) is monitoring `/api/health` and that Search Console sitemap submission is complete. The previous log did not establish completion.
 4. Re-run launch checks on production: signup + email confirmation, Google sign-in, password reset, admin permissions, Explore filters, detail links, sitemap/robots, mobile layout, and health endpoint.
 5. Re-measure mobile Lighthouse on the live site. Previous recorded scores were Home 84, Explore 71, Detail 72; these are historical measurements, not current results.

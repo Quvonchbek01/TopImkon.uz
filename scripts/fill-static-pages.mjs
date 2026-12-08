@@ -111,7 +111,7 @@ const content = {
       title: 'Aloqa',
       description: 'Savol, taklif va xatolar haqida yözlaniş.',
       sections: [
-        ['Email', 'Savollar uçun: info@topimkon.uz', 'Xato haqida yözayotganda manbani va e’lon havolasini qöşib yuboriş — tezroq yordam beramiz.'],
+        ['Email', 'Savollar uçun: support@topimkon.uz', 'Xato haqida yözayotganda manbani va e’lon havolasini qöşib yuboriş — tezroq yordam beramiz.'],
         [
           'Taklif qiliş',
           'Yangi imkoniyat taklif qiliş uchun “Imkoniyat taklif qiliş” sahifasidagi formadan foydalaniş; röyxatdan ötiş talab qilinadi.',
@@ -225,7 +225,7 @@ const content = {
       title: 'Контакты',
       description: 'Вопросы, предложения и сообщения об ошибках.',
       sections: [
-        ['Email', 'Для вопросов: info@topimkon.uz', 'В письме об ошибке укажите источник и ссылку на объявление — так мы ответим быстрее.'],
+        ['Email', 'Для вопросов: support@topimkon.uz', 'В письме об ошибке укажите источник и ссылку на объявление — так мы ответим быстрее.'],
         ['Предложить возможность', 'Отправьте новую возможность через форму на странице «Предложить возможность». Нужна регистрация.'],
         [
           'Сообщить об ошибке',
@@ -336,7 +336,7 @@ const content = {
       title: 'Contact',
       description: 'Questions, suggestions and error reports.',
       sections: [
-        ['Email', 'Questions: info@topimkon.uz', 'For error reports, include the source and the listing link — we will answer faster.'],
+        ['Email', 'Questions: support@topimkon.uz', 'For error reports, include the source and the listing link — we will answer faster.'],
         ['Suggest an opportunity', 'Send a new opportunity through the form on the “Suggest an opportunity” page. An account is required.'],
         [
           'Report a mistake',
