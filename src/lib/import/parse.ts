@@ -40,8 +40,6 @@ export const CSV_COLUMNS = [
   'source_url',
   'title_uz',
   'summary_uz',
-  'title_uz_cyrl',
-  'summary_uz_cyrl',
   'title_ru',
   'summary_ru',
   'title_en',
@@ -145,9 +143,9 @@ function emptyToNull(value: string): string | null {
 /** Columns that may be left blank (the database has sensible defaults). */
 const OPTIONAL_COLUMNS = new Set(['country', 'region', 'city', 'deadline_date', 'duration_months']);
 
-/** Reads the title columns; a row needs at least one title. Uzbek Cyrillic is optional. */
+/** Reads the title columns; a row needs at least one title. */
 function readTranslations(row: CsvRow, header: string[]) {
-  return (['uz', 'uz_cyrl', 'ru', 'en'] as const)
+  return (['uz', 'ru', 'en'] as const)
     .map((locale) => ({
       locale,
       title: cell(row, header, `title_${locale}` as CsvColumn),

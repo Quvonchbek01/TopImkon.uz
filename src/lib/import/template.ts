@@ -39,8 +39,6 @@ export function cells(listing: RowListing): (string | number | null)[] {
     source_url: listing.source_url,
     title_uz: byLocale('uz')?.title ?? '',
     summary_uz: byLocale('uz')?.short_summary ?? '',
-    title_uz_cyrl: byLocale('uz_cyrl')?.title ?? '',
-    summary_uz_cyrl: byLocale('uz_cyrl')?.short_summary ?? '',
     title_ru: byLocale('ru')?.title ?? '',
     summary_ru: byLocale('ru')?.short_summary ?? '',
     title_en: byLocale('en')?.title ?? '',
