@@ -28,13 +28,15 @@ function alternates(path: string) {
 
 async function openListings(): Promise<{ slug: string; updated_at: string }[]> {
   try {
-    // The staff session sees published rows; without a session the RLS policy
-    // still returns published listings, so no service key is needed here.
+    // Only OPEN listings belong here: a closed listing is shown behind an
+    // "Include closed" filter and an archived one is `noindex`, so neither may
+    // invite Google. Mirrors the lifecycle rule in PROJECT_SPEC.md section 4.
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase
       .from('opportunities')
       .select('slug, updated_at')
       .eq('status', 'published')
+      .or('deadline_date.is.null,deadline_date.gte.' + new Date().toISOString().slice(0, 10))
       .order('updated_at', { ascending: false })
       .limit(5000);
     if (error) {
