@@ -18,7 +18,9 @@
 - **Gap to the gate: 102 more published listings** (48 → 150). Adding `grant` listings also completes the 14/14 type coverage.
 - Home "at a glance" numbers are now **live** from the database (count, countries, type count); message values (`trust*Value`) are only fallbacks.
 - Local `content/real/` CSVs hold 49 unique listings from 2026-12-04; production now has 48 published + 1 archived after later edits.
-- **`content/real/batch-03.csv`** (2026-12-08): 1 verified `grant` — "Land of Startups 2027" (IT Park, deadline 2027-06-30; [source](https://soliq.gov.uz/en/digital/news/view/241589)). **Not imported yet** — upload it at `/{locale}/admin/import`, then Publish.
+- **`content/real/batch-03.csv`** (2026-12-08): 1 verified `grant` — "Land of Startups 2027" (IT Park, deadline 2027-06-30; [source](https://soliq.gov.uz/en/digital/news/view/241589)).
+- **`content/real/batch-04.csv`** (2026-12-08): 2 verified scholarships for Uzbek citizens, both checked on the official page: Gates Cambridge 2027–28 (UK, PhD/master, closes 2026-12-09) and Aalto Excellence 2027 (Finland, tuition waiver, 2027-01-05).
+- **Source of new batches:** `intake.uz` lists scholarships open to Uzbek citizens and labels each with its official source and check date. It is a discovery aid only — every batch row must be confirmed on the official site before import.
 
 ## Stage status
 
