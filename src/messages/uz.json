@@ -29,7 +29,11 @@
     "uz": "Özbekça",
     "ru": "Русский",
     "en": "English",
-    "uz_cyrl": "Ўзбекча (кирилл)"
+    "uz_cyrl": "Ўзбекча",
+    "uzShort": "Öz",
+    "uz_cyrlShort": "Ўз",
+    "ruShort": "Ру",
+    "enShort": "En"
   },
   "theme": {
     "label": "Köriniş",

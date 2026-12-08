@@ -29,7 +29,11 @@
     "uz": "Узбекский",
     "ru": "Русский",
     "en": "English",
-    "uz_cyrl": "Узбекский (кириллица)"
+    "uz_cyrl": "Узбекский (кириллица)",
+    "uzShort": "Уз",
+    "uz_cyrlShort": "Ўз",
+    "ruShort": "Ру",
+    "enShort": "En"
   },
   "theme": {
     "label": "Тема",

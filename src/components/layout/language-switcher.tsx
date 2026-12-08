@@ -41,13 +41,13 @@ export function LanguageSwitcher() {
         onChange={handleChange}
         disabled={isPending}
         aria-label={t('label')}
-        title={t('label')}
-        className="h-11 cursor-pointer appearance-none rounded-md bg-transparent py-0 pl-8 pr-7 text-sm font-semibold tracking-wide text-foreground hover:bg-accent disabled:opacity-60"
+        title={t(locale as Locale)}
+        className="h-11 max-w-[5.5rem] cursor-pointer appearance-none truncate rounded-md bg-transparent py-0 pl-8 pr-6 text-sm font-semibold tracking-wide text-foreground hover:bg-accent disabled:opacity-60"
         lang={htmlLang[locale as Locale]}
       >
         {locales.map((item) => (
           <option key={item} value={item} lang={htmlLang[item]}>
-            {t(item)}
+            {t(`${item}Short`)}
           </option>
         ))}
       </select>
@@ -57,7 +57,7 @@ export function LanguageSwitcher() {
         strokeWidth={1.75}
       />
       <span className="sr-only" aria-live="polite">
-        {t(locale)}
+        {t(locale as Locale)}
       </span>
     </div>
   );
