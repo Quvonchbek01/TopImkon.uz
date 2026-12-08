@@ -7,8 +7,7 @@
     "retry": "Try again",
     "notFoundTitle": "Page not found",
     "notFoundBody": "This address does not exist or has been moved.",
-    "backHome": "Back to home",
-    "comingSoon": "This page will be filled in a later stage."
+    "backHome": "Back to home"
   },
   "nav": {
     "primary": "Main navigation",
@@ -42,7 +41,7 @@
     "label": "Search",
     "placeholder": "Field, programme or country",
     "placeholder2": "Scholarship, internship, competition",
-    "placeholder3": "Fully funded master's degree",
+    "placeholder3": "Fully funded master\u0027s degree",
     "submit": "Search"
   },
   "auth": {
@@ -146,8 +145,8 @@
   "types": {
     "internship": "Internship",
     "summer_school": "Summer school",
-    "scholarship_bachelor": "Bachelor's scholarship",
-    "scholarship_master": "Master's scholarship",
+    "scholarship_bachelor": "Bachelor\u0027s scholarship",
+    "scholarship_master": "Master\u0027s scholarship",
     "scholarship_phd": "PhD scholarship",
     "exchange": "Exchange programme",
     "fellowship": "Fellowship",
@@ -385,7 +384,7 @@
       "title": "Find the opportunity that fits you in a minute",
       "titleHighlight": "in a minute",
       "subtitle": "Scholarships, internships, exchange programmes and competitions — in one place for students and young people from Uzbekistan.",
-      "searchPlaceholder": "For example: fully funded master's degree",
+      "searchPlaceholder": "For example: fully funded master\u0027s degree",
       "searchPlaceholder2": "Scholarship, internship, competition",
       "searchPlaceholder3": "Fully funded PhD programme",
       "exploreCta": "Browse all opportunities",
@@ -468,19 +467,59 @@
     },
     "about": {
       "title": "About",
-      "description": "Why TopImkon.uz exists and who it is for."
+      "description": "TopImkon.uz gathers scholarships, internships, exchanges, grants and competitions for students and young people from Uzbekistan in one place.",
+      "sectionCount": "4",
+      "section1Title": "Why we built it",
+      "section1Body": "Uzbekistan has thousands of opportunities, but they are scattered across websites, Telegram channels and university notices.|Finding the right one takes hours.\nOur goal: help you find the opportunities that fit you in a few minutes, see a trustworthy source, and never miss an application deadline.",
+      "section2Title": "What we do",
+      "section2Body": "We check every listing against its official source and show that link.\nWe write short summaries in our own words — we never paste text from other sites.\nA requirements list shows the conditions stated in the listing.\nSigned-in users can save opportunities and follow deadlines.",
+      "section3Title": "Who it is for",
+      "section3Body": "Bachelor’s and master’s students, PhD researchers, recent graduates and early-career professionals.",
+      "section4Title": "Principles",
+      "section4Body": "Honest data: if a deadline is not on the official page, we say it is unknown.\nFree: every opportunity, search and saving is free.\nControl of your data: download or delete your profile at any time."
     },
     "privacy": {
       "title": "Privacy policy",
-      "description": "What data we collect and how we use it."
+      "description": "What data we collect and how we use it. Last updated: 2026-12-08.",
+      "sectionCount": "5",
+      "section1Title": "What we collect",
+      "section1Body": "Account: email, password (hashed), interface language and theme.\nProfile: study level, university, field, GPA, languages, interests and funding need — you enter these yourself.\nActivity: saved opportunities, suggestions and reports.\nTechnical data: IP address and device type may appear in server logs for security.",
+      "section2Title": "How we use it",
+      "section2Body": "To run your account and protect sign-in.\nTo improve the site and find errors.\nTo show opportunities that fit you — once that feature launches, and with your choice.\nWe never sell your data to third parties without your consent.",
+      "section3Title": "Where data is stored",
+      "section3Body": "Data is stored in a database hosted in the EU (Supabase) and on the site host.\nA mail service receives only the data needed to deliver emails.",
+      "section4Title": "Your rights",
+      "section4Body": "Download your profile as JSON — the “Export” button on the profile page.\nDelete your account and its data — “Delete account” (this cannot be undone).\nContact us through the “Contact” page.",
+      "section5Title": "Retention",
+      "section5Body": "Data is kept while your account is active; after deletion it is removed from backups within 30 days."
     },
     "terms": {
       "title": "Terms of use",
-      "description": "The rules for using this site."
+      "description": "Rules for using the site. Last updated: 2026-12-08.",
+      "sectionCount": "5",
+      "section1Title": "About the service",
+      "section1Body": "TopImkon.uz gathers scholarships, internships, grants and competitions for students and young people from Uzbekistan. The service is free.\nWe do not run selection and do not accept applications — you apply on the organization’s official site.",
+      "section2Title": "Accuracy of information",
+      "section2Body": "We check listings against the official source and link to it, but an organization may change its conditions.\nAlways check the conditions and deadline on the official site before applying.\nFound an error? Report it with the “Report” form on the listing page.",
+      "section3Title": "Account and conduct",
+      "section3Body": "You are responsible for keeping your account details safe and accurate.\nFalse suggestions, spam and anything that harms other users are prohibited.\nIf the rules are broken, an account may be limited or removed.",
+      "section4Title": "Liability",
+      "section4Body": "The service is provided “as is”. We do not guarantee it will always be available, but we fix problems quickly.\nTopImkon.uz is not responsible for the content of other sites.",
+      "section5Title": "Changes",
+      "section5Body": "When these terms change, the date on this page is updated. Important changes will be announced by email."
     },
     "contact": {
       "title": "Contact",
-      "description": "How to reach us with questions and suggestions."
+      "description": "Questions, suggestions and error reports.",
+      "sectionCount": "4",
+      "section1Title": "Email",
+      "section1Body": "Questions: info@topimkon.uz\nFor error reports, include the source and the listing link — we will answer faster.",
+      "section2Title": "Suggest an opportunity",
+      "section2Body": "Send a new opportunity through the form on the “Suggest an opportunity” page. An account is required.",
+      "section3Title": "Report a mistake",
+      "section3Body": "If a deadline has passed, the details are wrong or a listing looks like a scam, use the “Report” form on the listing page. We will check it.",
+      "section4Title": "Response time",
+      "section4Body": "We aim to answer emails within 48 hours on working days."
     },
     "admin": {
       "title": "Admin panel",

@@ -1,9 +1,8 @@
-import { PlaceholderScreen } from '@/components/layout/placeholder-screen';
+import { InfoPage } from '@/components/layout/info-page';
 import { pageMetadata } from '@/lib/i18n/metadata';
-import type { LocaleParams } from '@/lib/i18n/server';
 
 export const generateMetadata = pageMetadata('pages.about');
 
-export default function AboutPage({ params }: { params: LocaleParams }) {
-  return <PlaceholderScreen params={params} namespace="pages.about" />;
+export default function AboutPage() {
+  return <InfoPage namespace="pages.about" />;
 }

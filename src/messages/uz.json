@@ -7,8 +7,7 @@
     "retry": "Qayta uriniş",
     "notFoundTitle": "Sahifa topilmadi",
     "notFoundBody": "Bu manzil mavjud emas yoki köçirilgan.",
-    "backHome": "Boş sahifaga qaytiş",
-    "comingSoon": "Bu sahifa keyingi bosqiçlarda töldiriladi."
+    "backHome": "Boş sahifaga qaytiş"
   },
   "nav": {
     "primary": "Asosiy navigatsiya",
@@ -436,19 +435,59 @@
     },
     "about": {
       "title": "Loyiha haqida",
-      "description": "TopImkon.uz nima uçun va kim uçun yaratilgan."
+      "description": "TopImkon.uz Özbekistonlik talabalar va yoşlar uçun stipendiya, amaliyot, almaşinuv, grant va tanlovlarni bir joyda jamlaydi.",
+      "sectionCount": "4",
+      "section1Title": "Nima uçun yaratilgan",
+      "section1Body": "Özbekistonda mingdan ortiq imkoniyat bor, lekin ular turli saytlar, Telegram kanallari va universitet e’lonlarida tarqalgan.|Kerakli imkoniyatni topiş uçun katta vaqt sarflanadi.\nBizning vazifamiz: sizga mos imkoniyatlarni bir neça daqiqada topiş, ishonçli manba bilan tanışiş va ariza beriş muddatini ötkazib yubormaslik.",
+      "section2Title": "Nima qilamiz",
+      "section2Body": "Har bir e’lonni rasmiy manbadan tekshiramiz va manba havolasini körsatamiz.\nÖz sözlarimiz bilan qisqa tavsif yozamiz — matnni boshqa saytdan köçirmaymiz.\nTalablar röyxati orqali e’londa körsatilgan şartlarga javob berişingizni teksiriş imkoniyatini beramiz.\nRöyxatdan ötganlar imkoniyatlarni saqlab, muddatni kuzatib boradi.",
+      "section3Title": "Kim uçun",
+      "section3Body": "Bakalavr va magistratura talabalari, PhD izlanuvçilari, yaqinda öqşini bitirganlar va ish hayotini boshlayotganlar.",
+      "section4Title": "Prinsiplar",
+      "section4Body": "Haqiqiy ma’lumot: muddatni öylab topmaymiz — rasmiy manbada yozilmagan bölsa, “aniq emas” deb belgilaymiz.\nBepul: barcha imkoniyatlar, qidiriş va saqlaş bepul.\nMa’lumot nazorati: profilingizni istalgan vaqtda yuklab olish yoki hisobni öçiriş mumkin."
     },
     "privacy": {
       "title": "Maxfiylik siyosati",
-      "description": "Qanday ma’lumot yiğamiz va undan qanday foydalanamiz."
+      "description": "Qanday ma’lumot yiğamiz va undan qanday foydalanamiz. Oxirgi yangilaniş: 2026-12-08.",
+      "sectionCount": "5",
+      "section1Title": "Qanday ma’lumot yiğamiz",
+      "section1Body": "Hisob: email, parol (šifrlangan), köriniş tili va mavzu.\nProfil: ta’lim darajasi, universitet, yönaliş, GPA, tillar, qiziqişlar va moliyalaştiriş ehtiyoji — bularni siz özingiz kiritasiz.\nFaoliyat: saqlangan imkoniyatlar, yuborilgan takliflar va şikoyatlar.\nTexnik: xavfsizlik uchun IP manzil va qurilma turi server jurnallarida saqlanişi mumkin.",
+      "section2Title": "Nima uçun işlatamiz",
+      "section2Body": "Hisobni yuritish va kirishni himoyalash.\nSaytni yaxşilaş va xatolarni topiş.\nSizga mos imkoniyatlarni körsatiş — bu funksiya işga tuşganda va faqat sizning tanlovingiz bilan.\nSizning roziligingizsiz ma’lumotni uçinçi tarafga marketing maqsadida sotmaymiz.",
+      "section3Title": "Qayerda saqlanadi",
+      "section3Body": "Ma’lumotlar Evropa Ittifoqida joylaşgan ma’lumotlar bazasida (Supabase) va sayt hostinşida saqlanadi.\nEmail yuboriş uçun pochta hizmati işlatiladi; u faqat xat yuboriş uçun kerakli ma’lumotni oladi.",
+      "section4Title": "Sizning huquqlaringiz",
+      "section4Body": "Profilingizni JSON fayl sifatida yuklab olish — Profil sahifasidagi “Eksport” tugmasi.\nHisobni va unga boğliq ma’lumotlarni öçiriş — Profil sahifasidagi “Hisobni öçiriş” tugmasi (bu amalni qaytarib bölmaydi).\nSavollar uçun Aloqa sahifasi orqali yözlaniş.",
+      "section5Title": "Saqlaniş muddati",
+      "section5Body": "Hisob açiq bölgan davrda ma’lumot saqlanadi; öçirilgandan söng 30 kun içida zaxira nusxalardan öçiriladi."
     },
     "terms": {
       "title": "Foydalaniş şartlari",
-      "description": "Saytdan foydalaniş qoidalari."
+      "description": "Saytdan foydalaniş qoidalari. Oxirgi yangilaniş: 2026-12-08.",
+      "sectionCount": "5",
+      "section1Title": "Xizmat haqida",
+      "section1Body": "TopImkon.uz Özbekistonlik talabalar va yoşlar uçun stipendiya, amaliyot, grant, tanlov va boşqa imkoniyatlarni jamlaydi. Xizmat bepul.\nBiz imkoniyatlarni taklif qilmaymiz va arizalarni qabul qilmaymiz — arizalar rasmiy tashkilot saytida yuboriladi.",
+      "section2Title": "Ma’lumotning aniqligi",
+      "section2Body": "E’lonni rasmiy manbadan tekshiramiz va havolani körsatamiz, lekin tashkilot öz şartlarini özgartirişi mumkin.\nAriza berişdan oldin rasmiy saytda şartlarni va muddatni albatta tekshiring.\nSaytda xato körsangiz, e’lon sahifasidagi “Şikoyat qiliş” orqali xabar beriş mumkin.",
+      "section3Title": "Hisob va xulq",
+      "section3Body": "Hisob ma’lumotlarini özingiz himoya qilasiz va toğri kiritasiz.\nYolgön taklif yuboriş, spam yoki boshqa foydalanuvçilarga zarar yetkaziş taqiqlanadi.\nQoidalar buzilsa, hisob cheklanişi yoki öçirilişi mumkin.",
+      "section4Title": "Javobgarlik",
+      "section4Body": "Xizmat “bor holicha” taqdim etiladi. Texnik uzilişlar uçun sulamaymiz, lekin xatoni tezda tuzatişga harakat qilamiz.\nBoşqa saytlar mazmuni uçun TopImkon.uz javobgar emas.",
+      "section5Title": "Özgarişlar",
+      "section5Body": "Şartlar yangilansa, sahifada yangilaniş sanasi körsatiladi. Muhim özgarişlar haqida email orqali xabar beriladi."
     },
     "contact": {
       "title": "Aloqa",
-      "description": "Savol va takliflar uçun boğlaniş ma’lumotlari."
+      "description": "Savol, taklif va xatolar haqida yözlaniş.",
+      "sectionCount": "4",
+      "section1Title": "Email",
+      "section1Body": "Savollar uçun: info@topimkon.uz\nXato haqida yözayotganda manbani va e’lon havolasini qöşib yuboriş — tezroq yordam beramiz.",
+      "section2Title": "Taklif qiliş",
+      "section2Body": "Yangi imkoniyat taklif qiliş uchun “Imkoniyat taklif qiliş” sahifasidagi formadan foydalaniş; röyxatdan ötiş talab qilinadi.",
+      "section3Title": "Xato haqida",
+      "section3Body": "Muddati ötgan, notoğri ma’lumot yoki firibgarlikdan şubhalansangiz, imkoniyat sahifasidagi “Şikoyat qiliş” formasidan foydalaniş — biz tekshiramiz.",
+      "section4Title": "Javob vaqti",
+      "section4Body": "Ish kunlari xatlarga 48 soat içida javob berişga harakat qilamiz."
     },
     "admin": {
       "title": "Boşqaruv paneli",
