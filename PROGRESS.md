@@ -18,6 +18,7 @@
 - **Gap to the gate: 102 more published listings** (48 → 150). Adding `grant` listings also completes the 14/14 type coverage.
 - Home "at a glance" numbers are now **live** from the database (count, countries, type count); message values (`trust*Value`) are only fallbacks.
 - Local `content/real/` CSVs hold 49 unique listings from 2026-12-04; production now has 48 published + 1 archived after later edits.
+- **`content/real/batch-03.csv`** (2026-12-08): 1 verified `grant` — "Land of Startups 2027" (IT Park, deadline 2027-06-30; [source](https://soliq.gov.uz/en/digital/news/view/241589)). **Not imported yet** — upload it at `/{locale}/admin/import`, then Publish.
 
 ## Stage status
 
@@ -60,4 +61,9 @@ Useful checks recorded in the project: `npm run check`, `npm run build`, `npm ru
 
 ## Next action
 
-Refresh the live admin content count and verify remote migrations `0014`/`0015`; then continue the launch checklist. Do not start PLUS until every MVP launch gate is met.
+**Content is the only blocker** (48 → 150). `batch-03.csv` is ready to import. Then:
+1. Import + publish `batch-03.csv` at `/{locale}/admin/import` (adds `grant`, completing 14/14 types).
+2. Write 2–3 more batches (~100 listings) with official source links and own-word summaries (rules: `PROJECT_SPEC.md` §6).
+3. Owner-only checks: signup/email confirmation, Google sign-in, password reset, UptimeRobot, Search Console, mobile Lighthouse.
+
+The launch checklist is in `docs/LAUNCH_CHECKLIST.md`. Do not start PLUS until every MVP launch gate is met.

@@ -24,6 +24,17 @@ Read this file, then `PROGRESS.md`. Do not read every project document by defaul
 - Prefer the smallest complete solution. Do not add unrelated refactors.
 - Ask only when a missing fact blocks safe progress; otherwise state a reasonable assumption.
 
+## 2.1 Token discipline (owner rule, 2026-12-08)
+
+Spend as few tokens as possible on **every** request:
+
+- Do not reread files or docs already in context; read only the changed part (`grep` first).
+- Prefer `grep`/targeted `read` ranges over whole-file dumps; never echo long command output.
+- Batch independent shell/read calls into one tool block; skip verification you already ran.
+- No exploratory multi-step probing (screenshots, iframes, dev-server polls) unless the user reports a bug.
+- Answer in the shortest useful form: short sentences, no recap of what the user already knows.
+- When the user says stop, stop: write nothing further beyond a one-line confirmation.
+
 ## 3. Release boundaries
 
 - **MVP:** stages 1–12. Do not add Plus/Later features before the launch gate.
