@@ -27,8 +27,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getSessionUser } from '@/lib/auth/session';
 import { todayInTimeZone } from '@/lib/date';
+import { alternateLanguages, canonicalPath } from '@/lib/i18n/alternates';
 import { Link } from '@/lib/i18n/navigation';
-import { routing } from '@/lib/i18n/routing';
 import { requireLocale } from '@/lib/i18n/server';
 import { fetchDetail, fetchSimilar } from '@/lib/opportunity/detail';
 import { buildJsonLd, pickTranslation, serializeJsonLd } from '@/lib/opportunity/seo';
@@ -68,11 +68,8 @@ export async function generateMetadata({
   if (!translation) return { title: t('notFound') };
 
   const path = `/opportunities/${detail.slug}`;
-  const languages: Record<string, string> = {};
-  for (const item of routing.locales) {
-    languages[item] = `/${item}${path}`;
-  }
-  const canonical = `/${locale}${path}`;
+  const canonical = canonicalPath(locale, path);
+  const languages = alternateLanguages(path);
 
   return {
     title: translation.title,

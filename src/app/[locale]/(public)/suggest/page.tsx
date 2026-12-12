@@ -2,10 +2,10 @@ import { getTranslations } from 'next-intl/server';
 
 import { SuggestForm } from '@/components/suggest/suggest-form';
 import { getSessionUser } from '@/lib/auth/session';
-import { pageMetadata } from '@/lib/i18n/metadata';
+import { pageMetadataAt } from '@/lib/i18n/metadata';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
 
-export const generateMetadata = pageMetadata('pages.suggest');
+export const generateMetadata = pageMetadataAt('pages.suggest', '/suggest');
 
 /**
  * /suggest (PROJECT_SPEC.md section 10): a signed-in user sends a link to an

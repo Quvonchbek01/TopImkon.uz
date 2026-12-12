@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { legacyLocalePath } from './lib/i18n/legacy-paths';
 import { routing, type Locale } from './lib/i18n/routing';
 import { createProxySupabaseClient } from './lib/supabase/proxy-client';
 
@@ -19,16 +20,13 @@ const SESSION_COOKIE = /^sb-.*-auth-token(\.\d+)?$/;
  * cookie, so there is nothing to refresh — skip the network call entirely. That
  * removes roughly 400-700 ms from every public page load.
  */
-/**
- * The Cyrillic locale used to live at `/uz_cyrl`. Its code is now `uz-Cyrl` (a
- * valid BCP 47 tag, required by `Intl`), so keep old links alive.
- */
-const LEGACY_CYRILLIC = /^\/uz_cyrl(?=\/|$)/;
-
 export default async function proxy(request: NextRequest) {
-  if (LEGACY_CYRILLIC.test(request.nextUrl.pathname)) {
+  // Old locale prefixes keep working: a 404 there is what removed the pages
+  // from Google. The mapping lives in `lib/i18n/legacy-paths.ts` (tested).
+  const legacyPath = legacyLocalePath(request.nextUrl.pathname);
+  if (legacyPath) {
     const url = request.nextUrl.clone();
-    url.pathname = url.pathname.replace(LEGACY_CYRILLIC, '/uz-Cyrl');
+    url.pathname = legacyPath;
     return NextResponse.redirect(url, 308);
   }
 

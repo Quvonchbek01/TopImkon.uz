@@ -1,9 +1,9 @@
 import { Mail } from 'lucide-react';
 
 import { InfoPage } from '@/components/layout/info-page';
-import { pageMetadata } from '@/lib/i18n/metadata';
+import { pageMetadataAt } from '@/lib/i18n/metadata';
 
-export const generateMetadata = pageMetadata('pages.contact');
+export const generateMetadata = pageMetadataAt('pages.contact', '/contact');
 
 /** The one inbox the owner reads, shown as a real mailto link. */
 const CONTACT_EMAIL = 'support@topimkon.uz';

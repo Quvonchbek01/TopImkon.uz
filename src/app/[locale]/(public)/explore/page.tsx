@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { ExploreClient } from '@/components/explore/explore-client';
 import { ExploreQueryProvider } from '@/components/explore/explore-query-provider';
 import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
-import { pageMetadata } from '@/lib/i18n/metadata';
+import { pageMetadataAt } from '@/lib/i18n/metadata';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
 import { parseSearchParams, buildSearchRpcParams } from '@/lib/search/filters';
 import type { SearchResult } from '@/lib/search/types';
@@ -12,7 +12,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 /** The page reads the URL and delegates interactivity to the client. */
 export const dynamic = 'force-dynamic';
 
-export const generateMetadata = pageMetadata('pages.explore');
+export const generateMetadata = pageMetadataAt('pages.explore', '/explore');
 
 export default async function ExplorePage({
   params,

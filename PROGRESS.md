@@ -2,7 +2,7 @@
 
 > Keep this file short (target ≤100 lines). Update only current state; put durable product rules in `PROJECT_SPEC.md` and technical details in `ARCHITECTURE.md`.
 
-**Last reconciled:** 2026-12-08 (owner corrections applied)  
+**Last reconciled:** 2026-12-12 (search-visibility fix; owner corrections applied)  
 **Release:** MVP, Stage 12 deployed; launch gate not yet met.  
 **Production:** https://topimkon.uz (Netlify + production Supabase).
 
@@ -50,6 +50,27 @@ Blocked (not code): DB integration + RLS tests need Docker (local Supabase not r
 - **Content column:** migration `0016` added the locale; migration `0017` renames `uz_cyrl` → `uz-Cyrl` in `opportunity_translations.locale` and `profiles.preferred_locale`. Admin form tabs and sitemap include the locale. Old `/uz_cyrl/...` links 308-redirect to `/uz-Cyrl/...` (`proxy.ts`).
 - **Translations are written by hand** (`src/messages/uz-Cyrl.json`), not machine-transliterated: a letter-by-letter pass corrupted English words ("Chalmers" → "Çalmers").
 - **Proxy speed fix:** the middleware no longer calls Supabase for anonymous visitors (no auth cookie ⇒ nothing to refresh), removing ~400–700 ms per page. Measured before the fix: `/uz` 2.9 s cold, 1.2–1.3 s warm.
+
+## Search visibility fix (2026-12-12)
+
+Google dropped the site while the deployed build rendered every internal `Link`
+as `/uz-Latn-UZ/...` (the `htmlLang` tag leaked into the URL prefix); the
+middleware answered 404, so the crawl saw a site of dead links.
+
+Fixed in code:
+- `src/lib/i18n/legacy-paths.ts` (tested): `/uz-Latn-UZ*` → 308 `/uz*`, and the
+  existing `/uz_cyrl*` → 308 `/uz-Cyrl*`. A 404 on an indexed URL is what
+  removed the pages.
+- `src/lib/i18n/alternates.ts` (tested): one source of truth for the canonical
+  URL and `hreflang`. The cluster now includes `uz-Cyrl` and `x-default` (it
+  omitted `uz-Cyrl`, which is enough for Google to discard the whole cluster),
+  and it is shared by the home, explore, static and listing pages **and**
+  `sitemap.xml`.
+
+**Owner action still required (not code):** in Google Search Console verify the
+domain, submit `https://topimkon.uz/sitemap.xml`, then use *URL inspection →
+Request indexing* for `/uz`, `/uz/explore` and a few listing URLs; read *Page
+indexing* for `404` / "Duplicate, Google chose a different canonical".
 
 ## Known open items to verify / finish
 

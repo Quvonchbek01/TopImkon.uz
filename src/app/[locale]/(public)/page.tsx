@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
@@ -6,6 +7,7 @@ import { TypewriterSearchForm } from '@/components/search/typewriter-search-inpu
 import { Button } from '@/components/ui/button';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { Link } from '@/lib/i18n/navigation';
+import { pageAlternates } from '@/lib/i18n/alternates';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
 import { fetchHomeSections } from '@/lib/search/home';
 import { typeChipClass } from '@/lib/opportunity/type-color';
@@ -46,6 +48,16 @@ function splitHighlight(title: string, highlight: string): [string, string, stri
  * search RPC so lifecycle and sorting rules match Explore.
  */
 export const dynamic = 'force-dynamic';
+
+/**
+ * The home page owns the canonical URL and the `hreflang` cluster of
+ * `/{locale}`; the title, the description and `robots` come from the locale
+ * layout (metadata is merged field by field).
+ */
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  const locale = await requireLocale(params);
+  return { alternates: pageAlternates(locale, '') };
+}
 
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const locale = await requireLocale(params);
