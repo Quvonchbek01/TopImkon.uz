@@ -23,18 +23,20 @@ import { OpportunitySaveButton } from '@/components/opportunity/opportunity-save
 import { ReportButton } from '@/components/opportunity/report-button';
 import { ShareButton } from '@/components/opportunity/share-button';
 import { ViewTracker } from '@/components/opportunity/view-tracker';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getSessionUser } from '@/lib/auth/session';
 import { todayInTimeZone } from '@/lib/date';
-import { alternateLanguages, canonicalPath } from '@/lib/i18n/alternates';
+import { alternateLanguages, canonicalPath, localeUrl } from '@/lib/i18n/alternates';
 import { Link } from '@/lib/i18n/navigation';
 import { requireLocale } from '@/lib/i18n/server';
 import { fetchDetail, fetchSimilar } from '@/lib/opportunity/detail';
-import { buildJsonLd, pickTranslation, serializeJsonLd } from '@/lib/opportunity/seo';
+import { buildJsonLd, pickTranslation } from '@/lib/opportunity/seo';
 import { typeTone } from '@/lib/opportunity/type-color';
 import { isOpportunityType } from '@/lib/opportunity/types';
 import { deadlineInfo } from '@/lib/search/display';
+import { buildBreadcrumbJsonLd } from '@/lib/seo/structured-data';
 
 type OpportunityParams = Promise<{ locale: string; slug: string }>;
 
@@ -105,6 +107,7 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
   const tDocs = await getTranslations({ locale, namespace: 'documents' });
   const tLevels = await getTranslations({ locale, namespace: 'educationLevels' });
   const tExplore = await getTranslations({ locale, namespace: 'pages.explore' });
+  const tNav = await getTranslations({ locale, namespace: 'nav' });
 
   const translation = pickTranslation(detail.translations, locale) ?? {
     title: detail.slug,
@@ -136,14 +139,19 @@ export default async function OpportunityPage({ params }: { params: OpportunityP
   const location = [detail.city, detail.country].filter(Boolean).join(', ');
   const jsonLd = buildJsonLd({ detail, translation, locale, open });
 
+  /** Home › Explore › this listing: the trail Google prints in the result. */
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: tNav('home'), url: localeUrl(locale, '') },
+    { name: tNav('explore'), url: localeUrl(locale, '/explore') },
+    { name: translation.title, url: localeUrl(locale, `/opportunities/${detail.slug}`) },
+  ]);
+
   return (
     <div className="mx-auto w-full max-w-[840px] px-4 py-8 pb-40 sm:px-6 lg:px-8 lg:py-12 lg:pb-16">
       <ViewTracker id={detail.id} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
+      <JsonLd value={jsonLd} />
+      <JsonLd value={breadcrumbJsonLd} />
 
       <Link
         href="/explore"

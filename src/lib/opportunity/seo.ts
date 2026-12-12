@@ -59,9 +59,7 @@ export function buildJsonLd({ detail, translation, locale, open }: JsonLdOptions
 }
 
 /**
- * Serialises JSON-LD for a `<script>` tag. `<` is escaped so a listing title
- * can never close the script element early.
+ * Re-exported so this module keeps one JSON-LD entry point; the implementation
+ * is shared with the site-wide entities in `lib/seo/json-ld.ts`.
  */
-export function serializeJsonLd(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, '\\u003c');
-}
+export { serializeJsonLd } from '@/lib/seo/json-ld';

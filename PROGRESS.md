@@ -2,7 +2,7 @@
 
 > Keep this file short (target ≤100 lines). Update only current state; put durable product rules in `PROJECT_SPEC.md` and technical details in `ARCHITECTURE.md`.
 
-**Last reconciled:** 2026-12-12 (search-visibility fix; owner corrections applied)  
+**Last reconciled:** 2026-12-12 (search-visibility fix + site-wide structured data)  
 **Release:** MVP, Stage 12 deployed; launch gate not yet met.  
 **Production:** https://topimkon.uz (Netlify + production Supabase).
 
@@ -21,6 +21,7 @@
 - **`content/real/batch-03.csv`** (2026-12-08): 1 verified `grant` — "Land of Startups 2027" (IT Park, deadline 2027-06-30; [source](https://soliq.gov.uz/en/digital/news/view/241589)).
 - **`content/real/batch-04.csv`** (2026-12-08): 2 verified scholarships for Uzbek citizens, both checked on the official page: Gates Cambridge 2027–28 (UK, PhD/master, closes 2026-12-09) and Aalto Excellence 2027 (Finland, tuition waiver, 2027-01-05).
 - **Source of new batches:** `intake.uz` lists scholarships open to Uzbek citizens and labels each with its official source and check date. It is a discovery aid only — every batch row must be confirmed on the official site before import.
+- **SEO structured data (2026-12-12):** every page now ships `Organization` + `WebSite` JSON-LD (`lib/seo/structured-data.ts`) with the brand name `TopImkon.uz`, the `alternateName` spellings and an internal `SearchAction`; the detail page adds a `BreadcrumbList`. Robots directives rich-result ready (`max-image-preview:large`). Google Search Console token is optional via `GOOGLE_SITE_VERIFICATION` (`.env.example`). Brand-query recognition still depends on GSC submission + backlinks (owner task).
 
 ## Stage status
 

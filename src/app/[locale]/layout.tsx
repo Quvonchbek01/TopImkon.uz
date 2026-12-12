@@ -9,6 +9,7 @@ import { BottomTabs } from '@/components/layout/bottom-tabs';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SkyBackground } from '@/components/layout/sky-background';
+import { SiteStructuredData } from '@/components/seo/site-structured-data';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { htmlLang, routing, type Locale } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
@@ -95,7 +96,21 @@ export async function generateMetadata({
       description: t('subtitle'),
     },
     twitter: { card: 'summary_large_image' },
-    robots: { index: true, follow: true },
+    // Rich-result directives: a large image preview and the full snippet help
+    // the listing pages win the result — the professional default.
+    robots: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+    // Phone/email autodetection mangles Uzbek numbers and addresses on mobile.
+    formatDetection: { telephone: false, email: false, address: false },
+    // Google Search Console ownership token (see .env.example); omitted when unset.
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
   };
 }
 
@@ -126,6 +141,9 @@ export default async function LocaleLayout({
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         {/* Applies the saved theme before first paint to avoid a colour flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+
+        {/* Organization + WebSite entities, once per page (lib/seo/structured-data). */}
+        <SiteStructuredData locale={locale} />
 
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>

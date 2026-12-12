@@ -28,6 +28,10 @@ function readSiteUrl(): string {
 
 export const siteConfig = {
   name: 'TopImkon',
+  /** Brand name shown to search engines (Google's site-name feature reads it). */
+  label: 'TopImkon.uz',
   domain: 'topimkon.uz',
   url: readSiteUrl(),
+  /** The one inbox the owner reads; also published as Organization.contactPoint. */
+  email: 'support@topimkon.uz',
 } as const;
