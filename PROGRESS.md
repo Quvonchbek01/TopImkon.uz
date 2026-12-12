@@ -91,6 +91,27 @@ updated sitemap, then *URL inspection → Request indexing* for
 
 ## Known open items to verify / finish
 
+### Known bug: Explore filters do not apply in the browser (reported 2026-12-12; fix later)
+
+Owner reports the filters on the live site "do not work at all". Server-side
+filtering is NOT the cause — verified on production: `/uz/explore?q=fellowship`
+→ 10, `?q=stipendiya` → 38, `?q=grand` → 7, `?type=fellowship` → 4,
+`?type=internship` → 5, `?type=fellowship,scholarship_master` → 20, invalid
+`?type` → dropped (shows all), `?q=zzz` → 0. A direct URL therefore renders the
+right set; the fault is **client-side, after hydration**.
+
+Prime suspects (not yet debugged):
+- `src/components/explore/explore-client.tsx` — the filter "override" pinned to
+  the URL key plus the `history.replaceState` + react-query refetch path: a chip
+  tap may not refetch, or the refetch is suppressed by `staleTime`/`initialData`.
+- `src/components/explore/explore-panels.tsx` — a chip/checkbox `onChange`
+  handing back a stale `filters` object.
+- `useSearchParams()` + `history.replaceState` not re-rendering, so the visible
+  UI and the query key diverge.
+
+Fix later: reproduce in the browser first, then trace one chip tap through
+`applyFilters` → `buildSearchRpcParams` → the `search_opportunities` RPC.
+
 1. Reach **≥150 published real opportunities** (now 48). Content requirements already met: every listing has official source + application links, 13/14 types (≥10 required), 48/48 verified within 30 days. Only volume and a few `grant` listings remain.
 3. Confirm UptimeRobot (or equivalent) is monitoring `/api/health` and that Search Console sitemap submission is complete. The previous log did not establish completion.
 4. Re-run launch checks on production: signup + email confirmation, Google sign-in, password reset, admin permissions, Explore filters, detail links, sitemap/robots, mobile layout, and health endpoint.
