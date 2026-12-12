@@ -2,7 +2,7 @@
 
 > Keep this file short (target ≤100 lines). Update only current state; put durable product rules in `PROJECT_SPEC.md` and technical details in `ARCHITECTURE.md`.
 
-**Last reconciled:** 2026-12-12 (search-visibility fix + site-wide structured data)  
+**Last reconciled:** 2026-12-12 (type landing pages + search-visibility fix + structured data)  
 **Release:** MVP, Stage 12 deployed; launch gate not yet met.  
 **Production:** https://topimkon.uz (Netlify + production Supabase).
 
@@ -72,6 +72,22 @@ Fixed in code:
 domain, submit `https://topimkon.uz/sitemap.xml`, then use *URL inspection →
 Request indexing* for `/uz`, `/uz/explore` and a few listing URLs; read *Page
 indexing* for `404` / "Duplicate, Google chose a different canonical".
+
+## Type landing pages for search (2026-12-12)
+
+A query string is not a separate URL for Google, so `/explore?type=fellowship`
+could never rank on its own. Added one crawlable path per type —
+`/explore/fellowship` (`src/lib/opportunity/type-path.ts`, tested) — each with its
+own `<h1>`, title (`TopImkon {type}`), description, `ItemList` + `BreadcrumbList`
+JSON-LD, and a type fixed by the path the client cannot toggle off. Explore and
+the Home shortcuts now link to these paths, `BrowseByType` is the crawlable hub,
+and `sitemap.xml` lists all 14 types × 4 locales.
+
+Verified against production that `?type=` and `?q=` already filter server-side
+(fellowship→4, internship→5, stipendiya→38, invalid type→all, `zzz`→0); the
+landing pages add an *indexable* URL, not new filtering. Owner action: submit the
+updated sitemap, then *URL inspection → Request indexing* for
+`/uz/explore/fellowship` (Google indexing takes days–weeks).
 
 ## Known open items to verify / finish
 

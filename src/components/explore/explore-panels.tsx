@@ -6,6 +6,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { typeChipClass, TONE_CHIP } from '@/lib/opportunity/type-color';
+import type { OpportunityType } from '@/lib/opportunity/types';
 import { COUNTRY_CODES } from '@/lib/profile/options';
 import { useCountryOptions } from '@/lib/profile/use-country-options';
 import {
@@ -48,9 +49,18 @@ function toggle<T extends string>(current: readonly T[], value: T): T[] {
 }
 
 /** Quick chips row (DESIGN.md 6.3): type chips plus three one-tap chips. */
-export function QuickChips({ filters, onChange }: { filters: SearchFilters; onChange: OnChange }) {
+export function QuickChips({
+  filters,
+  onChange,
+  showTypes = true,
+}: {
+  filters: SearchFilters;
+  onChange: OnChange;
+  /** Hidden on a type landing page, where the heading already fixes the type. */
+  showTypes?: boolean;
+}) {
   const t = useTranslations();
-  const shownTypes = OPPORTUNITY_TYPES.slice(0, 6);
+  const shownTypes = showTypes ? OPPORTUNITY_TYPES.slice(0, 6) : [];
 
   return (
     <div
@@ -145,9 +155,22 @@ function Chip({
 }
 
 /** Active filters as removable chips plus "Clear all" (PROJECT_SPEC.md 8). */
-export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onChange: OnChange }) {
+export function ActiveChips({
+  filters,
+  onChange,
+  hiddenTypes,
+}: {
+  filters: SearchFilters;
+  onChange: OnChange;
+  /**
+   * Types fixed by the page path (a type landing page). They are already stated
+   * by the heading, so they are not offered as a chip the page would undo.
+   */
+  hiddenTypes?: readonly OpportunityType[];
+}) {
   const t = useTranslations();
-  const active = activeFilterCount(filters);
+  const removableTypes = filters.types.filter((type) => !hiddenTypes?.includes(type));
+  const active = activeFilterCount({ ...filters, types: removableTypes });
 
   if (active === 0) return null;
 
@@ -159,7 +182,7 @@ export function ActiveChips({ filters, onChange }: { filters: SearchFilters; onC
       {filters.q ? (
         <RemovableChip label={filters.q} onRemove={() => onChange({ ...filters, q: '' })} />
       ) : null}
-      {filters.types.map((type) => (
+      {removableTypes.map((type) => (
         <RemovableChip
           key={type}
           label={t(`types.${type}`)}

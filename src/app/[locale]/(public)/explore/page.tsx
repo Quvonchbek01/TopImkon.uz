@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { ExploreClient } from '@/components/explore/explore-client';
 import { ExploreQueryProvider } from '@/components/explore/explore-query-provider';
+import { BrowseByType } from '@/components/explore/browse-by-type';
 import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
 import { JsonLd } from '@/components/seo/json-ld';
 import { localeUrl } from '@/lib/i18n/alternates';
@@ -99,6 +100,10 @@ export default async function ExplorePage({
           </ExploreQueryProvider>
         )}
       </div>
+
+      {/* One crawlable link per type: the hub that feeds the indexable
+          `/explore/{type}` landing pages. */}
+      <BrowseByType />
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { Link } from '@/lib/i18n/navigation';
 import { localeUrl, pageAlternates } from '@/lib/i18n/alternates';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
+import { exploreTypePath } from '@/lib/opportunity/type-path';
 import { hitTitle } from '@/lib/search/display';
 import { fetchHomeSections } from '@/lib/search/home';
 import { buildItemListJsonLd } from '@/lib/seo/structured-data';
@@ -176,7 +177,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             {shortcuts.map((type) => (
               <li key={type}>
                 <Link
-                  href={`/explore?type=${type}`}
+                  href={exploreTypePath(type)}
                   className={`inline-flex h-10 items-center rounded-full border px-4 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${typeChipClass(type)}`}
                 >
                   {tTypes(type)}

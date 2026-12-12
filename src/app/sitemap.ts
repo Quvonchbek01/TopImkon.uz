@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { alternateLanguages, localeUrl } from '@/lib/i18n/alternates';
 import { routing } from '@/lib/i18n/routing';
+import { exploreTypePaths } from '@/lib/opportunity/type-path';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 /** Published listings change with every admin action; read them per request. */
@@ -49,6 +50,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: localeUrl(locale, path),
         changeFrequency: path === '' || path === '/explore' ? 'daily' : 'monthly',
         priority: path === '' ? 1 : path === '/explore' ? 0.9 : 0.5,
+        alternates: { languages: alternateLanguages(path) },
+      });
+    }
+  }
+
+  // Type landing pages (`/explore/fellowship`): the indexable URLs that can rank
+  // for a type query, in every UI language.
+  for (const path of exploreTypePaths()) {
+    for (const locale of routing.locales) {
+      entries.push({
+        url: localeUrl(locale, path),
+        changeFrequency: 'daily',
+        priority: 0.8,
         alternates: { languages: alternateLanguages(path) },
       });
     }
