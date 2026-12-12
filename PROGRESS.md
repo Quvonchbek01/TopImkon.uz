@@ -45,10 +45,10 @@ Blocked (not code): DB integration + RLS tests need Docker (local Supabase not r
 
 ## Uzbek Cyrillic interface (owner, 2026-12-08)
 
-- **`uz_cyrl` is a full UI locale** (route `/[locale]/uz_cyrl`, 791 translated keys, `lang="uz-Cyrl-UZ"`). Cyrillic is only an *Uzbek* script: `uz` (new Latin alphabet), `ru` and `en` are unchanged.
-- **Route codes are not BCP 47 tags.** `uz_cyrl` made every Intl call throw `Invalid language tag`, which broke the build. `htmlLang` in `routing.ts` maps each route code to a real tag (`uz-Latn-UZ`, `uz-Cyrl-UZ`, `ru-RU`, `en-US`); `request.ts` hands the tag to next-intl. `<html lang>`, the language switcher and `hreflang` all use it.
-- **Content column:** migration `0016` allows `uz_cyrl` in `opportunity_translations.locale` and `profiles.preferred_locale`. Import CSV gained `title_uz_cyrl` / `summary_uz_cyrl`; admin form tabs and sitemap include the locale.
-- **Translations are written by hand** (`src/messages/uz_cyrl.json`), not machine-transliterated: a letter-by-letter pass corrupted English words ("Chalmers" → "Çalmers").
+- **The Cyrillic UI locale is `uz-Cyrl`** (route `/[locale]/uz-Cyrl`, ~791 translated keys, `lang="uz-Cyrl-UZ"`). Cyrillic is only an *Uzbek* script: `uz` (new Latin alphabet), `ru` and `en` are unchanged.
+- **A locale code is passed to `Intl` verbatim, so it must be a valid BCP 47 tag.** The original `uz_cyrl` code (underscore) is invalid: the previous `htmlLang` remap in `request.ts` fixed `Intl` but broke client-side navigation — next-intl v4 derives every `Link`/`form` URL prefix from the resolved locale, so pages emitted `/uz-Latn-UZ/...` and the middleware answered "Sahifa topilmadi". Fixed (2026-12-12) by making the Cyrillic locale code `uz-Cyrl` and returning it unchanged from `request.ts`; `htmlLang` in `routing.ts` still supplies the full tags (`uz-Latn-UZ`, `uz-Cyrl-UZ`, `ru-RU`, `en-US`) for `<html lang>`, the switcher and `hreflang`.
+- **Content column:** migration `0016` added the locale; migration `0017` renames `uz_cyrl` → `uz-Cyrl` in `opportunity_translations.locale` and `profiles.preferred_locale`. Admin form tabs and sitemap include the locale. Old `/uz_cyrl/...` links 308-redirect to `/uz-Cyrl/...` (`proxy.ts`).
+- **Translations are written by hand** (`src/messages/uz-Cyrl.json`), not machine-transliterated: a letter-by-letter pass corrupted English words ("Chalmers" → "Çalmers").
 - **Proxy speed fix:** the middleware no longer calls Supabase for anonymous visitors (no auth cookie ⇒ nothing to refresh), removing ~400–700 ms per page. Measured before the fix: `/uz` 2.9 s cold, 1.2–1.3 s warm.
 
 ## Known open items to verify / finish

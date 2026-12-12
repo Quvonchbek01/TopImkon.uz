@@ -10,12 +10,14 @@ export type { DetailData, DetailTranslation };
  * a Latin script inside a Cyrillic page when a cyrillic text is missing.
  */
 export function pickTranslation(
-  translations: Partial<Record<'uz' | 'uz_cyrl' | 'ru' | 'en', DetailTranslation>>,
+  translations: Partial<Record<'uz' | 'uz-Cyrl' | 'ru' | 'en', DetailTranslation>>,
   locale: string,
 ): DetailTranslation | null {
-  const key = locale as 'uz' | 'uz_cyrl' | 'ru' | 'en';
+  const key = locale as 'uz' | 'uz-Cyrl' | 'ru' | 'en';
   const chain =
-    key === 'uz_cyrl' ? [translations.uz_cyrl, translations.uz, translations.en] : [translations[key], translations.en];
+    key === 'uz-Cyrl'
+      ? [translations['uz-Cyrl'], translations.uz, translations.en]
+      : [translations[key], translations.en];
   return chain.find(Boolean) ?? Object.values(translations)[0] ?? null;
 }
 

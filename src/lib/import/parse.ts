@@ -74,7 +74,7 @@ export type RowListing = {
   application_url: string;
   source_url: string;
   translations: {
-    locale: 'uz' | 'uz_cyrl' | 'ru' | 'en';
+    locale: 'uz' | 'uz-Cyrl' | 'ru' | 'en';
     title: string;
     short_summary: string | null;
   }[];

@@ -1,7 +1,14 @@
 import { defineRouting } from 'next-intl/routing';
 
-/** Supported locales. Uzbek (Latin) is the default; Cyrillic is a full UI locale. */
-export const locales = ['uz', 'uz_cyrl', 'ru', 'en'] as const;
+/**
+ * Supported locales. Uzbek (Latin) is the default; Cyrillic is a full UI locale.
+ *
+ * A locale code is handed to `Intl` verbatim, so every code must be a valid
+ * BCP 47 tag — `uz_cyrl` (underscore) is not, which made every `Intl` call throw
+ * "Invalid language tag". The Cyrillic locale is therefore `uz-Cyrl`, and its
+ * URL follows the same `/{locale}` rule as every other locale (`/uz-Cyrl`).
+ */
+export const locales = ['uz', 'uz-Cyrl', 'ru', 'en'] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -10,7 +17,7 @@ export const defaultLocale: Locale = 'uz';
 /** BCP 47 tag for each route code (route codes are not language tags). */
 export const htmlLang: Record<Locale, string> = {
   uz: 'uz-Latn-UZ',
-  uz_cyrl: 'uz-Cyrl-UZ',
+  'uz-Cyrl': 'uz-Cyrl-UZ',
   ru: 'ru-RU',
   en: 'en-US',
 };
@@ -21,7 +28,7 @@ export const htmlLang: Record<Locale, string> = {
  */
 export const localeLabels: Record<Locale, string> = {
   uz: 'Öz',
-  uz_cyrl: 'Ўз',
+  'uz-Cyrl': 'Ўз',
   ru: 'Ру',
   en: 'En',
 };

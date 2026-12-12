@@ -72,7 +72,7 @@ export type ListingFormValues = {
   >;
 };
 
-const LOCALES = ['uz', 'uz_cyrl', 'ru', 'en'] as const;
+const LOCALES = ['uz', 'uz-Cyrl', 'ru', 'en'] as const;
 
 export function ListingForm({
   locale,

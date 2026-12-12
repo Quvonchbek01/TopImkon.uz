@@ -47,7 +47,7 @@ const instrumentSerif = Instrument_Serif({
 /** Open Graph wants `language_TERRITORY` codes, not the bare locale codes. */
 const OG_LOCALES: Record<Locale, string> = {
   uz: 'uz_UZ',
-  uz_cyrl: 'uz_CYRL_UZ',
+  'uz-Cyrl': 'uz_CYRL_UZ',
   ru: 'ru_RU',
   en: 'en_US',
 };

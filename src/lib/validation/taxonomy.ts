@@ -112,7 +112,7 @@ export const LANGUAGE_TESTS = [
 ] as const;
 export const languageTestSchema = z.enum(LANGUAGE_TESTS);
 
-export const localeSchema = z.enum(['uz', 'uz_cyrl', 'ru', 'en']);
+export const localeSchema = z.enum(['uz', 'uz-Cyrl', 'ru', 'en']);
 export const themeSchema = z.enum(['light', 'dark', 'system']);
 
 export const isoCountrySchema = z

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 /**
- * Generates `src/messages/uz_cyrl.json` from `uz.json` (transliteration to the
+ * Generates `src/messages/uz-Cyrl.json` from `uz.json` (transliteration to the
  * Uzbek Cyrillic alphabet), then repairs the handful of spelling forms the
  * letter-by-letter pass cannot get right.
  *
@@ -182,5 +182,5 @@ function walk(value) {
 
 const source = JSON.parse(fs.readFileSync('src/messages/uz.json', 'utf8'));
 const target = walk(source);
-fs.writeFileSync('src/messages/uz_cyrl.json', `${JSON.stringify(target, null, 2)}\n`, 'utf8');
+fs.writeFileSync('src/messages/uz-Cyrl.json', `${JSON.stringify(target, null, 2)}\n`, 'utf8');
 console.log(target.pages.about.title, '|', target.pages.home.title, '|', target.nav.home);

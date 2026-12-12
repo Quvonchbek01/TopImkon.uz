@@ -124,7 +124,7 @@ export type SearchHit = {
     logo_url: string | null;
     website: string | null;
   };
-  translations: Partial<Record<'uz' | 'uz_cyrl' | 'ru' | 'en', SearchTranslation>>;
+  translations: Partial<Record<'uz' | 'uz-Cyrl' | 'ru' | 'en', SearchTranslation>>;
 };
 
 export type SearchFacets = {

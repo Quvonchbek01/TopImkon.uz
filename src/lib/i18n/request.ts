@@ -1,17 +1,19 @@
 import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 
-import { htmlLang, routing } from './routing';
+import { routing } from './routing';
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
-  // The route code (`uz_cyrl`) is what the URL and the app use…
+  // The locale code is what the URL, the app and `Intl` all use. It must be a
+  // valid BCP 47 tag (see `routing.ts`).
   const code = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
   return {
-    // …but ICU needs a valid BCP 47 tag; `uz_cyrl` makes every Intl call throw
-    // "Invalid language tag". Plurals and dates still follow Uzbek rules.
-    locale: htmlLang[code],
+    // Never remap this to a different BCP 47 tag: next-intl derives the
+    // `Link`/`router` URL prefix from it, so a mismatch would send users to a
+    // locale that the middleware does not recognise (client-side 404).
+    locale: code,
     timeZone: 'Asia/Tashkent',
     messages: (await import(`../../messages/${code}.json`)).default,
     // A broken message must never crash a page or the build: log it, render the key.

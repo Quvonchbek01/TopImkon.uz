@@ -29,9 +29,9 @@
     "uz": "Özbekça",
     "ru": "Русский",
     "en": "English",
-    "uz_cyrl": "Ўзбекча",
+    "uz-Cyrl": "Ўзбекча",
     "uzShort": "Öz",
-    "uz_cyrlShort": "Ўз",
+    "uz-CyrlShort": "Ўз",
     "ruShort": "Ру",
     "enShort": "En"
   },

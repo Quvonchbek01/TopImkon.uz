@@ -173,7 +173,7 @@ export function parseListingForm(form: FormData) {
   };
 }
 
-export function parseTranslationForm(form: FormData, locale: 'uz' | 'uz_cyrl' | 'ru' | 'en') {
+export function parseTranslationForm(form: FormData, locale: 'uz' | 'uz-Cyrl' | 'ru' | 'en') {
   return {
     locale,
     title: text(form, `title_${locale}`),

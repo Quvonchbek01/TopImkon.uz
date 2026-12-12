@@ -19,7 +19,19 @@ const SESSION_COOKIE = /^sb-.*-auth-token(\.\d+)?$/;
  * cookie, so there is nothing to refresh — skip the network call entirely. That
  * removes roughly 400-700 ms from every public page load.
  */
+/**
+ * The Cyrillic locale used to live at `/uz_cyrl`. Its code is now `uz-Cyrl` (a
+ * valid BCP 47 tag, required by `Intl`), so keep old links alive.
+ */
+const LEGACY_CYRILLIC = /^\/uz_cyrl(?=\/|$)/;
+
 export default async function proxy(request: NextRequest) {
+  if (LEGACY_CYRILLIC.test(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = url.pathname.replace(LEGACY_CYRILLIC, '/uz-Cyrl');
+    return NextResponse.redirect(url, 308);
+  }
+
   const response = intl(request);
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

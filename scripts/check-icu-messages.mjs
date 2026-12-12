@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 
 const files = process.argv.slice(2);
-if (files.length === 0) files.push('src/messages/uz_cyrl.json');
+if (files.length === 0) files.push('src/messages/uz-Cyrl.json');
 
 function walk(value, path, out) {
   if (typeof value === 'string') {
