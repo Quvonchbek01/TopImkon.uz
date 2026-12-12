@@ -4,12 +4,15 @@ import { getTranslations } from 'next-intl/server';
 
 import { HomeListingCard } from '@/components/home/home-listing-card';
 import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
+import { JsonLd } from '@/components/seo/json-ld';
 import { Button } from '@/components/ui/button';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { Link } from '@/lib/i18n/navigation';
-import { pageAlternates } from '@/lib/i18n/alternates';
+import { localeUrl, pageAlternates } from '@/lib/i18n/alternates';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
+import { hitTitle } from '@/lib/search/display';
 import { fetchHomeSections } from '@/lib/search/home';
+import { buildItemListJsonLd } from '@/lib/seo/structured-data';
 import { typeChipClass } from '@/lib/opportunity/type-color';
 import type { OpportunityType } from '@/lib/opportunity/types';
 
@@ -94,8 +97,32 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
     count: sections ? sections.typeCount : 14,
   });
 
+  // Two ItemLists, one per visible strip: Google reads each as a collection.
+  const closingSoonJsonLd =
+    closingSoon.length > 0
+      ? buildItemListJsonLd({
+          name: t('closingSoonTitle'),
+          items: closingSoon.map((hit) => ({
+            name: hitTitle(hit, locale),
+            url: localeUrl(locale, `/opportunities/${hit.slug}`),
+          })),
+        })
+      : null;
+  const featuredJsonLd =
+    featured.length > 0
+      ? buildItemListJsonLd({
+          name: t('featuredTitle'),
+          items: featured.map((hit) => ({
+            name: hitTitle(hit, locale),
+            url: localeUrl(locale, `/opportunities/${hit.slug}`),
+          })),
+        })
+      : null;
+
   return (
     <>
+      {closingSoonJsonLd ? <JsonLd value={closingSoonJsonLd} /> : null}
+      {featuredJsonLd ? <JsonLd value={featuredJsonLd} /> : null}
       {/* Hero band: transparent so the night backdrop shows through. The copy is
           the original site copy; only the visual treatment changed. */}
       <section className="relative">

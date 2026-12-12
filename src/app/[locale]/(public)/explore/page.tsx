@@ -3,10 +3,14 @@ import { getTranslations } from 'next-intl/server';
 import { ExploreClient } from '@/components/explore/explore-client';
 import { ExploreQueryProvider } from '@/components/explore/explore-query-provider';
 import { TypewriterSearchForm } from '@/components/search/typewriter-search-input';
+import { JsonLd } from '@/components/seo/json-ld';
+import { localeUrl } from '@/lib/i18n/alternates';
 import { pageMetadataAt } from '@/lib/i18n/metadata';
 import { requireLocale, type LocaleParams } from '@/lib/i18n/server';
+import { hitTitle } from '@/lib/search/display';
 import { parseSearchParams, buildSearchRpcParams } from '@/lib/search/filters';
 import type { SearchResult } from '@/lib/search/types';
+import { buildItemListJsonLd } from '@/lib/seo/structured-data';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 /** The page reads the URL and delegates interactivity to the client. */
@@ -48,8 +52,22 @@ export default async function ExplorePage({
     console.error('[explore] could not create the Supabase client', error);
   }
 
+  const itemListJsonLd =
+    state === 'ok' && initial
+      ? buildItemListJsonLd({
+          name: t('title'),
+          items: initial.rows.map((hit) => ({
+            name: hitTitle(hit, locale),
+            url: localeUrl(locale, `/opportunities/${hit.slug}`),
+          })),
+        })
+      : null;
+
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
+      {/* The visible result set as an ItemList, so Google reads the collection
+          and the canonical order of its members. */}
+      {itemListJsonLd ? <JsonLd value={itemListJsonLd} /> : null}
       <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
         {t('title')}
       </h1>

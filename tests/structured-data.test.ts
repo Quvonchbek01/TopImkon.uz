@@ -4,6 +4,7 @@ import { htmlLang } from '@/lib/i18n/routing';
 import { siteConfig } from '@/lib/site';
 import {
   buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
   ORGANIZATION_ID,
@@ -70,5 +71,30 @@ describe('buildBreadcrumbJsonLd', () => {
 
   it('returns an empty list for no crumbs', () => {
     expect(buildBreadcrumbJsonLd([]).itemListElement).toEqual([]);
+  });
+});
+
+describe('buildItemListJsonLd', () => {
+  const items = [
+    { name: 'USAID granti', url: `${siteConfig.url}/uz/opportunities/usaid-grant` },
+    { name: 'Chevening', url: `${siteConfig.url}/uz/opportunities/chevening` },
+  ];
+
+  it('numbers the members from one and states the count', () => {
+    const jsonLd = buildItemListJsonLd({ name: 'İmkoniyatlar', items });
+
+    expect(jsonLd['@type']).toBe('ItemList');
+    expect(jsonLd.name).toBe('İmkoniyatlar');
+    expect(jsonLd.numberOfItems).toBe(2);
+    expect(jsonLd.itemListElement.map((item) => item.position)).toEqual([1, 2]);
+    expect(jsonLd.itemListElement[0]!.name).toBe('USAID granti');
+    expect(jsonLd.itemListElement[1]!.url).toBe(`${siteConfig.url}/uz/opportunities/chevening`);
+  });
+
+  it('returns an empty collection for no items', () => {
+    expect(buildItemListJsonLd({ name: 'İmkoniyatlar', items: [] })).toMatchObject({
+      numberOfItems: 0,
+      itemListElement: [],
+    });
   });
 });

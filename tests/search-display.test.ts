@@ -5,6 +5,7 @@ import {
   deadlineTone,
   daysUntil,
   fieldTags,
+  hitTitle,
   locationLabel,
 } from '@/lib/search/display';
 
@@ -86,5 +87,35 @@ describe('fieldTags', () => {
     });
     expect(fieldTags(['any_field'])).toEqual({ shown: [], overflow: 0 });
     expect(fieldTags(['finance'])).toEqual({ shown: ['finance'], overflow: 0 });
+  });
+});
+
+describe('hitTitle', () => {
+  const hit = {
+    slug: 'usaid-grant',
+    translations: {
+      uz: { title: 'USAID granti', short_summary: null },
+      'uz-Cyrl': { title: 'УСАИД гранти', short_summary: null },
+      en: { title: 'USAID grant', short_summary: null },
+    },
+  };
+
+  it('returns the title for the requested locale', () => {
+    expect(hitTitle(hit, 'uz')).toBe('USAID granti');
+    expect(hitTitle(hit, 'en')).toBe('USAID grant');
+  });
+
+  it('reads Uzbek Latin before English for Uzbek Cyrillic', () => {
+    expect(hitTitle(hit, 'uz-Cyrl')).toBe('УСАИД гранти');
+    expect(hitTitle({ ...hit, translations: { uz: hit.translations.uz } }, 'uz-Cyrl')).toBe(
+      'USAID granti',
+    );
+  });
+
+  it('falls back to English, then to the slug, so a title is never empty', () => {
+    expect(hitTitle({ ...hit, translations: { en: hit.translations.en } }, 'ru')).toBe(
+      'USAID grant',
+    );
+    expect(hitTitle({ ...hit, translations: {} }, 'ru')).toBe('usaid-grant');
   });
 });

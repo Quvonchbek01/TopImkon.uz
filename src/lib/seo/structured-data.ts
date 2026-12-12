@@ -87,3 +87,26 @@ export function buildBreadcrumbJsonLd(items: Breadcrumb[]) {
     })),
   };
 }
+
+/** One member of an `ItemList`: the link text and its absolute URL. */
+export type ItemListEntry = { name: string; url: string };
+
+/**
+ * `ItemList` for a page that presents a set of listings (the Explore results and
+ * the Home showcases). It tells Google the page is a collection and gives the
+ * members in the order the page shows them — the professional directory signal.
+ */
+export function buildItemListJsonLd({ name, items }: { name: string; items: ItemListEntry[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}

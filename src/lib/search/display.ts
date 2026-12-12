@@ -73,3 +73,17 @@ export function fieldTags(fields: string[], max = 1): { shown: string[]; overflo
 export function isRemoteOnly(hit: Pick<SearchHit, 'is_remote' | 'is_hybrid'>): boolean {
   return hit.is_remote && !hit.is_hybrid;
 }
+
+/**
+ * The listing title in a locale, with the same fallback chain the cards use:
+ * Uzbek Cyrillic reads Uzbek Latin before English. The slug is the last resort,
+ * so a title is never empty — it feeds the JSON-LD `ItemList` on Explore/Home.
+ */
+export function hitTitle(hit: Pick<SearchHit, 'slug' | 'translations'>, locale: string): string {
+  const translations = hit.translations;
+  const chain =
+    locale === 'uz-Cyrl'
+      ? [translations['uz-Cyrl'], translations.uz, translations.en]
+      : [translations[locale as 'uz' | 'ru' | 'en'], translations.en];
+  return chain.find((entry) => entry?.title)?.title ?? hit.slug;
+}
